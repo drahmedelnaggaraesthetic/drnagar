@@ -52,5 +52,6 @@
  }
  var t=null;new MutationObserver(function(){clearTimeout(t);t=setTimeout(apply,120)}).observe(document.body,{childList:true,subtree:true});
  window.addEventListener('hashchange',function(){setTimeout(apply,200)});apply();
+ var __n=0,__iv=setInterval(function(){apply();if(++__n>30)clearInterval(__iv)},500);window.addEventListener('load',function(){setTimeout(apply,300)});
  window.__samarToggle=tog;
 })();
