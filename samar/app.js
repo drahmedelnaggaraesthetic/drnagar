@@ -285,7 +285,7 @@ function addPersonaTag(msgDiv){
 }
 var player=document.createElement('audio'),curPill=null,unlocked=false,wantPlay=false;
 player.preload='auto';player.style.display='none';document.getElementById('cjr-root').appendChild(player);
-function isReady(){return String(player.getAttribute('src')||'').indexOf('blob:')===0}
+function isReady(){var sr=String(player.getAttribute('src')||'');return !!sr&&sr.indexOf('data:')!==0}
 var SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAABErAAABAAgAZGF0YQAAAAA=';
 function unlockAudio(){
  if(unlocked||curPill)return;unlocked=true;
@@ -301,12 +301,13 @@ player.addEventListener('loadedmetadata',function(){
 });
 window.__cjr=player;
 player.addEventListener('canplay',function(){if(wantPlay&&isReady()){wantPlay=false;try{var r=player.play();if(r&&r.catch)r.catch(function(){stopPill(curPill)})}catch(e){stopPill(curPill)}}});
-player.addEventListener('error',function(){if(!isReady())return;try{var v=document.getElementById('vstamp');if(v)v.textContent+=' a'+(player.error?player.error.code:'?')}catch(e){}if(curPill&&curPill._reveal)curPill._reveal();stopPill(curPill)});
+player.addEventListener('error',function(){var sr=String(player.getAttribute('src')||'');if(!sr||sr.indexOf('data:')===0)return;try{var v=document.getElementById('vstamp');if(v)v.textContent+=' a'+(player.error?player.error.code:'?')}catch(e){}if(curPill){var fp=curPill;fp._failed=1;wantPlay=false;fp.classList.add('failed');var dd=fp.querySelector('.dur');if(dd)dd.textContent=lang==='ar'?'↻ جرّب تاني':'↻ Retry'}stopPill(curPill)});
 function playClip(pill){
  if(!pill)return;
  if(curPill&&curPill!==pill)stopPill(curPill);
  curPill=pill;
  pill.classList.add('playing');
+ if(pill._failed){pill._failed=0;pill.classList.remove('failed');player.removeAttribute('data-k')}
  var same=player.getAttribute('data-k')===pill._src;
  if(same&&isReady()){wantPlay=false;try{player.currentTime=0;var r=player.play();if(r&&r.catch)r.catch(function(){stopPill(pill)})}catch(e){stopPill(pill)}return}
  wantPlay=true;
@@ -326,19 +327,12 @@ function addAudioPill(msgDiv,intentId,textEl,liveSrc){
  try{const pa=new Audio();pa.preload='metadata';pa.onloadedmetadata=()=>{const d=pill.querySelector('.dur');if(d&&!d.textContent&&isFinite(pa.duration)){d.textContent=Math.floor(pa.duration/60)+':'+String(Math.round(pa.duration%60)).padStart(2,'0')}};pa.src=pill._src}catch(e){}
  pill.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pill.click()}};
  pill.onclick=()=>{
+  if(pill._failed){playClip(pill);return}
   if(curPill===pill&&!player.paused){wantPlay=false;player.pause();return}
   if(curPill===pill&&wantPlay){wantPlay=false;stopPill(pill);return}
   playClip(pill);
  };
  msgDiv.appendChild(pill);msgDiv.appendChild(cap);
- if(textEl){
-  const tg=document.createElement('button');tg.type='button';tg.className='showtxt';
-  const lab=()=>lang==='ar'?(textEl.classList.contains('collapsed')?'اعرض النص':'اخفي النص'):(textEl.classList.contains('collapsed')?'Show text':'Hide text');
-  tg.textContent=lab();
-  tg.onclick=()=>{textEl.classList.toggle('collapsed');tg.textContent=lab();scrollEnd()};
-  pill._reveal=()=>{textEl.classList.remove('collapsed');tg.textContent=lab()};
-  msgDiv.appendChild(tg);
- }
  return pill;
 }
 
@@ -450,7 +444,6 @@ function flowReply(){
  if(r.k!=='travel'&&false)topic=r.k;
  const id='c-'+w.k+'-'+topic;
  const e=KB.find(x=>x.id===id);
- const tag=document.createElement('div');tag.className='flowtag';tag.textContent='على حسب اختيارك: '+w.t+' · '+r.t;chat.appendChild(tag);
  flowActive=false;chipsShow(true);busy=true;
  reply(e.ar,false,id);
  setTimeout(()=>{addFollowTopic(topic)},520);
