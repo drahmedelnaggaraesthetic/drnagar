@@ -271,7 +271,7 @@ function reply(text,withHandoff,intentId){
    let pill=null;try{pill=addAudioPill(m,intentId,tx)}catch(e){}
    if(!pill){tx.className='aitext'}
    m.appendChild(tx);
-   m.classList.add('voice');scrollEnd();
+   m.classList.add('voice');if(pill)addPersonaTag(m);scrollEnd();
    if(pill)playClip(pill);
   }
   if(withHandoff)addHandoff();addFollow(intentId)
@@ -323,6 +323,7 @@ function addAudioPill(msgDiv,intentId,textEl,liveSrc){
  pill.innerHTML='<span class="play"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#141a24"/></svg></span><span class="bars">'+bars+'</span><span class="dur"></span>';
  const cap=document.createElement('div');cap.className='audiocap';
  cap.textContent=liveSrc?(lang==='ar'?'رد بالذكاء الاصطناعي من المعلومات المعتمدة':'AI-generated reply from approved information'):lang==='ar'?'صوت '+PERSONAS[persona].ar:PERSONAS[persona].en+' voice';
+ try{const pa=new Audio();pa.preload='metadata';pa.onloadedmetadata=()=>{const d=pill.querySelector('.dur');if(d&&!d.textContent&&isFinite(pa.duration)){d.textContent=Math.floor(pa.duration/60)+':'+String(Math.round(pa.duration%60)).padStart(2,'0')}};pa.src=pill._src}catch(e){}
  pill.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pill.click()}};
  pill.onclick=()=>{
   if(curPill===pill&&!player.paused){wantPlay=false;player.pause();return}
@@ -367,7 +368,7 @@ function renderLive(res){
  var tx=document.createElement('div');tx.className='aitext collapsed';tx.innerHTML=md(res.text);
  var pill=null;try{pill=addAudioPill(m,'live',tx,wavUrl(res.audio,res.mime))}catch(e){}
  if(!pill)tx.className='aitext';
- m.appendChild(tx);m.classList.add('voice');scrollEnd();
+ m.appendChild(tx);m.classList.add('voice');if(pill)addPersonaTag(m);scrollEnd();
  if(pill)playClip(pill);
  addFollow('welcome');
 }
