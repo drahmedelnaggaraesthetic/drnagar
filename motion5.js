@@ -48,7 +48,7 @@
     }
     // 2. doctor points, one after another
     watch(document.querySelector('.dre7-doctor-points'), function (u) {
-      Array.prototype.forEach.call(u.children, function (li, i) { rise(li, i * 600, 34, 1800); });
+      Array.prototype.forEach.call(u.children, function (li, i) { rise(li, 300 + i * 850, 46, 2200); });
     });
     // 3. branches then their link
     watch(document.querySelector('.dre7-branches'), function (b) {
