@@ -43,7 +43,7 @@
         if (rule) rule.style.transformOrigin = isRtl(h) ? 'right center' : 'left center';
       });
       watch(cs.querySelector('.dre7-cases-grid'), function (g) {
-        Array.prototype.forEach.call(g.children, function (c, i) { rise(c, 350 + i * 700, 60, 2000); });
+        Array.prototype.forEach.call(g.children, function (c, i) { Array.prototype.forEach.call(c.children.length ? c.children : [c], function (k) { rise(k, 350 + i * 700, 60, 2000); }); });
       });
     }
     // 2. doctor points, one after another
