@@ -19,6 +19,7 @@
 .dre-sg{--o:cubic-bezier(.22,1,.36,1);position:relative;margin:56px 0 44px;padding:8px 6px 0;overflow-x:clip}
 .dre-sg-lab{display:block;font-size:11px;letter-spacing:.14em;color:#b8924c;margin-bottom:10px}
 .dre-sg h2{margin:0;font-weight:300;font-size:30px;line-height:1.42;color:#fff}
+.dre-sg h2:before,.dre-sg h2:after{display:none!important}
 .dre-sg h2 em{display:block;font-style:normal;color:#d3ba85}
 .dre-sg-rule{display:block;height:1px;margin:16px 0 0;background:linear-gradient(90deg,#d3ba85,rgba(211,186,133,0))}
 [dir="rtl"] .dre-sg-rule{background:linear-gradient(270deg,#d3ba85,rgba(211,186,133,0))}
@@ -29,6 +30,8 @@
 .dre-sg-g span{display:block;margin-top:8px;font-size:13px;line-height:1.6;color:#cdbf9f}
 .dre-sg-cta{margin-top:40px;display:flex;justify-content:center;opacity:0;transform:translateY(16px);transition:opacity 1.1s var(--o),transform 1.1s var(--o)}
 .dre-sg.calm .dre-sg-cta{opacity:1;transform:none}
+.dre-sg-btn{display:inline-block;padding:15px 30px;border-radius:999px;background:linear-gradient(180deg,#e0cd9d,#b8924c);color:#1a1209;font-weight:600;font-size:16px;text-decoration:none;font-family:inherit}
+.dre-sg-btn span{display:inline;margin:0;color:inherit;font-size:inherit}
 .dre-sg-o{position:absolute;border-radius:50%;border:1px solid rgba(211,186,133,.32);opacity:0;pointer-events:none}
 .dre-sg.calm .dre-sg-o{opacity:1;animation:dre-sg-d 16s ease-in-out infinite alternate}
 @keyframes dre-sg-d{from{transform:translate(0,0)}to{transform:translate(14px,-26px)}}
@@ -43,7 +46,7 @@
     sec.setAttribute('lang', lang());
     sec.innerHTML = '<span class="dre-sg-lab">' + L.lab + '</span><h2>' + L.a + '<em>' + L.b + '</em></h2><span class="dre-sg-rule"></span>' +
       '<div class="dre-sg-g">' + L.it.map((a, i) => '<div role="text" aria-label="' + a[0] + (i === 3 ? '.0' : '') + ' ' + a[1] + '"><b data-i="' + i + '" aria-hidden="true">' + (final ? (i === 3 ? '5.0' : a[0]) : (i === 3 ? '0.0' : '0')) + '</b><span aria-hidden="true">' + a[1] + '</span></div>').join('') + '</div>' +
-      '<div class="dre-sg-cta"><a href="#journeys" class="dre5-btn"><span>' + L.cta + '</span></a></div>' +
+      '<div class="dre-sg-cta"><a href="#journeys" class="dre-sg-btn"><span>' + L.cta + '</span></a></div>' +
       [[12, 34, 18], [78, 22, 12], [52, 76, 26], [88, 66, 10], [30, 88, 14]].map(o => '<i class="dre-sg-o" aria-hidden="true" style="inset-inline-end:' + o[0] + '%;top:' + o[1] + '%;width:' + o[2] + 'px;height:' + o[2] + 'px;animation-delay:-' + (o[0] / 6).toFixed(1) + 's"></i>').join('');
     if (final) sec.classList.add('calm');
   };
