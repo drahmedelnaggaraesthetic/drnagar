@@ -33,7 +33,6 @@
 .dre-sg-btn{display:inline-block;padding:15px 30px;border-radius:999px;background:linear-gradient(180deg,#e0cd9d,#b8924c);color:#1a1209;font-weight:600;font-size:16px;text-decoration:none;font-family:inherit}
 .dre-sg-btn span{display:inline;margin:0;color:inherit;font-size:inherit}
 .dre-sg-o{position:absolute;border-radius:50%;border:1px solid rgba(211,186,133,.32);opacity:0;pointer-events:none}
-.dre-sg.calm .dre-sg-o{opacity:1;animation:dre-sg-d 16s ease-in-out infinite alternate}
 @keyframes dre-sg-d{from{transform:translate(0,0)}to{transform:translate(14px,-26px)}}
 #dre-stage-glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side,rgba(184,146,76,.30),rgba(184,146,76,0));z-index:0;pointer-events:none;opacity:0;transition:transform 1.6s cubic-bezier(.22,1,.36,1),opacity 1.1s cubic-bezier(.22,1,.36,1)}
 @media (prefers-reduced-motion: reduce){.dre-sg-cta{transition:none;opacity:1;transform:none}.dre-sg-o{display:none}#dre-stage-glow{transition:none}}
@@ -47,7 +46,7 @@
     sec.innerHTML = '<span class="dre-sg-lab">' + L.lab + '</span><h2>' + L.a + '<em>' + L.b + '</em></h2><span class="dre-sg-rule"></span>' +
       '<div class="dre-sg-g">' + L.it.map((a, i) => '<div role="text" aria-label="' + a[0] + (i === 3 ? '.0' : '') + ' ' + a[1] + '"><b data-i="' + i + '" aria-hidden="true">' + (final ? (i === 3 ? '5.0' : a[0]) : (i === 3 ? '0.0' : '0')) + '</b><span aria-hidden="true">' + a[1] + '</span></div>').join('') + '</div>' +
       '<div class="dre-sg-cta"><a href="#journeys" class="dre-sg-btn"><span>' + L.cta + '</span></a></div>' +
-      [[12, 34, 18], [78, 22, 12], [52, 76, 26], [88, 66, 10], [30, 88, 14]].map(o => '<i class="dre-sg-o" aria-hidden="true" style="inset-inline-end:' + o[0] + '%;top:' + o[1] + '%;width:' + o[2] + 'px;height:' + o[2] + 'px;animation-delay:-' + (o[0] / 6).toFixed(1) + 's"></i>').join('');
+      ''
     if (final) sec.classList.add('calm');
   };
   const ease = t => 1 - Math.pow(1 - t, 3);
