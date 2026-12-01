@@ -31,8 +31,9 @@
     var cs = document.querySelector('.dre7-cases-sec');
     if (cs) {
       var hd = cs.querySelector('.dre7-sechead');
-      if (hd && !hd.querySelector('.m5-rule')) {
-        var r = document.createElement('i'); r.className = 'm5-rule'; r.setAttribute('aria-hidden', 'true'); hd.appendChild(r);
+      var hh = hd && hd.querySelector('h2');
+      if (hh && !hd.querySelector('.m5-rule')) {
+        var r = document.createElement('i'); r.className = 'm5-rule'; r.setAttribute('aria-hidden', 'true'); hh.insertAdjacentElement('afterend', r);
       }
       var h2 = cs.querySelector('.dre7-sechead');
       watch(h2, function (h) {
