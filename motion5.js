@@ -7,7 +7,7 @@
   var EASE = 'cubic-bezier(.16,1,.3,1)', GOLD = '#d3ba85';
   var css = document.createElement('style');
   css.id = 'm5-style';
-  css.textContent = '.m5-rule{display:block;height:2px;width:96px;margin-top:16px;background:linear-gradient(90deg,#d3ba85,rgba(211,186,133,0));pointer-events:none}' +
+  css.textContent = '.m5-rule{display:block;height:3px;width:150px;margin-top:16px;background:linear-gradient(90deg,#d3ba85,rgba(211,186,133,0));pointer-events:none}' +
     '[dir=rtl] .m5-rule,html[dir=rtl] .m5-rule{background:linear-gradient(270deg,#d3ba85,rgba(211,186,133,0))}' +
     '.m5-prog{display:block;height:1px;width:100%;margin:10px 0 2px;background:linear-gradient(90deg,#d3ba85,rgba(211,186,133,.15));pointer-events:none}';
   document.head.appendChild(css);
@@ -39,23 +39,23 @@
       watch(h2, function (h) {
         var rule = h.querySelector('.m5-rule');
         if (rule) rule.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
-          { duration: 1600, easing: EASE, fill: 'backwards' });
+          { duration: 2400, easing: EASE, fill: 'backwards' });
         if (rule) rule.style.transformOrigin = isRtl(h) ? 'right center' : 'left center';
       });
       watch(cs.querySelector('.dre7-cases-grid'), function (g) {
-        Array.prototype.forEach.call(g.children, function (c, i) { rise(c, 250 + i * 380, 18, 1300); });
+        Array.prototype.forEach.call(g.children, function (c, i) { rise(c, 350 + i * 700, 60, 2000); });
       });
     }
     // 2. doctor points, one after another
     watch(document.querySelector('.dre7-doctor-points'), function (u) {
-      Array.prototype.forEach.call(u.children, function (li, i) { rise(li, i * 340, 14, 1200); });
+      Array.prototype.forEach.call(u.children, function (li, i) { rise(li, i * 600, 34, 1800); });
     });
     // 3. branches then their link
     watch(document.querySelector('.dre7-branches'), function (b) {
       Array.prototype.forEach.call(b.querySelectorAll('.dre-branch'), function (c, i) {
-        rise(c, i * 380, 18, 1300);
+        rise(c, i * 650, 54, 1900);
         var l = c.querySelector('.dre7-textlink');
-        if (l) l.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, delay: i * 380 + 700, easing: EASE, fill: 'backwards' });
+        if (l) l.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1200, delay: i * 650 + 1000, easing: EASE, fill: 'backwards' });
       });
     });
     // 4. FAQ opens with a slow settle
@@ -64,8 +64,8 @@
       d.addEventListener('toggle', function () {
         if (!d.open) return;
         var body = d.querySelector('.dre-faq-body') || d.children[1];
-        if (body) body.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }],
-          { duration: 900, easing: EASE, fill: 'backwards' });
+        if (body) body.animate([{ opacity: 0, transform: 'translateY(-26px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 1500, easing: EASE, fill: 'backwards' });
       });
     });
     // 5. journey rail: progress line, then steps light up in order
@@ -81,13 +81,13 @@
         var line = r.querySelector('.m5-prog');
         if (line) {
           line.style.transformOrigin = isRtl(r) ? 'right center' : 'left center';
-          line.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: n * 520 + 600, easing: EASE, fill: 'backwards' });
+          line.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: n * 800 + 800, easing: EASE, fill: 'backwards' });
         }
         Array.prototype.forEach.call(lis, function (li, i) {
-          var d = i * 520;
+          var d = i * 800;
           var disc = li.querySelector('.dre-rail-disc'), lab = li.querySelector('.dre-rail-label');
-          if (disc) disc.animate([{ opacity: 0.25, transform: 'scale(.82)' }, { opacity: 1, transform: 'none' }], { duration: 1100, delay: d, easing: EASE, fill: 'backwards' });
-          if (lab) lab.animate([{ opacity: 0, transform: 'translateY(8px)', color: GOLD }, { opacity: 1, transform: 'none' }], { duration: 1200, delay: d + 120, easing: EASE, fill: 'backwards' });
+          if (disc) disc.animate([{ opacity: 0.1, transform: 'scale(.4)' }, { opacity: 1, transform: 'none' }], { duration: 1500, delay: d, easing: EASE, fill: 'backwards' });
+          if (lab) lab.animate([{ opacity: 0, transform: 'translateY(22px)', color: GOLD }, { opacity: 1, transform: 'none' }], { duration: 1700, delay: d + 200, easing: EASE, fill: 'backwards' });
         });
       });
     });
