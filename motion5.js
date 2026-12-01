@@ -7,7 +7,7 @@
   var EASE = 'cubic-bezier(.16,1,.3,1)', GOLD = '#d3ba85';
   var css = document.createElement('style');
   css.id = 'm5-style';
-  css.textContent = '.m5-rule{display:block;height:1px;width:84px;margin-top:16px;background:linear-gradient(90deg,#d3ba85,rgba(211,186,133,0));pointer-events:none}' +
+  css.textContent = '.m5-rule{display:block;height:2px;width:96px;margin-top:16px;background:linear-gradient(90deg,#d3ba85,rgba(211,186,133,0));pointer-events:none}' +
     '[dir=rtl] .m5-rule,html[dir=rtl] .m5-rule{background:linear-gradient(270deg,#d3ba85,rgba(211,186,133,0))}' +
     '.m5-prog{display:block;height:1px;width:100%;margin:10px 0 2px;background:linear-gradient(90deg,#d3ba85,rgba(211,186,133,.15));pointer-events:none}';
   document.head.appendChild(css);
