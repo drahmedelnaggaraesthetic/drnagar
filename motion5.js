@@ -18,7 +18,7 @@
       io.unobserve(e.target);
       var fn = e.target.__m5; if (fn) { try { fn(e.target); } catch (x) {} }
     });
-  }, { threshold: 0.22, rootMargin: '0px 0px -8% 0px' });
+  }, { threshold: 0.01, rootMargin: '0px 0px -28% 0px' });
   function watch(el, fn) { if (!el || seen.has(el)) return; seen.add(el); el.__m5 = fn; io.observe(el); }
   function rise(el, delay, dy, dur) {
     if (!el) return;
