@@ -24,39 +24,61 @@
     '@media (prefers-reduced-motion: reduce){.dre-stack.fc>.dre-proc,.dre-stack.fc>.dre-proc>button::after,.fc-prog>i{transition:none}.dre-stack.fc>.dre-proc:active{transform:none}}';
   document.head.appendChild(css);
 
-  /* fc sound: synthesized quiet-luxury feedback. Gesture-gated (iOS), silent with reduced motion, nothing on load. */
-  var AC = window.AudioContext || window.webkitAudioContext;
-  var actx = null, master = null;
+  /* fc sound: quiet feedback via runtime-synthesized WAV in an HTMLAudio element (plays on iOS even with the silent switch; Web Audio would be muted). Gesture-gated unlock, silent with reduced motion, nothing on load. */
   window.__fcSnd = { snap: 0, open: 0, close: 0 };
-  function unlock() {
-    if (rm || !AC) return;
-    try {
-      if (!actx) {
-        actx = new AC();
-        master = actx.createGain(); master.gain.value = 0.9;
-        master.connect(actx.destination);
+  var sndMap = null;
+  function wavUrl(notes, dur) {
+    var sr = 22050, n = Math.floor(sr * dur), data = new Float32Array(n);
+    for (var k = 0; k < notes.length; k++) {
+      var f = notes[k][0], t0 = notes[k][1], peak = notes[k][2] * 0.9, dec = notes[k][3];
+      var s0 = Math.floor(t0 * sr), s1 = Math.min(n, Math.floor((t0 + dec + 0.05) * sr));
+      for (var i = s0; i < s1; i++) {
+        var t = i / sr - t0;
+        var env = t < 0.008 ? 0.0001 + (peak - 0.0001) * (t / 0.008) : peak * Math.pow(0.0001 / peak, (t - 0.008) / (dec - 0.008));
+        data[i] += env * Math.sin(2 * Math.PI * f * t);
       }
-      if (actx.state === 'suspended') actx.resume();
-    } catch (e) {}
+    }
+    var buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+    function wstr(o, st) { for (var j = 0; j < st.length; j++) v.setUint8(o + j, st.charCodeAt(j)); }
+    wstr(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); wstr(8, 'WAVE'); wstr(12, 'fmt ');
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+    wstr(36, 'data'); v.setUint32(40, n * 2, true);
+    for (var q = 0; q < n; q++) { var x = Math.max(-1, Math.min(1, data[q])); v.setInt16(44 + q * 2, Math.round(x * 32767), true); }
+    return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
   }
-  function tone(f, t0, peak, dec) {
-    var o = actx.createOscillator(), g = actx.createGain();
-    o.type = 'sine'; o.frequency.value = f;
-    var t = actx.currentTime + t0;
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(peak, t + 0.008);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dec);
-    o.connect(g); g.connect(master);
-    o.start(t); o.stop(t + dec + 0.05);
+  function sndInit() {
+    if (sndMap || rm) return;
+    try {
+      sndMap = {
+        snap: new Audio(wavUrl([[1975.5, 0, 0.045, 0.09], [2960, 0, 0.018, 0.06]], 0.2)),
+        open: new Audio(wavUrl([[659.26, 0, 0.05, 0.34], [987.77, 0.07, 0.045, 0.36], [1318.5, 0.07, 0.012, 0.3]], 0.55)),
+        close: new Audio(wavUrl([[987.77, 0, 0.04, 0.26], [659.26, 0.06, 0.036, 0.28]], 0.45))
+      };
+      sndMap.snap.preload = sndMap.open.preload = sndMap.close.preload = 'auto';
+    } catch (e) { sndMap = null; }
+  }
+  function unlock() {
+    if (rm) return;
+    sndInit();
+    if (!sndMap) return;
+    ['snap', 'open', 'close'].forEach(function (k) {
+      var a = sndMap[k];
+      if (a.__fcUn) return;
+      a.__fcUn = true;
+      a.volume = 0;
+      var pr;
+      try { pr = a.play(); } catch (e) { a.volume = 1; a.__fcUn = false; return; }
+      if (pr && pr.then) pr.then(function () { a.pause(); try { a.currentTime = 0; } catch (e) {} a.volume = 1; })
+        .catch(function () { a.volume = 1; a.__fcUn = false; });
+      else { a.pause(); try { a.currentTime = 0; } catch (e) {} a.volume = 1; }
+    });
   }
   function play(kind) {
-    if (rm || !actx || actx.state !== 'running') return;
-    try {
-      if (kind === 'snap') { tone(1975.5, 0, 0.045, 0.09); tone(2960, 0, 0.018, 0.06); }
-      else if (kind === 'open') { tone(659.26, 0, 0.05, 0.34); tone(987.77, 0.07, 0.045, 0.36); tone(1318.5, 0.07, 0.012, 0.3); }
-      else { tone(987.77, 0, 0.04, 0.26); tone(659.26, 0.06, 0.036, 0.28); }
-      window.__fcSnd[kind === 'snap' ? 'snap' : kind]++;
-    } catch (e) {}
+    if (rm || !sndMap) return;
+    var a = sndMap[kind];
+    if (!a || !a.__fcUn) return;
+    try { a.currentTime = 0; var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); window.__fcSnd[kind]++; } catch (e) {}
   }
 
   function upd(stack) {
