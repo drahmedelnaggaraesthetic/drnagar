@@ -48,7 +48,11 @@
     }
     // 2. doctor points, one after another
     watch(document.querySelector('.dre7-doctor-points'), function (u) {
-      Array.prototype.forEach.call(u.children, function (li, i) { rise(li, 300 + i * 850, 46, 2200); });
+      var dx = isRtl(u) ? 64 : -64;
+      Array.prototype.forEach.call(u.children, function (li, i) {
+        li.animate([{ opacity: 0, transform: 'translateX(' + dx + 'px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 2000, delay: 300 + i * 900, easing: EASE, fill: 'backwards' });
+      });
     });
     // 3. branches then their link
     watch(document.querySelector('.dre7-branches'), function (b) {
