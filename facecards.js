@@ -99,14 +99,24 @@
       setTimeout(function () { if (stack.isConnected) stack.scrollTo({ left: 0, behavior: 'smooth' }); }, 700);
     }, 1600);
   }
+  function faceRoute() {
+    return document.documentElement.classList.contains('drex-face-route') || /^\/(en\/)?face\//.test(location.pathname);
+  }
+  function disarm(stack) {
+    if (!stack.classList.contains('fc')) return;
+    stack.classList.remove('fc');
+    if (stack.__fcBar) { var pr = stack.__fcBar.parentElement; if (pr && pr.classList.contains('fc-prog')) pr.remove(); stack.__fcBar = null; }
+  }
   function sweep() {
+    var isFace = faceRoute();
     document.querySelectorAll('.fc-prog').forEach(function (p) {
       var s = p.previousElementSibling;
       if (!s || !s.classList || !s.classList.contains('fc')) p.remove();
     });
-    document.querySelectorAll('.dre-stack').forEach(arm);
+    document.querySelectorAll('.dre-stack').forEach(function (st) { if (isFace) arm(st); else disarm(st); });
   }
   new MutationObserver(sweep).observe(document.documentElement, { childList: true, subtree: true });
+  new MutationObserver(sweep).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   sweep();
 
   document.addEventListener('click', function (e) {
