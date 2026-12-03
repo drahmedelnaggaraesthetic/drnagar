@@ -217,7 +217,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
   </div>
  </div>
  <div class="media">
-  <video playsinline muted loop autoplay preload="metadata" poster="/assets/xmas-poster-en.jpg" src="/assets/xmas-film-en.mp4"></video>
+  <video playsinline muted loop autoplay preload="none" poster="/assets/xmas-poster-en.jpg" data-src="/assets/xmas-film-en.mp4"></video>
   <button class="snd" aria-label="Play sound">
    <svg class="off" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
    <svg class="on" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9.2a4 4 0 010 5.6M18 6.8a7.4 7.4 0 010 10.4"/></svg>
@@ -248,12 +248,14 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
   </div>
   <div class="vtime" id="vtime">--:--</div>
   <audio id="vaudio" preload="metadata" src="/assets/letter-voice.mp3"></audio>
+  <audio id="twsnd" loop preload="auto" src="/assets/tw-typing.mp3"></audio>
+  <audio id="mbed" loop preload="none" src=""></audio>
  </div>
 </section>
 
 <section class="sec wrap" id="plan">
  <div class="scene">
-  <video playsinline muted loop autoplay preload="metadata" poster="/assets/scene-gift.jpg" src="/assets/scene-gift.mp4"></video>
+  <video playsinline muted loop autoplay preload="none" poster="/assets/scene-gift.jpg" data-src="/assets/scene-gift.mp4"></video>
   <div class="scene-tx">
    <div class="sec-no">02 · THE GIFT</div>
    <h2>The 2027 Plan</h2>
@@ -304,7 +306,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
 
 <section class="sec wrap" id="timing">
  <div class="scene">
-  <video playsinline muted loop autoplay preload="metadata" poster="/assets/scene-timing.jpg" src="/assets/scene-timing.mp4"></video>
+  <video playsinline muted loop autoplay preload="none" poster="/assets/scene-timing.jpg" data-src="/assets/scene-timing.mp4"></video>
   <div class="scene-tx">
    <div class="sec-no">04 · TIMING</div>
    <h2>Timing, not an offer</h2>
@@ -323,7 +325,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
 
 <section class="close wrap">
  <div class="scene close-sc">
-  <video playsinline muted loop autoplay preload="metadata" poster="/assets/scene-close.jpg" src="/assets/scene-close.mp4"></video>
+  <video playsinline muted loop autoplay preload="none" poster="/assets/scene-close.jpg" data-src="/assets/scene-close.mp4"></video>
   <div class="scene-tx close-tx">
    <div class="big">No countdown is ending.<br><em>One assessment is beginning.</em></div>
    <a class="pill" href="/en/#/consultation">Book your time, calmly</a>
@@ -348,7 +350,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
 
 <footer class="foot">
  Dr. Ahmed Elnajar · drelnajar.online<br>
- Music: "Meditation Impromptu" by Kevin MacLeod (<a href="https://incompetech.com" rel="noopener">incompetech.com</a>) · CC BY 4.0<br>
+ Music: Tchaikovsky, "The Seasons: December (Christmas)", arranged for music box by Bobjt (<a href="https://opengameart.org/content/tchaikovsky-the-seasons-arranged-for-music-box" rel="noopener">OpenGameArt</a>) · CC BY-SA 4.0, edited<br>
  Typewriter sound: "Smith-Corona Prestige Auto 12 typing" by lonemonk (<a href="https://freesound.org/people/lonemonk/sounds/47044/" rel="noopener">freesound.org</a>) · <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">CC BY 3.0</a>, edited
 </footer>
 
@@ -386,28 +388,42 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
  fetch('/assets/letter-voice.mp3',{method:'HEAD'}).then(function(r){if(!r.ok)throw 0;vok=true;voice.classList.remove('soon');
    vaudio.addEventListener('loadedmetadata',function(){vtime.textContent=vfmt(vaudio.duration)});
    vaudio.addEventListener('timeupdate',function(){if(vaudio.duration){vfill.style.width=(vaudio.currentTime/vaudio.duration*100)+'%';vtime.textContent=vfmt(vaudio.currentTime)+' / '+vfmt(vaudio.duration)}});
-   vaudio.addEventListener('ended',function(){voice.classList.remove('playing');vaudio.currentTime=0;vfill.style.width='0%'});
+   vaudio.addEventListener('ended',function(){mrestore();voice.classList.remove('playing');vaudio.currentTime=0;vfill.style.width='0%'});
    vplay.addEventListener('click',function(){if(vaudio.paused){var pr=vaudio.play();if(pr&&pr.catch)pr.catch(function(){});voice.classList.add('playing')}else{vaudio.pause();voice.classList.remove('playing')}});
  }).catch(function(){voice.classList.add('soon');vtime.textContent='Soon'});
 var vmute=document.getElementById('vmute');
-function vstart(){var pr=vaudio.play();if(pr&&pr.catch)pr.catch(function(){});voice.classList.add('playing');vmute.classList.add('show');vmute.classList.add('playing')}
-function vstop(){vaudio.pause();voice.classList.remove('playing');vmute.classList.remove('playing')}
+function vstart(){mduck();var pr=vaudio.play();if(pr&&pr.catch)pr.catch(function(){});voice.classList.add('playing');vmute.classList.add('show');vmute.classList.add('playing')}
+function vstop(){userMuted=true;mrestore();vaudio.pause();voice.classList.remove('playing');vmute.classList.remove('playing');twStop()}
 vmute.addEventListener('click',function(){if(vaudio.paused){vstart()}else{vstop()}});
 vaudio.addEventListener('ended',function(){vmute.classList.remove('show','playing')});
 var gcardEl=document.getElementById('gcard');
 if(gcardEl)gcardEl.addEventListener('click',function(ev){if(!vok)return;if(ev.target.closest('input,button,a,select,textarea'))return;if(vaudio.paused){vstart()}});
 var LET=["Hello there.", "Before any aesthetic decision, I like to hear you first.", "Not everything needs fixing, and not everyone needs surgery.", "And sometimes the most honest advice I can give is: wait, or you simply don’t need it.", "This card is not an offer and not a discount.", "It is a place in my schedule, an unhurried assessment, and a plan written to fit you.", "Write your name, and I will reply to you myself."];
 var typed=document.getElementById('typed'),caret=document.getElementById('caret'),letsig=document.getElementById('letsig');
+var twsnd=document.getElementById('twsnd');
+var userMuted=false;
+function twStart(){if(!twsnd)return;try{twsnd.volume=0.26;var p=twsnd.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+function twStop(){if(!twsnd)return;try{twsnd.pause();twsnd.currentTime=0}catch(e){}}
+var mbed=document.getElementById('mbed');
+var MUSIC_SRC='/assets/xmas-music.mp3';            /* set to the chosen track path when he picks one */
+var MUSIC_VOL=0.20, MUSIC_VOL_DUCK=0.07;
+function mstart(){if(!mbed||!MUSIC_SRC)return;if(!mbed.getAttribute('src'))mbed.setAttribute('src',MUSIC_SRC);mbed.volume=MUSIC_VOL;var p=mbed.play();if(p&&p.catch)p.catch(function(){})}
+function mduck(){if(!mbed||!MUSIC_SRC)return;mbed.volume=MUSIC_VOL_DUCK}
+function mrestore(){if(!mbed||!MUSIC_SRC)return;mbed.volume=MUSIC_VOL}
+var unlocked=false;
+function unlockAudio(){if(unlocked||userMuted)return;unlocked=true;mstart();if(vaudio.paused){vstart()}}
+['touchstart','pointerdown','scroll','click','keydown'].forEach(function(ev){window.addEventListener(ev,unlockAudio,{passive:true})});
+
 var typingStarted=false;var fastType=LET.join('').length>400;
-function typeAll(){if(typingStarted)return;typingStarted=true;
- var pi=0,ci=0,cur=null;
+function typeAll(){if(typingStarted)return;typingStarted=true;twStart();
+ var words=LET.map(function(s){return s.split(/(\s+)/)});
+ var pi=0,wi=0,cur=null;
  function step(){
-  if(pi>=LET.length){caret.style.display='none';letsig.classList.add('draw');return}
-  if(ci===0){cur=document.createElement('p');typed.appendChild(cur);cur.appendChild(caret)}
-  var ch=LET[pi].charAt(ci);caret.before(document.createTextNode(ch));ci++;
-  var d=fastType?13+Math.random()*16:30+Math.random()*36;
-  if(ci>=LET[pi].length){pi++;ci=0;setTimeout(step,fastType?240:430);return}
-  if(ch==='.'||ch===','||ch==='،'||ch===':')d+=240;
+  if(pi>=words.length){caret.style.display='none';letsig.classList.add('draw');twStop();return}
+  if(wi===0){cur=document.createElement('p');typed.appendChild(cur);cur.appendChild(caret)}
+  var w=words[pi][wi];caret.before(document.createTextNode(w));wi++;
+  var d=fastType?24+Math.random()*26:80+Math.random()*90;
+  if(wi>=words[pi].length){pi++;wi=0;setTimeout(step,fastType?260:430);return}
   setTimeout(step,d)}
  step()}
 new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){typeAll();o.disconnect()}})},{threshold:.3}).observe(document.getElementById('lettercard'));
@@ -540,5 +556,9 @@ document.addEventListener('focusout',function(){setTimeout(function(){if(!docume
  if(stick&&foot&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)stick.classList.remove('show')})}).observe(foot)}
 })();
 </script>
+<script>(function(){var vs=[].slice.call(document.querySelectorAll('video[data-src]'));
+function load(v){if(!v.getAttribute('src')){v.setAttribute('src',v.getAttribute('data-src'));var p=v.play();if(p&&p.catch)p.catch(function(){})}}
+function check(){for(var i=vs.length-1;i>=0;i--){var r=vs[i].getBoundingClientRect();if(r.top<innerHeight+320&&r.bottom>-320){load(vs[i]);vs.splice(i,1)}}}
+addEventListener('scroll',check,{passive:true});addEventListener('resize',check);check();setTimeout(check,1200)})();</script>
 </body>
 </html>
