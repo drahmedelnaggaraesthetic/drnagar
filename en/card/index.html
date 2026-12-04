@@ -16,7 +16,7 @@
 @font-face{font-family:Cairo;src:url(/assets/GUFYKJ2S.woff2) format("woff2");font-weight:200 700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:Cairo;src:url(/assets/AHYMMAWC.woff2) format("woff2");font-weight:200 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 *{margin:0;padding:0;box-sizing:border-box}
-body{min-height:100vh;background:#07080d;display:flex;align-items:center;justify-content:center;padding:24px 0}
+body{min-height:100vh;background:#07080d;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 0}
 .card{position:relative;width:min(88vw,340px);aspect-ratio:896/1200;
   background:url(/assets/card-paper-burgundy.jpg) center/cover;border-radius:6px;
   box-shadow:0 30px 70px rgba(0,0,0,.65);overflow:hidden;color:#f2ead6;text-align:center}
@@ -39,6 +39,16 @@ html[lang^=en] .card .f .v{font-weight:500}
 .card .ft{position:absolute;bottom:6.5%;left:8%;right:8%;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;direction:ltr}
 .card .meta{text-align:left;font:400 9.5px/1.75 "Cairo","GT America",sans-serif;color:#cfc3a4}
 html[lang^=ar] .card .meta{text-align:right}
+.ask{width:min(88vw,340px);margin:30px auto 0;color:#f2ead6;text-align:center}
+.ask .t{font:500 16px/1.6 "Plex Arabic Display","GT America",serif;margin-bottom:16px}
+html[lang^=en] .ask .t{font-family:"GT America",sans-serif;font-size:10px;letter-spacing:.24em;padding-left:.24em;text-transform:uppercase}
+.ask label{display:block;text-align:start;font:300 11px/1.6 "Cairo","GT America",sans-serif;color:#cfc3a4;margin-bottom:14px}
+html[lang^=en] .ask label{font-family:"GT America",sans-serif;font-size:9px;letter-spacing:.18em}
+.ask input,.ask select{width:100%;margin-top:4px;background:transparent;border:0;border-bottom:1px solid rgba(242,234,214,.35);color:#f2ead6;font:400 15px/1.6 "Cairo","GT America",sans-serif;padding:6px 2px;outline:none;border-radius:0}
+.ask select{appearance:none;-webkit-appearance:none}
+.ask select option{color:#17100a}
+.ask input:focus,.ask select:focus{border-bottom-color:#c39f58}
+.ask .go{display:inline-block;margin-top:10px;font:700 15px/1 "Cairo","GT America",sans-serif;color:#17100a;background:linear-gradient(120deg,#dcbd84,#c39f58);border:0;border-radius:999px;padding:15px 34px;cursor:pointer;box-shadow:0 14px 30px -12px rgba(195,159,88,.45)}
 .card .meta .cd{font-family:"GT America","Cairo",sans-serif;letter-spacing:.1em}
 .card .sig{flex:0 0 auto;width:34%;height:auto;display:block}
 </style>
@@ -66,6 +76,13 @@ html[lang^=ar] .card .meta{text-align:right}
     <img class="sig" src="/assets/signature-dr-ahmed.png" alt="Dr. Ahmed Elnagar">
   </div>
 </div>
+<form class="ask" id="ask" hidden>
+  <div class="t" id="askT"></div>
+  <label><span id="askLN"></span><input id="aName" type="text" maxlength="40" autocomplete="name"></label>
+  <label><span id="askLP"></span><select id="aProc"></select></label>
+  <label><span id="askLB"></span><select id="aBr"></select></label>
+  <button class="go" id="aGo" type="submit"></button>
+</form>
 <script>
 var PROCEDURES = [
   ['vaser4d', 'نحت القوام الديناميكي بالفيزر رباعي الأبعاد', 'Dynamic 4D VASER Body Contouring'],
@@ -120,11 +137,11 @@ if (u.get('filled')) {
   if (!pr) pr = 'rhinoplasty';
   if (!br) br = 'newcairo';
 }
-if (name) {
+function fillCard(nm, pr, br, code) {
   document.getElementById('fields').hidden = false;
   document.getElementById('ft').hidden = false;
   var F = {
-    'f-name': [en ? 'Name' : 'الاسم', name],
+    'f-name': [en ? 'Name' : 'الاسم', nm],
     'f-proc': [en ? 'Procedure' : 'الإجراء', lab(PROCEDURES, pr)],
     'f-br': [en ? 'Branch' : 'الفرع', lab(BRANCHES, br)]
   };
@@ -138,7 +155,29 @@ if (name) {
   if (pll) { var pe = document.getElementById('pl'); pe.textContent = en ? pll[1] : pll[0]; pe.style.display = 'block'; }
   document.getElementById('dt').textContent = (en ? 'Issued ' : 'تاريخ الإصدار: ') + dt;
   document.getElementById('vu').textContent = en ? 'Valid until December 2027' : 'صالحة حتى ديسمبر 2027';
-  document.getElementById('cd').innerHTML = (en ? 'Card code ' : 'كود الكارت: ') + '<bdo dir="ltr">' + (u.get('c') || '2027-X7K2') + '</bdo>';
+  document.getElementById('cd').innerHTML = (en ? 'Card code ' : 'كود الكارت: ') + '<bdo dir="ltr">' + (code || '2027-X7K2') + '</bdo>';
+}
+if (name) fillCard(name, pr, br, u.get('c'));
+var ask = document.getElementById('ask');
+if (!name) {
+  ask.hidden = false;
+  document.getElementById('askT').textContent = en ? 'Write your card' : 'اكتب كارتك';
+  document.getElementById('askLN').textContent = en ? 'Name' : 'الاسم';
+  document.getElementById('askLP').textContent = en ? 'Procedure (optional)' : 'الإجراء (اختياري)';
+  document.getElementById('askLB').textContent = en ? 'Branch (optional)' : 'الفرع (اختياري)';
+  document.getElementById('aGo').textContent = en ? 'Write my card' : 'اكتب الكارت';
+  var aps = document.getElementById('aProc'), abs = document.getElementById('aBr');
+  aps.innerHTML = '<option value=""></option>' + PROCEDURES.map(function(x){return '<option value="' + x[0] + '">' + (en ? x[2] : x[1]) + '</option>'}).join('');
+  abs.innerHTML = '<option value=""></option>' + BRANCHES.map(function(x){return '<option value="' + x[0] + '">' + (en ? x[2] : x[1]) + '</option>'}).join('');
+  ask.addEventListener('submit', function(ev) {
+    ev.preventDefault();
+    var nv = document.getElementById('aName').value.trim();
+    if (!nv) { document.getElementById('aName').focus(); return; }
+    fillCard(nv, aps.value, abs.value, null);
+    ask.hidden = true;
+    try { history.replaceState(null, '', location.pathname + '?to=' + encodeURIComponent(nv) + (aps.value ? '&p=' + aps.value : '') + (abs.value ? '&b=' + abs.value : '')); } catch(e){}
+    window.scrollTo(0, 0);
+  });
 }
 </script>
 </body>
