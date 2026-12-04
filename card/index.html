@@ -49,6 +49,8 @@ html[lang^=en] .ask label{font-family:"GT America",sans-serif;font-size:9px;lett
 .ask select option{color:#17100a}
 .ask input:focus,.ask select:focus{border-bottom-color:#c39f58}
 .ask .go{display:inline-block;margin-top:10px;font:700 15px/1 "Cairo","GT America",sans-serif;color:#17100a;background:linear-gradient(120deg,#dcbd84,#c39f58);border:0;border-radius:999px;padding:15px 34px;cursor:pointer;box-shadow:0 14px 30px -12px rgba(195,159,88,.45)}
+.dlbtn{display:inline-block;margin:26px auto 0;font:700 15px/1 "Cairo","GT America",sans-serif;color:#17100a;background:linear-gradient(120deg,#dcbd84,#c39f58);border:0;border-radius:999px;padding:15px 34px;cursor:pointer;box-shadow:0 14px 30px -12px rgba(195,159,88,.45)}
+.dlbtn[hidden]{display:none}
 .card .meta .cd{font-family:"GT America","Cairo",sans-serif;letter-spacing:.1em}
 .card .sig{flex:0 0 auto;width:34%;height:auto;display:block}
 </style>
@@ -76,6 +78,7 @@ html[lang^=en] .ask label{font-family:"GT America",sans-serif;font-size:9px;lett
     <img class="sig" src="/assets/signature-dr-ahmed.png" alt="Dr. Ahmed Elnagar">
   </div>
 </div>
+<button class="dlbtn" id="dl" hidden></button>
 <form class="ask" id="ask" hidden>
   <div class="t" id="askT"></div>
   <label><span id="askLN"></span><input id="aName" type="text" maxlength="40" autocomplete="name"></label>
@@ -138,6 +141,7 @@ if (u.get('filled')) {
   if (!br) br = 'newcairo';
 }
 function fillCard(nm, pr, br, code) {
+  document.getElementById('dl').hidden = false;
   document.getElementById('fields').hidden = false;
   document.getElementById('ft').hidden = false;
   var F = {
@@ -158,6 +162,70 @@ function fillCard(nm, pr, br, code) {
   document.getElementById('cd').innerHTML = (en ? 'Card code ' : 'كود الكارت: ') + '<bdo dir="ltr">' + (code || '2027-X7K2') + '</bdo>';
 }
 if (name) fillCard(name, pr, br, u.get('c'));
+var dl = document.getElementById('dl');
+dl.textContent = en ? 'Download card as image' : 'نزّل الكارت صورة';
+async function downloadCard() {
+  try { await document.fonts.ready; } catch(e){}
+  var card = document.getElementById('c'), cr = card.getBoundingClientRect();
+  var S = 3, cv = document.createElement('canvas');
+  cv.width = Math.round(cr.width * S); cv.height = Math.round(cr.height * S);
+  var ctx = cv.getContext('2d');
+  function box(el){ var b = el.getBoundingClientRect(); return {x:(b.left-cr.left)*S, y:(b.top-cr.top)*S, w:b.width*S, h:b.height*S}; }
+  function loadImg(src){ return new Promise(function(res){ var im = new Image(); im.onload = function(){res(im)}; im.onerror = function(){res(null)}; im.src = src; }); }
+  var paper = await loadImg('/assets/card-paper-burgundy.jpg');
+  if (paper) {
+    var ir = paper.width / paper.height, rr = cv.width / cv.height, dw, dh;
+    if (ir > rr) { dh = cv.height; dw = dh * ir; } else { dw = cv.width; dh = dw / ir; }
+    ctx.drawImage(paper, (cv.width - dw) / 2, (cv.height - dh) / 2, dw, dh);
+  } else { ctx.fillStyle = '#5e1224'; ctx.fillRect(0, 0, cv.width, cv.height); }
+  var frb = box(card.querySelector('.fr'));
+  ctx.strokeStyle = 'rgba(242,234,214,.85)'; ctx.lineWidth = S; ctx.strokeRect(frb.x, frb.y, frb.w, frb.h);
+  function drawEl(el) {
+    var cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return;
+    var b = box(el); if (b.w < 2) return;
+    var txt = el.textContent;
+    if (cs.textTransform === 'uppercase') txt = txt.toUpperCase();
+    txt = txt.trim(); if (!txt) return;
+    var fs = parseFloat(cs.fontSize) * S, lh = parseFloat(cs.lineHeight) * S;
+    if (!isFinite(lh) || lh < fs) lh = fs * 1.3;
+    ctx.font = cs.fontWeight + ' ' + fs + 'px ' + cs.fontFamily;
+    ctx.fillStyle = cs.color;
+    try { var ls = parseFloat(cs.letterSpacing); if (ls) ctx.letterSpacing = (ls * S) + 'px'; } catch(e){}
+    var words = txt.split(/\s+/), lines = [], cur = '';
+    words.forEach(function(w){ var t = cur ? cur + ' ' + w : w; if (cur && ctx.measureText(t).width > b.w) { lines.push(cur); cur = w; } else cur = t; });
+    if (cur) lines.push(cur);
+    var al = cs.textAlign, x, ta;
+    if (al === 'right' || al === 'end') { x = b.x + b.w; ta = 'right'; }
+    else if (al === 'left' || al === 'start') { x = b.x; ta = 'left'; }
+    else { x = b.x + b.w / 2; ta = 'center'; }
+    ctx.textAlign = ta;
+    var total = lines.length * lh, base = b.y + b.h / 2 - total / 2 + lh / 2 + fs * 0.35;
+    lines.forEach(function(ln, i){ ctx.fillText(ln, x, base + i * lh); });
+    try { ctx.letterSpacing = '0px'; } catch(e){}
+  }
+  drawEl(document.getElementById('tw'));
+  drawEl(card.querySelector('.yr'));
+  drawEl(document.getElementById('t2'));
+  var rl = card.querySelector('.rule'), rb = box(rl), rcs = getComputedStyle(rl);
+  ctx.fillStyle = rcs.backgroundColor; ctx.fillRect(rb.x, rb.y, rb.w, Math.max(rb.h, S));
+  card.querySelectorAll('.f .l, .f .v, #pl, #dt, #vu, #cd').forEach(drawEl);
+  var sig = card.querySelector('.sig'), sb = box(sig);
+  var sigImg = await loadImg(sig.getAttribute('src'));
+  if (sigImg) ctx.drawImage(sigImg, sb.x, sb.y, sb.w, sb.h);
+  cv.toBlob(async function(blob){
+    if (!blob) return;
+    var fname = en ? 'letter-2027.png' : 'رسالة-2027.png';
+    try {
+      var file = new File([blob], fname, {type: 'image/png'});
+      if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file]}); return; }
+    } catch(e){ if (e && e.name === 'AbortError') return; }
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = fname;
+    document.body.appendChild(a); a.click(); a.remove();
+  }, 'image/png');
+}
+dl.addEventListener('click', downloadCard);
 var ask = document.getElementById('ask');
 if (!name) {
   ask.hidden = false;
