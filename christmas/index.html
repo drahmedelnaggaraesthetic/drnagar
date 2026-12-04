@@ -417,6 +417,8 @@ function mrestore(){if(!mbed||!MUSIC_SRC)return;mbed.volume=MUSIC_VOL}
 var unlocked=false;
 function unlockAudio(){if(unlocked||userMuted)return;unlocked=true;mstart();if(vaudio.paused){vstart()}}
 ['touchstart','pointerdown','scroll','click','keydown'].forEach(function(ev){window.addEventListener(ev,unlockAudio,{passive:true})});
+/* Arrival via a real tap (e.g. the hanging arch) carries the gesture to this same-origin page: attempt playback at once. If the browser blocks it (direct visit, no prior tap), nothing is latched and the first-gesture path above starts everything on the next touch. */
+(function(){if(!MUSIC_SRC)return;if(!mbed.getAttribute('src'))mbed.setAttribute('src',MUSIC_SRC);mbed.volume=MUSIC_VOL;var p=mbed.play();if(p&&p.then)p.then(function(){unlocked=true;if(vaudio.paused)vstart()},function(){});})();
 
 var typingStarted=false;var fastType=LET.join('').length>400;
 function typeAll(){if(typingStarted)return;typingStarted=true;twStart();
