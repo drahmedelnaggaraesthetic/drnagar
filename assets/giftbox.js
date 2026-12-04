@@ -292,8 +292,10 @@
     card.classList.remove('gb-show');
   }
 
-  box.addEventListener('click', function (e) { e.stopPropagation(); show(); });
-  box.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } });
+  // Tap goes straight to the December campaign page. The modal (show/hide above) stays in the code, out of the tap path.
+  function goChristmas() { location.href = rtl ? '/christmas/' : '/en/christmas/'; }
+  box.addEventListener('click', function (e) { e.stopPropagation(); goChristmas(); });
+  box.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goChristmas(); } });
   card.querySelector('#gb-in').addEventListener('input', function () {
     var L = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') === 0 ? 'en' : 'ar';
     setFields(readFields(L));

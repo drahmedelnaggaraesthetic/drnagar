@@ -172,6 +172,9 @@ html[dir="ltr"] .card .dt{letter-spacing:.1em}
 .cform input::placeholder{color:var(--ink-mute)}
 button.pill{border:0;cursor:pointer;font-family:inherit}
 .pill.alt{background:transparent;color:var(--gold);border:1px solid rgba(211,175,109,.55);box-shadow:none;font-size:13.5px;padding:13px 26px}
+.cardlink{text-align:center;margin:14px 0 0}
+.cardlink a{font-family:"Cairo",sans-serif;font-weight:400;font-size:13px;color:var(--gold);opacity:.85;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;transition:opacity .25s}
+.cardlink a:hover{opacity:1}
 .cta-row .pill{margin:5px 6px}
 .slots{text-align:center;font-size:12.5px;color:var(--ink-mute);margin-top:24px}
 /* month picker + note */
@@ -290,6 +293,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
   <button class="pill alt" id="dlcard">نزّل الكارت صورة</button>
   <button class="pill" id="orderbtn">اطلب كارت الإهداء</button>
  </div>
+ <div class="cta-row"><a class="pill ghost" href="/card/">افتح كارت رسالة 2027</a></div>
  <p class="slots">متاح عدد محدود من جلسات التقييم شهريًا للحفاظ على وقت كل حالة</p>
 </section>
 
@@ -560,6 +564,6 @@ document.addEventListener('focusout',function(){setTimeout(function(){if(!docume
 function load(v){if(!v.getAttribute('src')){v.setAttribute('src',v.getAttribute('data-src'));var p=v.play();if(p&&p.catch)p.catch(function(){})}}
 function check(){for(var i=vs.length-1;i>=0;i--){var r=vs[i].getBoundingClientRect();if(r.top<innerHeight+320&&r.bottom>-320){load(vs[i]);vs.splice(i,1)}}}
 addEventListener('scroll',check,{passive:true});addEventListener('resize',check);check();setTimeout(check,1200)})();</script>
-<script src="/assets/giftbox.js?v=9"></script>
+<script src="/assets/giftbox.js?v=10"></script>
 </body>
 </html>
