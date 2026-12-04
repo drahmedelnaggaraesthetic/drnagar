@@ -91,10 +91,10 @@
     + 'transition:opacity .6s ease}'
     + '.gb-wrap.gb-in{opacity:1}'
     + '.gb-wrap.gb-pre{opacity:0}'
-    + '.gb-thread{position:absolute;left:36px;top:0;width:1px;height:38vh;'
+    + '.gb-thread{position:absolute;left:36px;top:0;width:1px;height:' + (rtl ? '38vh' : '52vh') + ';'
     + 'background:linear-gradient(180deg,' + CC.thread + '00,' + CC.thread + ' 25%,' + CC.thread + ')}'
-    + '.gb-pin{position:absolute;left:33px;top:calc(38vh - 4px);width:7px;height:7px;border-radius:50%;border:1px solid ' + CC.frame + ';box-sizing:border-box;background:transparent;z-index:2}'
-    + '.gb-swing{position:absolute;left:0;top:38vh;width:72px;transform-origin:36px 0;'
+    + '.gb-pin{position:absolute;left:33px;top:calc(' + (rtl ? '38vh' : '52vh') + ' - 4px);width:7px;height:7px;border-radius:50%;border:1px solid ' + CC.frame + ';box-sizing:border-box;background:transparent;z-index:2}'
+    + '.gb-swing{position:absolute;left:0;top:' + (rtl ? '38vh' : '52vh') + ';width:72px;transform-origin:36px 0;'
     + 'animation:gb-pend 10s ease-in-out infinite}'
     + '@keyframes gb-pend{0%,100%{transform:rotate(-5deg) scale(1)}25%,75%{transform:rotate(0) scale(1.018)}50%{transform:rotate(5deg) scale(1)}}'
     + '.gb-hcard{pointer-events:auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;'
@@ -271,7 +271,7 @@
     card.querySelector('#gb-cd').innerHTML = (L === 'en' ? EN : AR).cd + ' <bdo dir="ltr">' + f.code + '</bdo>';
     var plEl = card.querySelector('#gb-pl');
     var line = PROC_LINES[f.proc];
-    if (line) { plEl.textContent = L === 'en' ? line[1] : line[0]; plEl.style.display = 'block'; }
+    if (line && L === 'ar') { plEl.textContent = line[0]; plEl.style.display = 'block'; }
     else { plEl.textContent = ''; plEl.style.display = 'none'; }
   }
   function show() {

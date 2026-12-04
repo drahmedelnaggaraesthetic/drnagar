@@ -134,7 +134,7 @@ if (name) {
     el.querySelector('.l').textContent = F[k][0];
     el.querySelector('.v').textContent = F[k][1];
   }
-  var pll = PROC_LINES[pr];
+  var pll = en ? null : PROC_LINES[pr];
   if (pll) { var pe = document.getElementById('pl'); pe.textContent = en ? pll[1] : pll[0]; pe.style.display = 'block'; }
   document.getElementById('dt').textContent = (en ? 'Issued ' : 'تاريخ الإصدار: ') + dt;
   document.getElementById('vu').textContent = en ? 'Valid until December 2027' : 'صالحة حتى ديسمبر 2027';
