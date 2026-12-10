@@ -53,13 +53,16 @@
   const arm = () => {
     if (io) io.disconnect();
     const g = sec.querySelector('.dre-sg-g');
-    io = new IntersectionObserver((es) => {
-      if (counted || !es.some(e => e.isIntersecting)) return;
-      counted = true; io.disconnect();
+    const runCount = () => {
+      if (counted) return;
+      counted = true; if (io) io.disconnect(); removeEventListener('scroll', onScroll);
+      var gr = g.getBoundingClientRect();
+      var instant = gr.bottom < 0 || gr.top > innerHeight;
       const bs = [...sec.querySelectorAll('b[data-i]')];
       setTimeout(() => {
         bs.forEach((b, i) => {
           const to = T[lang()].it[i][0], fl = i === 3, t0 = performance.now() + i * 160;
+          if (instant) { b.textContent = fl ? to.toFixed(1) : to; return; }
           const f = (now) => {
             const k = Math.max(0, Math.min(1, (now - t0) / 2300));
             const v = to * ease(k);
@@ -70,8 +73,12 @@
         });
         setTimeout(() => sec.classList.add('calm'), 2300 + 3 * 160 + 1300);
       }, 500);
-    }, { threshold: 0.55 });
+    };
+    io = new IntersectionObserver((es) => { if (es.some(e => e.isIntersecting)) runCount(); }, { threshold: 0.12 });
     io.observe(g);
+    function onScroll(){ var r = g.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > -300) runCount(); }
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   };
 
   const glow = document.createElement('div');
