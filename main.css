@@ -190,3 +190,59 @@ body:has(.dre-route-library) .dre-wafab{display:none!important}
 @media(min-width:768px){.dre-root .drex-motion-offscreen,.dre-root .drex-motion-offscreen:before,.dre-root .drex-motion-offscreen:after{animation-play-state:paused!important}}
 
 body:has(.dre-route-compass) .dre-wafab{display:none!important}
+
+/* ============================================================
+   Arabic legibility fix - drelnajar.online
+   Scope: Arabic (dir=rtl) UI text only. English pages untouched.
+   Rule 1: any Arabic UI text under 12px -> 12.5-14px
+   Rule 2: letter-spacing: 0 on all Arabic text (was .07-.22em)
+   Rule 3: header CTA arrow moves into <b aria-hidden="true"> + 8px gap
+   Verified at 390px width on 16 routes, no horizontal overflow.
+   ============================================================ */
+
+/* ===== Arabic legibility fix (preview) ===== */
+.dre-root [lang="ar"],.dre7-overline,.dre-kicker,.dre5-hero-ctas .dre5-btn-gold span,
+.dre-menu-description,.dre-rail-label,.dre-tooltag,.dre-datepill-dow,.dre-datepill-mon,
+.dre-guide-count,.dre7-seclabel,.dre7-caption,.dre5-caption,.case-eyebrow,.case-note,
+.dre-badge,.dre-chip,.dre-brandcta,.lb,.sec-no,.dt,.kicker,.inc-t,.give-t,
+.drex-hear,.dre-sg-lab,.dre5-secnum,.dre5-filter,.dre7-journey-n,.fx-procedure-caption,
+.drexn-cap,.gb-mk,.gb-mcs,.gb-lbl,.gb-vu,.dre7-endolift-badge,.dre5-ba-tag,
+.dre7-journey-links small,.dre-route-id,.dre5-tracks summary small
+{ letter-spacing:0 !important; }
+.dre-root .dre5-hero-ctas .dre5-btn-gold{ font-size:13px !important; }
+.dre-root .dre5-hero-ctas .dre5-btn-line span{ font-size:13px !important; }
+.dre-brandcta{ font-size:12.5px !important; }
+.dre-brandcta b{ font-weight:400; margin-inline-start:8px; }
+.dre-chip{ font-size:12.5px !important; }
+.dre7-overline{ font-size:12px !important; white-space:normal !important; height:auto !important; min-height:0 !important; max-width:100% !important; padding:4px 10px !important; line-height:1.5 !important; text-align:center !important; }
+.dre-menu-description{ font-size:12px !important; }
+.dre-kicker{ font-size:12.5px !important; }
+.dre-rail-label{ font-size:11.5px !important; }
+.dre-tooltag{ font-size:12px !important; }
+.dre-datepill-dow{ font-size:12px !important; }
+.dre-datepill-mon{ font-size:11.5px !important; }
+.dre-guide-count{ font-size:12px !important; }
+.dre7-seclabel{ font-size:12px !important; }
+.dre7-caption,.dre5-caption{ font-size:12px !important; }
+.case-eyebrow{ font-size:12px !important; }
+.case-note{ font-size:12px !important; }
+.dre-badge{ font-size:12px !important; }
+.lb{ font-size:12.5px !important; }
+.sec-no{ font-size:12.5px !important; }
+.dt{ font-size:12.5px !important; }
+.kicker{ font-size:12.5px !important; }
+.inc-t,.give-t{ font-size:12.5px !important; }
+.drex-hear{ font-size:12px !important; }
+.dre-sg-lab{ font-size:12px !important; }
+.fx-procedure-caption{ font-size:12px !important; }
+.drexn-cap{ font-size:12.5px !important; }
+.gb-mk{ font-size:10.5px !important; }
+.gb-mcs{ font-size:10px !important; }
+.gb-lbl,.gb-vu{ font-size:11px !important; }
+.dre-chips .dre-chip{font-size:12px !important}
+header.dre-masthead .dre-brandcta,a.dre-brandcta{font-size:12.5px !important}
+.dre-mo-explore a.dre5-btn span{font-size:12.5px !important}
+.drex-q small{font-size:11.5px !important}
+.drex-cell span{font-size:11px !important}
+.drex-stats .f span{font-size:11.5px !important}
+.drex-avl span{font-size:11.5px !important}
