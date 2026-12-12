@@ -28,10 +28,13 @@
      class-heavy, the element's class is repeated (.dre5-btn-gold.dre5-btn-gold)
      so the override wins on specificity, not on !important.
    - !important appears only where the app's own stylesheet declares that exact
-     property !important (.dre7-lead margins/line-height/max-width, .dre5-hero-meta
-     display, .dre-wafab right/bottom). Nothing else on the page can override those. */
+     property !important (.dre7-lead margins/line-height/max-width, .dre-wafab
+     right/bottom). Nothing else on the page can override those. */
 
-html body .dre7-cover{position:relative;z-index:1;height:920px;overflow:visible}
+/* the cover now ends just under the «ابدأ من حالتك» button: with the branches line and the
+   search bar gone the 920px box only held empty black. The height is set per language below,
+   because the Arabic lead runs one line lower than the English one. */
+html body .dre7-cover{position:relative;z-index:1;height:711px;overflow:visible}
 html body .dre7-cover .dre7-cover-inner{position:static;width:auto;height:auto;margin:0;padding:0}
 html body .dre7-cover .dre7-cover-inner > div{position:absolute;left:0;top:0;width:393px;height:0;margin:0;padding:0}
 
@@ -67,14 +70,12 @@ html body .dre7-cover .dre5-btn.dre5-btn-gold b{display:flex;align-items:center;
   background:#171008;color:#f4e3b6;border-radius:9px;font-weight:400;line-height:1}
 html body .dre7-cover .dre5-btn.dre5-btn-line{border:1px solid rgba(211,175,109,.45);background:rgba(18,14,10,.4)}
 
-/* ---------- meta (branches + phone): real content, kept below the fold ---------- */
-html body .dre7-cover .dre5-hero-meta{display:flex!important;justify-content:center;margin:0;padding:0;
-  border:0;font-size:11.5px;color:#a3947b}
-html body .dre7-cover .dre5-hero-meta a{color:#c9a663;text-decoration:none}
-
-/* ---------- search bar: kept, below the fold ---------- */
-html body .dre7-cover #dsr-bar{position:absolute;left:20px;top:840px;width:353px;height:44px;
-  border-radius:999px;border:1px solid rgba(211,175,109,.45);background:rgba(18,14,10,.55)}
+/* ---------- the branches line and the search bar: not in the hero any more ----------
+   main.css already hides the branches line inside the cover (.dre7-cover .dre5-hero-meta
+   {display:none!important}); this sheet used to force it back to flex, which is what put the
+   branches and the number under the CTA. That override is gone, so the app's own rule stands.
+   #dsr-bar is the app's own search trigger (search.js); the cover no longer shows it. */
+html body .dre7-cover #dsr-bar{display:none}
 
 /* ---------- portrait figure: kept, just under the fold ---------- */
 html body .dre7-cover .dre7-cover-figure{position:absolute;left:14px;top:720px;width:365px;margin:0}
@@ -88,9 +89,14 @@ html body .dre7-cover .h7-dia{position:absolute;width:7px;height:7px;border:1px 
   transform:rotate(45deg);pointer-events:none}
 html body .dre7-cover .h7-cairo{position:absolute;font:400 6.73px/1 'KMR','GT America',sans-serif;
   color:#e3cf9f;letter-spacing:.75em;pointer-events:none;white-space:nowrap}
-html body .dre7-cover .h7-quiet{position:absolute;left:0;width:393px;display:flex;align-items:center;
-  justify-content:center;gap:6px;font:400 11.45px/1 'KMR','GT America',sans-serif;color:#d8c9a8;pointer-events:none}
-html body .dre7-cover .h7-quiet svg{flex:0 0 auto}
+/* the quiet line: the tick sits in a hairline gold ring, the sentence in warm ivory
+   (his pick out of three) */
+html body .dre7-cover .h7-quiet{position:absolute;left:0;width:393px;display:flex;align-items:center;justify-content:center;
+  gap:9px;font:400 11.6px/1 'KMR','GT America',sans-serif;color:#efe3c9;pointer-events:none}
+html body .dre7-cover .h7-quiet svg{flex:0 0 auto;width:16px;height:16px;padding:4.5px;box-sizing:border-box;
+  border-radius:50%;border:1px solid rgba(211,175,109,.6);
+  background:radial-gradient(circle at 50% 28%,rgba(211,175,109,.2),rgba(211,175,109,.04))}
+html body .dre7-cover .h7-quiet svg path{stroke:#e6d2a4}
 html body .dre7-cover .h7-scroll{position:absolute;width:39px;text-align:center;
   font:500 10px/1 'KMR5','GT America',sans-serif;color:#c8b592;letter-spacing:.1em;pointer-events:none}
 html body .dre7-cover .h7-scroll i{position:absolute;left:50%;top:4px;width:1px;height:78px;margin-left:-.5px;
@@ -150,20 +156,20 @@ html[lang^="en"] body .dre7-cover .dre7-lead{font:400 14.6px/23.6px 'HeroKMR','G
 html[lang^="en"] body .dre7-cover .h7-cairo{left:204px;top:390px}
 html[lang^="en"] body .dre7-cover .h7-rule{left:26px;top:394px;width:176px}
 html[lang^="en"] body .dre7-cover .h7-dia{left:14px;top:392px}
-html[lang^="en"] body .dre7-cover .h7-quiet{top:561px}
+html[lang^="en"] body .dre7-cover .h7-quiet{top:558px;height:16px}
 html[lang^="en"] body .dre7-cover .h7-scroll{left:340px;top:380px}
 html[lang^="en"] body .dre7-cover .h7-scroll i{top:4px;height:78px}
 html[lang^="en"] body .dre7-cover .dre5-btn-gold.dre5-btn-gold{left:19px;top:495px;width:355px;height:54px;padding:0 24px 0 12px}
 html[lang^="en"] body .dre7-cover .dre5-btn-gold.dre5-btn-gold span{flex:1;font:500 15.13px/1 'HeroKMR5','GT America',sans-serif;color:#241a0c;
   -webkit-text-stroke:.32px #241a0c;paint-order:stroke fill}
 html[lang^="en"] body .dre7-cover .dre5-btn-gold b{width:30px;height:28px;font-size:13px;margin-left:0}
-html[lang^="en"] body .dre7-cover .dre5-btn-line.dre5-btn-line{left:19px;top:740px;width:355px;height:48px;padding:0 24px}
+html[lang^="en"] body .dre7-cover .dre5-btn-line.dre5-btn-line{left:19px;top:594px;width:355px;height:48px;padding:0 24px}
 html[lang^="en"] body .dre7-cover .dre5-btn-line span{font:500 14.28px/1 'HeroKMR5','GT America',sans-serif;color:#efe6d6}
-html[lang^="en"] body .dre7-cover .dre7-cover-inner > div:has(> .dre5-hero-meta){top:800px}
 html[lang^="en"] body .dre-wafab{left:20px!important;top:753px!important;width:143px!important;height:52px!important}
 html[lang^="en"] body #smr-vn{left:170px;top:753px;width:223px;height:52px;direction:ltr;padding:0 12px}
 html[lang^="en"] body #smr-vn .rw{order:0}
 html[lang^="en"] body #smr-vn a.lb{position:absolute;right:12px;bottom:6px;order:0;margin:0}
+html[lang^="en"] body .dre7-cover{height:652px}
 /* the app's wall photograph reads through on this page and runs 90px below the hero photograph;
    the wall keeps its warm radials but its picture is off, so the hero ends where the frame does */
 html[lang^="en"] body .dre7-cover-wall img{opacity:0}
@@ -177,25 +183,25 @@ html[lang^="ar"] body .dre7-cover .dre7-overline .h7-l2{font:400 11.81px/16px 'T
 html[lang^="ar"] body .dre7-cover .dre7-cover-inner > div:has(> h1){left:auto;right:20px;top:269px;width:353px;text-align:right}
 html[lang^="ar"] body .dre7-cover .dre-mo-title .dre-mo-in,
 html[lang^="ar"] body .dre7-cover .dre7-title em{white-space:nowrap}
-html[lang^="ar"] body .dre7-cover .dre7-title{font:700 46px/57px 'NN7','Noto Naskh Arabic',serif;color:#f7efe0;}
-html[lang^="ar"] body .dre7-cover .dre7-title em{font:700 50px/57px 'NN7','Noto Naskh Arabic',serif;color:#e9cd8f}
-html[lang^="ar"] body .dre7-cover .dre-mo-title{font:700 46px/57px 'NN7','Noto Naskh Arabic',serif;color:#f7efe0;;text-align:right}
+html[lang^="ar"] body .dre7-cover .dre7-title{font:700 46px/57px 'HeroNN7','Noto Naskh Arabic',serif;color:#f7efe0;}
+html[lang^="ar"] body .dre7-cover .dre7-title em{font:700 50px/57px 'HeroNN7','Noto Naskh Arabic',serif;color:#e9cd8f}
+html[lang^="ar"] body .dre7-cover .dre-mo-title{font:700 46px/57px 'HeroNN7','Noto Naskh Arabic',serif;color:#f7efe0;;text-align:right}
 html[lang^="ar"] body .dre7-cover .dre-mo-title .dre-mo-line:nth-child(2) .dre-mo-in{
-  font:700 50px/57px 'NN7','Noto Naskh Arabic',serif;color:#e9cd8f}
+  font:700 50px/57px 'HeroNN7','Noto Naskh Arabic',serif;color:#e9cd8f}
 html[lang^="ar"] body .dre7-cover .dre7-cover-inner > div:has(> .dre7-lead){left:auto;right:22px;top:501px;width:349px;text-align:right}
 html[lang^="ar"] body .dre7-cover .dre7-lead{font:400 15px/28px 'Tj4','Tajawal',sans-serif;color:#e6ddcd;line-height:28px!important}
 html[lang^="ar"] body .dre7-cover .h7-cairo{left:33px;top:466px;letter-spacing:.14em;font-size:12.13px}
 html[lang^="ar"] body .dre7-cover .h7-rule{left:189px;top:470px;width:166px}
 html[lang^="ar"] body .dre7-cover .h7-dia{left:366px;top:468px}
-html[lang^="ar"] body .dre7-cover .h7-quiet{top:620px}
+html[lang^="ar"] body .dre7-cover .h7-quiet{top:617px;height:16px;
+  font:400 11.6px/1 'Tj4','Tajawal',sans-serif}
 html[lang^="ar"] body .dre7-cover .h7-scroll{left:10px;top:380px}
 html[lang^="ar"] body .dre7-cover .h7-scroll i{top:4px;height:78px}
 html[lang^="ar"] body .dre7-cover .dre5-btn-gold.dre5-btn-gold{left:17px;top:558px;width:356px;height:54px;padding:0 24px 0 27px}
 html[lang^="ar"] body .dre7-cover .dre5-btn-gold span{flex:1;text-align:right;font:700 13.9px/1 'Tj7','Tajawal',sans-serif;color:#241a0c}
 html[lang^="ar"] body .dre7-cover .dre5-btn-gold b{width:30px;height:28px;font-size:13px;order:0;margin:0}
-html[lang^="ar"] body .dre7-cover .dre5-btn-line.dre5-btn-line{left:19px;top:740px;width:355px;height:48px;padding:0 24px}
+html[lang^="ar"] body .dre7-cover .dre5-btn-line.dre5-btn-line{left:19px;top:653px;width:355px;height:48px;padding:0 24px}
 html[lang^="ar"] body .dre7-cover .dre5-btn-line span{font:500 13.9px/1 'Tj7','Tajawal',sans-serif;color:#efe6d6}
-html[lang^="ar"] body .dre7-cover .dre7-cover-inner > div:has(> .dre5-hero-meta){top:800px}
 html[lang^="ar"] body .dre-wafab{left:257px!important;top:804px!important;width:116px!important;height:52px!important}
 html[lang^="ar"] body #smr-vn{left:17px;top:804px;width:231px;height:52px}
 
@@ -204,6 +210,12 @@ html[lang^="en"] body .gb-wrap{left:305px!important;right:auto!important}
 html[lang^="en"] body .gb-thread{height:230px!important}
 html[lang^="en"] body .gb-pin{top:226px!important}
 html[lang^="en"] body .gb-swing{top:230px!important}
+/* the 2027 tag used to be fixed to the viewport, so it slid over the gold CTA and over the
+   «ابدأ من حالتك» button as the page scrolled. It is anchored to the hero photograph instead:
+   the same ornament, hanging from the document top, scrolling with the cover. It cannot reach
+   the CTA or the button now, at any scroll position. The opened card and its veil stay fixed,
+   which is what a modal needs. */
+html body .gb-wrap{position:absolute!important;top:0!important}
 html[lang^="ar"] body .gb-wrap{left:13px!important;right:auto!important}
 html[lang^="ar"] body .gb-thread{height:233px!important}
 html[lang^="ar"] body .gb-pin{top:229px!important}

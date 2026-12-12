@@ -72,8 +72,9 @@ html[lang="en"] .drex-hear::before{content:"Voice notes";}
 .drex-stats .drex-mwrap img{
   display:block !important;
   width:100% !important;
-  height:183px !important;
-  object-fit:fill !important;
+  height:100% !important;
+  object-fit:cover !important;
+  object-position:50% 50% !important;
   opacity:1 !important;
   filter:none !important;
   -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,rgba(0,0,0,.55) 84%,transparent 100%);
@@ -97,27 +98,29 @@ html[lang="en"] .drex-hear::before{content:"Voice notes";}
   border-color:rgba(255,217,138,.85) !important;
 }
 
-/* ---- quote card over the map ---- */
+/* ---- the patient voice, said on the map ----
+   The plate is gone: a soft dark foot of the panel carries the quote, the flag stands as a
+   46px disc on the point itself, and a 1px hairline drops from the disc to the quote. The
+   counter keeps its own space at the left and the waveform starts after it. */
 .drex-stats .drex-qstack{
   position:absolute !important;
   left:50% !important; transform:translateX(-50%) !important;
-  top:231px !important;
-  width:343px !important;
+  top:240px !important;
+  width:310px !important;
   max-width:calc(100vw - 50px) !important;
-  height:214px !important;
+  height:100px !important;
   min-height:0 !important;
   margin:0 !important;
-  border-radius:20px !important;
-  background:linear-gradient(180deg, rgba(44,39,35,.96), rgba(28,24,21,.97)) !important;
-  border:1px solid rgba(205,175,115,.22) !important;
-  box-shadow:0 18px 40px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,240,205,.05) !important;
+  border-radius:14px !important;
+  background:linear-gradient(180deg, rgba(20,16,12,0), rgba(16,12,9,.94) 34%) !important;
+  border:0 !important;
+  box-shadow:none !important;
   counter-reset:q;
 }
 .drex-stats .drex-qstack::before{
-  content:"”";
-  position:absolute; left:17px; top:-16px;
-  font-family:Georgia,serif; font-size:62px; line-height:1;
-  color:rgba(198,166,104,.34);
+  content:"";
+  position:absolute; left:175px; top:-17px; width:1px; height:17px;
+  background:linear-gradient(180deg, rgba(214,182,120,.15), rgba(214,182,120,.70));
 }
 .drex-stats .drex-q{
   position:absolute !important;
@@ -127,24 +130,24 @@ html[lang="en"] .drex-hear::before{content:"Voice notes";}
   counter-increment:q;
 }
 .drex-stats .drex-q p{
-  position:absolute; left:26px; right:26px; top:66px;
+  position:absolute; left:18px; right:54px; top:51px; transform:translateY(-50%);
   margin:0 !important;
   font-family:Amiri, "Amiri Quran", Georgia, serif !important;
-  font-size:22px !important; line-height:36px !important;
+  font-size:16.5px !important; line-height:24px !important;
   color:#f6f1e8 !important;
   text-align:right;
 }
 .drex-stats .drex-q small{
-  position:absolute; right:64px; top:24px;
+  position:absolute; right:14px; top:14px;
   font-family:Cairo, "Readex Pro", system-ui, sans-serif !important;
-  font-size:10.7px !important; line-height:14px !important;
+  font-size:9.6px !important; line-height:13px !important;
   color:#9c9081 !important; opacity:1 !important;
   margin:0 !important; text-align:right;
 }
 /* waveform + counter, drawn by CSS on the quote itself */
 .drex-stats .drex-q::before{
   content:"";
-  position:absolute; left:51px; top:167px; width:222px; height:25px;
+  position:absolute; left:56px; top:76px; width:122px; height:13px;
   background:repeating-linear-gradient(90deg,
      rgba(233,207,149,.90) 0 1.5px, transparent 1.5px 3.5px,
      rgba(233,207,149,.45) 3.5px 5px, transparent 5px 7.5px);
@@ -154,9 +157,9 @@ html[lang="en"] .drex-hear::before{content:"Voice notes";}
 }
 .drex-stats .drex-q::after{
   content:"1 / 7";
-  position:absolute; left:19px; top:174px;
+  position:absolute; left:18px; top:75px;
   font-family:Arial, "Liberation Sans", sans-serif;
-  font-size:11.5px; line-height:12px; font-weight:500;
+  font-size:10.5px; line-height:12px; font-weight:500;
   color:#8d8375; letter-spacing:.01em; direction:ltr;
 }
 /* static per-cell number: always matches data-i, in both languages */
@@ -201,23 +204,23 @@ html[lang="en"] .drex-stats .drex-cell span{font-size:9px !important;line-height
 
 /* ---- the two nodes (avatar + card play button), injected only when missing ---- */
 .drex-stats .drex-qstack .dn-av{
-  position:absolute; right:19px; top:19px; width:35px; height:35px; border-radius:50%;
+  position:absolute; right:auto; left:152px; top:-63px; width:46px; height:46px; border-radius:50%;
   overflow:hidden; display:flex; align-items:center; justify-content:center; background:#241d15;
-  box-shadow:0 0 0 1px rgba(214,182,120,.8), 0 0 14px rgba(214,182,120,.25);
+  box-shadow:0 0 0 3px rgba(16,12,9,.92), 0 0 20px rgba(214,182,120,.55);
 }
 .drex-stats .drex-qstack .dn-av svg{width:100%;height:100%;display:block;filter:brightness(.84) saturate(.92);}
 .drex-stats .drex-qstack .dn-pb{
-  position:absolute; left:283px; top:160px; width:40px; height:40px; border-radius:50%;
+  position:absolute; left:auto; right:16px; top:58px; width:32px; height:32px; border-radius:50%;
   border:0; padding:0; cursor:pointer;
   background:radial-gradient(circle at 36% 30%, #fbe9bb, #d2a75d 62%, #ab813e 100%);
   box-shadow:0 6px 16px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,240,200,.32), 0 0 20px rgba(230,190,120,.28);
 }
 .drex-stats .drex-qstack .dn-pb::after{
-  content:""; position:absolute; left:14px; top:12px; width:0; height:0;
-  border-left:12px solid #2b2010; border-top:8px solid transparent; border-bottom:8px solid transparent;
+  content:""; position:absolute; left:12px; top:10px; width:0; height:0;
+  border-left:11px solid #2b2010; border-top:7px solid transparent; border-bottom:7px solid transparent;
 }
 .drex-stats .drex-qstack .dn-pb.on::after{
-  left:13px; top:11px; width:14px; height:18px; border:0;
+  left:11px; top:9px; width:12px; height:16px; border:0;
   background:linear-gradient(90deg,#2b2010 0 4px, transparent 4px 10px, #2b2010 10px 14px);
 }
-html[lang="en"] .drex-stats .drex-qstack .dn-pb{left:auto;right:20px;}
+html[lang="en"] .drex-stats .drex-qstack .dn-pb{left:auto;right:16px;}

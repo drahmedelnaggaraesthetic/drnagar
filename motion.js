@@ -236,8 +236,8 @@
       ar: { n: 'مصر', sub: 'رسالة صوتية · متابعة', q: 'المتابعة بعد العملية، يوم بيوم' },
       en: { n: 'Egypt', sub: 'voice note · aftercare', q: 'Day-by-day aftercare follow-up' } },
     { id: 'features', kind: 'audio', flag: 'syria', src: '/assets/patient-experiences/recording-3.mp3',
-      ar: { n: 'سوريا', sub: 'رسالة صوتية', q: '' },
-      en: { n: 'Syria', sub: 'voice note', q: '' } },
+      ar: { n: 'سوريا', sub: 'رسالة صوتية', q: '«حضرتك قبل ما تكون دكتور، أنت إنسان»' },
+      en: { n: 'Syria', sub: 'voice note', q: '"Before being a doctor, you are a human being"' } },
     { id: 'rhino', kind: 'audio', flag: 'tunisia', src: '/assets/patient-experiences/recording-4.mp3', at: [62.9, 17.9], lift: 3.5,
       ar: { n: 'تونس', sub: 'رسالة صوتية', q: 'رسالة صوتية من تونس' },
       en: { n: 'Tunisia', sub: 'voice note', q: 'A voice note from Tunisia' } }

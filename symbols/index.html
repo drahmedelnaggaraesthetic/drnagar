@@ -119,6 +119,11 @@ main{padding-bottom:6px}
   padding:calc(20px + env(safe-area-inset-top)) 0 12px}
 
 .bar-act{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+.bk{width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);background:transparent;
+  display:flex;align-items:center;justify-content:center;color:var(--gold);text-decoration:none;
+  touch-action:manipulation;transition:border-color .3s,background .3s;flex:0 0 auto}
+.bk:hover,.bk:focus-visible{border-color:rgba(211,175,109,.55);background:rgba(211,175,109,.08);outline:none}
+.bk svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .snd{width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);background:transparent;
   display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--gold);
   touch-action:manipulation;transition:border-color .3s,background .3s}
@@ -597,7 +602,7 @@ main:before{opacity:.20;filter:saturate(.55) contrast(1.1) brightness(.44)}
   </div>
 </div>
 <div class="shell">
-  <header class="bar">
+  <header class="bar"><a class="bk" href="/" aria-label="رجوع للرئيسية" title="رجوع للرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
     <div class="bar-act">
       <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="الموسيقى">
         <svg viewBox="0 0 24 24" aria-hidden="true">
