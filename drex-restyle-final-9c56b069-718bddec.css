@@ -1,0 +1,223 @@
+/* Section 2 restyle — CSS only, no nodes added.
+   Targets the app's own .drex-stats section. */
+
+/* ---- frame ---- */
+.drex-stats{
+  display:block !important;
+  position:relative !important;
+  width:100% !important;
+  max-width:393px !important;
+  height:537px !important;
+  margin:0 auto !important;
+  padding:0 !important;
+  align-items:stretch !important;
+  background:radial-gradient(150% 58% at 50% 18%, rgba(122,94,45,.13), rgba(20,14,9,0) 68%);
+}
+
+/* ---- kicker (added text, no node) ---- */
+.drex-stats .drex-hear{
+  position:absolute !important;
+  left:0 !important; right:0 !important;
+  top:18px !important;
+  width:100% !important;
+  height:62px !important;
+  margin:0 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  font-family:Amiri, "Amiri Quran", Georgia, serif !important;
+  font-weight:700 !important;
+  font-size:40px !important;
+  line-height:62px !important;
+  color:#dfc180 !important;
+  letter-spacing:0 !important;
+  filter:drop-shadow(0 0 12px rgba(211,175,109,.30));
+}
+.drex-stats .drex-hear::before{
+  content:"رسائل صوتية";
+  position:absolute; left:0; right:0; top:-18px;
+  font-family:Cairo, "Readex Pro", system-ui, sans-serif;
+  font-weight:400; font-size:13px; line-height:15px;
+  color:#c9a86c; letter-spacing:.02em; text-align:center;
+}
+.drex-stats .drex-hear::after{
+  content:"";
+  position:absolute; left:50%; top:63px; width:167px; height:7px;
+  transform:translateX(-50%);
+  background:
+    radial-gradient(circle at 50% 50%, #d8b877 0 2.4px, transparent 2.6px),
+    linear-gradient(to right, rgba(190,160,105,.05), rgba(205,175,120,.95) 30%, rgba(205,175,120,.95) 70%, rgba(190,160,105,.05));
+  background-size:100% 100%, 100% 1px;
+  background-position:50% 50%, 0 50%;
+  background-repeat:no-repeat;
+}
+.drex-stats .drex-hear .drex-eq{display:none !important;}
+html[lang="en"] .drex-hear::before{content:"Voice notes";}
+
+/* ---- map panel ---- */
+.drex-stats .drex-mwrap{
+  position:absolute !important;
+  left:50% !important; transform:translateX(-50%) !important;
+  top:105px !important;
+  width:366px !important;
+  max-width:calc(100vw - 27px) !important;
+  height:341px !important;
+  margin:0 !important;
+  border-radius:22px !important;
+  overflow:hidden !important;
+  border:1px solid rgba(198,166,104,.20) !important;
+  background:radial-gradient(120% 90% at 50% 0%, #171208 0%, #100c08 55%, #0d0a07 100%) !important;
+  box-shadow:inset 0 1px 0 rgba(230,205,150,.06) !important;
+}
+.drex-stats .drex-mwrap img{
+  display:block !important;
+  width:100% !important;
+  height:183px !important;
+  object-fit:fill !important;
+  opacity:1 !important;
+  filter:none !important;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,rgba(0,0,0,.55) 84%,transparent 100%);
+          mask-image:linear-gradient(180deg,#000 0%,#000 62%,rgba(0,0,0,.55) 84%,transparent 100%);
+}
+/* the arcs keep the page's own box: only their colour is restyled here */
+/* the arcs are the beams' rails; their svg fills the whole panel, so their
+   curves land below the dots. The frame shows no rails, only the pulses. */
+.drex-stats .drex-mwrap .drex-arc path{
+  stroke:#e2bc7e !important;
+  stroke-opacity:0 !important;
+}
+/* the travelling pulses exist already; only display:none is undone, nothing is moved */
+.drex-stats .drex-beam{
+  display:block !important;
+  background:#fff6dc !important;
+  box-shadow:0 0 10px 3px rgba(255,220,140,.75) !important;
+}
+.drex-stats .drex-cpulse{
+  display:block !important;
+  border-color:rgba(255,217,138,.85) !important;
+}
+
+/* ---- quote card over the map ---- */
+.drex-stats .drex-qstack{
+  position:absolute !important;
+  left:50% !important; transform:translateX(-50%) !important;
+  top:231px !important;
+  width:343px !important;
+  max-width:calc(100vw - 50px) !important;
+  height:214px !important;
+  min-height:0 !important;
+  margin:0 !important;
+  border-radius:20px !important;
+  background:linear-gradient(180deg, rgba(44,39,35,.96), rgba(28,24,21,.97)) !important;
+  border:1px solid rgba(205,175,115,.22) !important;
+  box-shadow:0 18px 40px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,240,205,.05) !important;
+  counter-reset:q;
+}
+.drex-stats .drex-qstack::before{
+  content:"”";
+  position:absolute; left:17px; top:-16px;
+  font-family:Georgia,serif; font-size:62px; line-height:1;
+  color:rgba(198,166,104,.34);
+}
+.drex-stats .drex-q{
+  position:absolute !important;
+  left:0 !important; right:0 !important;
+  top:0 !important;
+  padding:0 !important;
+  counter-increment:q;
+}
+.drex-stats .drex-q p{
+  position:absolute; left:26px; right:26px; top:66px;
+  margin:0 !important;
+  font-family:Amiri, "Amiri Quran", Georgia, serif !important;
+  font-size:22px !important; line-height:36px !important;
+  color:#f6f1e8 !important;
+  text-align:right;
+}
+.drex-stats .drex-q small{
+  position:absolute; right:64px; top:24px;
+  font-family:Cairo, "Readex Pro", system-ui, sans-serif !important;
+  font-size:10.7px !important; line-height:14px !important;
+  color:#9c9081 !important; opacity:1 !important;
+  margin:0 !important; text-align:right;
+}
+/* waveform + counter, drawn by CSS on the quote itself */
+.drex-stats .drex-q::before{
+  content:"";
+  position:absolute; left:51px; top:167px; width:222px; height:25px;
+  background:repeating-linear-gradient(90deg,
+     rgba(233,207,149,.90) 0 1.5px, transparent 1.5px 3.5px,
+     rgba(233,207,149,.45) 3.5px 5px, transparent 5px 7.5px);
+  -webkit-mask-image:linear-gradient(180deg, transparent 8%, #000 30%, #000 70%, transparent 92%);
+          mask-image:linear-gradient(180deg, transparent 8%, #000 30%, #000 70%, transparent 92%);
+  opacity:.85;
+}
+.drex-stats .drex-q::after{
+  content:"1 / 7";
+  position:absolute; left:19px; top:174px;
+  font-family:Arial, "Liberation Sans", sans-serif;
+  font-size:11.5px; line-height:12px; font-weight:500;
+  color:#8d8375; letter-spacing:.01em; direction:ltr;
+}
+/* static per-cell number: always matches data-i, in both languages */
+.drex-stats .drex-q[data-i="1"]::after{content:"2 / 7";}
+.drex-stats .drex-q[data-i="2"]::after{content:"3 / 7";}
+.drex-stats .drex-q[data-i="3"]::after{content:"4 / 7";}
+.drex-stats .drex-q[data-i="4"]::after{content:"5 / 7";}
+.drex-stats .drex-q[data-i="5"]::after{content:"6 / 7";}
+.drex-stats .drex-q[data-i="6"]::after{content:"7 / 7";}
+html[lang="en"] .drex-q p{text-align:left;}
+html[lang="en"] .drex-q small{right:auto; left:64px; text-align:left;}
+
+/* ---- voice row ---- */
+.drex-stats .drex-srow{
+  position:absolute !important;
+  left:50% !important; transform:translateX(-50%) !important;
+  top:467px !important;
+  width:393px !important;
+  max-width:100vw !important;
+  height:70px !important;
+  margin:0 !important;
+  padding:0 !important;
+  display:flex !important;
+  justify-content:center !important;
+  align-items:flex-start !important;
+  gap:4px !important;
+  overflow:visible !important;
+  -webkit-mask-image:none !important; mask-image:none !important;
+}
+.drex-stats .drex-cell{width:52px !important;height:70px !important;}
+.drex-stats .drex-cell .drex-ring{left:4px !important;top:2px !important;width:44px !important;height:44px !important;inset:auto !important;opacity:.55 !important;}
+.drex-stats .drex-cell .drex-thumb{width:40px !important;height:40px !important;margin:2px auto 0 !important;}
+.drex-stats .drex-cell span{font-size:10px !important;line-height:12px !important;margin-top:6px !important;color:#bfa677 !important;}
+.drex-stats .drex-cell.home .drex-ring, .drex-stats .drex-cell.playing .drex-ring{opacity:1 !important;border-color:#e6cb8b !important;box-shadow:0 0 16px rgba(230,203,139,.30) !important;}
+
+/* ---- the frame has none of these ---- */
+.drex-stats .drex-stateline, .drex-stats .drex-fline, .drex-stats .drex-avl{display:none !important;}
+
+/* English heading is wider than the Arabic one; keep it inside the frame */
+html[lang="en"] .drex-stats .drex-hear{font-size:34px !important;letter-spacing:-.01em !important;}
+html[lang="en"] .drex-stats .drex-cell span{font-size:9px !important;line-height:11px !important;}
+
+/* ---- the two nodes (avatar + card play button), injected only when missing ---- */
+.drex-stats .drex-qstack .dn-av{
+  position:absolute; right:19px; top:19px; width:35px; height:35px; border-radius:50%;
+  overflow:hidden; display:flex; align-items:center; justify-content:center; background:#241d15;
+  box-shadow:0 0 0 1px rgba(214,182,120,.8), 0 0 14px rgba(214,182,120,.25);
+}
+.drex-stats .drex-qstack .dn-av svg{width:100%;height:100%;display:block;filter:brightness(.84) saturate(.92);}
+.drex-stats .drex-qstack .dn-pb{
+  position:absolute; left:283px; top:160px; width:40px; height:40px; border-radius:50%;
+  border:0; padding:0; cursor:pointer;
+  background:radial-gradient(circle at 36% 30%, #fbe9bb, #d2a75d 62%, #ab813e 100%);
+  box-shadow:0 6px 16px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,240,200,.32), 0 0 20px rgba(230,190,120,.28);
+}
+.drex-stats .drex-qstack .dn-pb::after{
+  content:""; position:absolute; left:14px; top:12px; width:0; height:0;
+  border-left:12px solid #2b2010; border-top:8px solid transparent; border-bottom:8px solid transparent;
+}
+.drex-stats .drex-qstack .dn-pb.on::after{
+  left:13px; top:11px; width:14px; height:18px; border:0;
+  background:linear-gradient(90deg,#2b2010 0 4px, transparent 4px 10px, #2b2010 10px 14px);
+}
+html[lang="en"] .drex-stats .drex-qstack .dn-pb{left:auto;right:20px;}
