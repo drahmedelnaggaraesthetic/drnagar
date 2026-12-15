@@ -416,16 +416,16 @@
   // Item 14 (approved wording): no numbers on the site, a reassurance note instead.
   var PRICE_COPY = {
     ar: {
-      h: 'الأسعار بتتحدد بعد الفحص',
-      l: ['بدون مبالغة، وكل حالة ليها تفاصيلها.',
-          'بتعرف الرقم كامل في الاستشارة، قبل أي خطوة.',
-          'والسعر اللي بتعرفه هو اللي بتدفعه.']
+      h: 'التكلفة بتوصلك مكتوبة ومفصّلة',
+      l: ['الاستشارة بتحدد اللي محتاجين نعمله، وبعدها التكلفة بتبقى واضحة.',
+          'بتعرفها كاملة ومكتوبة قبل أي إجراء.',
+          'وكل بند فيها واضح، تعرف إنت بتدفع في إيه.']
     },
     en: {
-      h: 'Pricing is set after your assessment',
-      l: ['No exaggeration, and every case has its own details.',
-          'You know the full figure at your consultation, before any step.',
-          'The price you are told is the price you pay.']
+      h: 'Your cost arrives in writing, itemised',
+      l: ['The consultation sets out what needs to be done, and the cost follows from it.',
+          'You receive it in full, in writing, before any procedure.',
+          'Every item is clear, so you know exactly what you are paying for.']
     }
   };
 
