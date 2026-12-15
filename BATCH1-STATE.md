@@ -27,15 +27,22 @@ Nothing pushed. Publishing stays with main + the doctor's device code.
    - copy fixed: the "بضغطة واحدة يصل ملفك" promise is gone (AR + EN), identity step text now says
      what really happens.
 
-## Blocking item (needs a decision, not code)
+## Config (decided by main, 07:37)
 
-The `/intake` route does not exist on the clinic worker yet, so on the live site the submit shows the
-honest error state, never a fake confirmation. One of:
-- deploy an intake route on `clinic-analytics-production` (KV/D1 + optional email), or
-- point `SUBMIT_ENDPOINT` at an inbox/service the clinic owns.
-The endpoint string lives in one place: the fetch URL in the Consultation chunk.
+- Intake endpoint and clinic email are **deployment settings**, not hardcoded:
+  `window.DRE_INTAKE_URL` and `window.DRE_CLINIC_EMAIL`, both set at the top of
+  `assets/clinic-fixes-20261215.js`. The Consultation chunk reads `window.DRE_INTAKE_URL`.
+- The email chip is hidden while `DRE_CLINIC_EMAIL` is empty (no address is published until the doctor confirms one).
 
-Also open: which address appears as the clinic email (currently the Gmail above, marked for approval).
+## Next: intake route on the worker (approved option A)
+
+Deploy `POST /intake` on `clinic-analytics-production`:
+- validate + store the request in KV (key `req:<ref>`), generate the reference on the server
+  (`ELN-26-####`) and return it; the page shows the server's number, not its own.
+- send the notification to an address read from a Worker variable (`CLINIC_EMAIL`), never hardcoded.
+- respond 200 `{ok:true, ref}` only after the KV write succeeds.
+- needs Cloudflare dashboard access (vault: "Cloudflare (drahmedelnaggar90@gmail.com)").
+Until that route exists the page shows the honest error state, never a false confirmation.
 
 ## Not started
 Items 8 (arabize), 10 (real links + library anchors), 11 (section content before JS),
