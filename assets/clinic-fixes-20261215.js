@@ -18,7 +18,7 @@
     branches: [
       { ar: 'مصر الجديدة', en: 'Heliopolis', aAr: '٨٣ شارع الميرغني', aEn: '83 El-Merghany St', map: 'https://maps.app.goo.gl/6reVpWCjq7KdHFNa8' },
       { ar: 'التجمع الخامس', en: 'Fifth Settlement', aAr: 'شمال التسعين، جوار مسجد حسن الشربتلي، مركز UMC، الدور الثاني، عيادة ٢٢٦', aEn: 'North 90th St, next to Hassan El-Sharbatly mosque, UMC center, 2nd floor, clinic 226', map: 'https://maps.app.goo.gl/TCCpTL85uMBjSYqu9' },
-      { ar: 'عيادة المتحف المصري الجديد', en: 'Grand Egyptian Museum clinic', aAr: 'شارع المنصورية، جوار Superior Pyramids Inn، الهرم', aEn: 'El-Mansoureya St, next to Superior Pyramids Inn, Haram', map: 'https://share.google/KtIsIQYK7mWtealQf' }
+      { ar: 'عيادة المتحف المصري الجديد', en: 'Grand Egyptian Museum clinic', aAr: 'شارع المنصورية، جوار Superior Pyramids Inn، الهرم', aEn: 'El-Mansoureya St, next to Superior Pyramids Inn, Haram', map: '' }
     ]
   };
 
@@ -64,9 +64,10 @@
     wrap.className = 'cfx-foot';
     wrap.setAttribute('data-cfx', 'foot');
     var branches = CONTACT.branches.map(function (b) {
-      return '<a class="cfx-foot-branch" href="' + b.map + '" target="_blank" rel="noreferrer">' +
-        '<b>' + esc(l === 'ar' ? b.ar : b.en) + '</b>' +
-        '<span>' + esc(l === 'ar' ? b.aAr : b.aEn) + ' · ' + t.map + '</span></a>';
+      var inner = '<b>' + esc(l === 'ar' ? b.ar : b.en) + '</b>' +
+        '<span>' + esc(l === 'ar' ? b.aAr : b.aEn) + (b.map ? ' · ' + t.map : '') + '</span>';
+      return b.map ? '<a class="cfx-foot-branch" href="' + b.map + '" target="_blank" rel="noreferrer">' + inner + '</a>'
+                   : '<div class="cfx-foot-branch">' + inner + '</div>';
     }).join('');
     wrap.innerHTML =
       '<div><p class="cfx-foot-title">' + t.title + '</p>' +
@@ -122,11 +123,94 @@
     });
   }
 
+
+  // Any phone number written as plain text becomes tappable (report item 3: no dead number).
+  var PHONE_RE = /(\+20\s?121\s?030\s?4060|0121\s?030\s?4060|01210304060)/;
+  function linkNumbers() {
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentElement;
+        if (!p || p.closest('a,script,style,textarea,select,option,.cfx-num,[data-cfx]')) return NodeFilter.FILTER_REJECT;
+        return PHONE_RE.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (n) {
+      var parts = n.nodeValue.split(PHONE_RE);
+      if (parts.length < 2) return;
+      var frag = document.createDocumentFragment();
+      parts.forEach(function (part, i) {
+        if (i % 2 === 1) {
+          var a = document.createElement('a');
+          a.href = 'tel:' + CONTACT.phone;
+          a.className = 'cfx-tel';
+          a.textContent = part;
+          frag.appendChild(a);
+        } else if (part) frag.appendChild(document.createTextNode(part));
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+  }
+
+  // Floating layer steps aside while the patient scrolls down, comes back on the way up.
+  var lastY = 0, ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY || 0;
+      var down = y > lastY + 6 && y > 120;
+      var up = y < lastY - 6;
+      if (down) document.documentElement.classList.add('cfx-scroll-down');
+      else if (up || y <= 80) document.documentElement.classList.remove('cfx-scroll-down');
+      lastY = y;
+      ticking = false;
+    });
+  }
+
+  function cardLink() {
+    var path = location.pathname.replace(/\/en(?=\/|$)/, '');
+    if (path.indexOf('/symbols') !== 0) return;
+    if (document.querySelector('[data-cfx="symbols-card"]')) return;
+    var l = lang();
+    var a = document.createElement('a');
+    a.href = l === 'ar' ? '/card/' : '/en/card/';
+    a.className = 'cfx-card-link';
+    a.setAttribute('data-cfx', 'symbols-card');
+    a.textContent = l === 'ar' ? 'رسالة 2027 ↗' : '2027 message ↗';
+    (document.querySelector('main') || document.body).appendChild(a);
+  }
+
+
+  // The Arabic build converts digits to Arabic-Indic everywhere; a phone number must stay Latin.
+  var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+  function latinDigits() {
+    var any = false;
+    document.querySelectorAll('.cfx-num').forEach(function (el) {
+      var t = el.textContent;
+      var out = '';
+      for (var i = 0; i < t.length; i++) {
+        var k = AR_DIGITS.indexOf(t[i]);
+        out += k > -1 ? String(k) : t[i];
+      }
+      if (out !== t) { el.textContent = out; any = true; }
+    });
+    return any;
+  }
+
+
+
   function start() {
     mount();
     navLink();
+    linkNumbers();
+    cardLink();
+    latinDigits();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    lastY = window.scrollY || 0;
     var root = document.getElementById('root') || document.body;
-    new MutationObserver(function () { mount(); navLink(); }).observe(root, { childList: true, subtree: true });
+    new MutationObserver(function () { mount(); navLink(); linkNumbers(); latinDigits(); }).observe(root, { childList: true, subtree: true });
     new MutationObserver(function () { mount(); navLink(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
 
