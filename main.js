@@ -19068,7 +19068,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
         },
         children: [
           /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("img", { className: "dre5-ba-img", src: after, alt: altAfter, draggable: false }),
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "dre5-ba-top", style: { width: `${pos}%` }, children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("img", { className: "dre5-ba-img", src: before, alt: altBefore, draggable: false }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "dre5-ba-top", style: { width: "100%", "--ba-p": `${pos}%` }, children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("img", { className: "dre5-ba-img", src: before, alt: altBefore, draggable: false }) }),
           /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "dre5-ba-tag dre5-ba-tag-b", children: labelBefore }),
           /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "dre5-ba-tag dre5-ba-tag-a", children: labelAfter }),
           /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "dre5-ba-line", style: { left: `${pos}%` }, children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("span", { className: "dre5-ba-grip", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("svg", { width: "14", height: "10", viewBox: "0 0 14 10", fill: "none", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("path", { d: "M4 1 1 5l3 4M10 1l3 4-3 4", stroke: "currentColor", strokeWidth: "1.4", strokeLinecap: "round", strokeLinejoin: "round" }) }) }) })

@@ -593,7 +593,7 @@
         if (tagA) { tagA.style.left = rtl ? '10px' : 'auto'; tagA.style.right = rtl ? 'auto' : '10px'; }
         var p = 50;
         var apply = function () {
-          top.style.width = p + '%';
+          top.style.setProperty('--ba-p', p + '%');
           line.style.left = rtl ? 'auto' : p + '%';
           line.style.right = rtl ? p + '%' : 'auto';
           el.setAttribute('aria-valuenow', String(Math.round(p)));
