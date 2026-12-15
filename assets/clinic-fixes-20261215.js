@@ -687,7 +687,11 @@
     if (bar.parentElement !== main) main.insertBefore(bar, main.firstChild);
   }
 
+  var RESUME_TRIES = 0;
+
   function resumeBar() {
+    if (RESUME_TRIES > 8) return;
+    RESUME_TRIES++;
     var path = route();
     var onHome = path === '/';
     var onConsult = path === '/consultation';
@@ -728,6 +732,8 @@
     homeTopics();
     procWa();
     resumeBar();
+    setTimeout(resumeBar, 900);
+    setTimeout(resumeBar, 2600);
     fixCompare();
     arabicEyebrows();
     latinDigits();
@@ -735,7 +741,7 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     lastY = window.scrollY || 0;
     var root = document.getElementById('root') || document.body;
-    new MutationObserver(function () { mount(); navLink(); bookCta(); standaloneCta(); realLinks(); crumbs(); libraryAllTopics(); serviceBooking(); pricingNote(); homeTopics(); procWa(); resumeBar(); fixCompare(); arabicEyebrows(); linkNumbers(); latinDigits(); isolateLatin(); }).observe(root, { childList: true, subtree: true });
+    new MutationObserver(function () { mount(); navLink(); bookCta(); standaloneCta(); realLinks(); crumbs(); libraryAllTopics(); serviceBooking(); pricingNote(); homeTopics(); procWa(); fixCompare(); arabicEyebrows(); linkNumbers(); latinDigits(); isolateLatin(); }).observe(root, { childList: true, subtree: true });
     new MutationObserver(function () { mount(); navLink(); bookCta(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
 
