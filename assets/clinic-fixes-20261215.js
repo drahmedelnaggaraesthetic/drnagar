@@ -8,7 +8,7 @@
 
   // Deployment settings. Change them here only; nothing is hardcoded in the app.
   window.DRE_INTAKE_URL = window.DRE_INTAKE_URL || 'https://clinic-analytics-production.drahmedelnaggar90.workers.dev/intake';
-  window.DRE_CLINIC_EMAIL = window.DRE_CLINIC_EMAIL || ''; // set once the doctor confirms the address
+  window.DRE_CLINIC_EMAIL = window.DRE_CLINIC_EMAIL || 'nagaraesthetic@gmail.com'; // confirmed by the doctor 15 Dec 2026
 
   var CONTACT = {
     phone: '+201210304060',
@@ -28,18 +28,22 @@
       call: 'اتصال مباشر', callSub: 'خط الحجز والتنسيق',
       wa: 'واتساب', waSub: 'رسالة مكتوبة',
       mail: 'بريد العيادة', mailSub: 'للتأكيد المكتوب والتقارير',
-      hours: 'الرد على المرضى: يوميًا ما عدا الجمعة، من ٢ م إلى ١٠ م بتوقيت القاهرة.',
+      hours: 'المواعيد بالحجز المسبق، والمواعيد بتتحدد معاك.',
       branches: 'الفروع الثلاثة',
-      map: 'الخريطة ↗'
+      map: 'الخريطة ↗',
+      book: 'احجز استشارة',
+      bookSub: 'اختر الوقت اللي يناسبك'
     },
     en: {
       title: 'Contact the clinic',
       call: 'Call the clinic', callSub: 'Booking and coordination line',
       wa: 'WhatsApp', waSub: 'Written message',
       mail: 'Clinic email', mailSub: 'Written confirmation and reports',
-      hours: 'Patient replies: daily except Friday, 2 pm to 10 pm Cairo time.',
+      hours: 'By prior booking: your appointment time is arranged with you directly.',
       branches: 'The three clinics',
-      map: 'Map ↗'
+      map: 'Map ↗',
+      book: 'Book a consultation',
+      bookSub: 'Pick a time that suits you'
     }
   };
 
@@ -50,11 +54,26 @@
   var ICON = {
     phone: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8c1.1 2.2 2.9 4 5.1 5.1l1.7-1.7c.2-.2.5-.3.8-.2 1 .3 2 .5 3.1.5.4 0 .7.3.7.7V18c0 .4-.3.7-.7.7C9.6 18.7 5.3 14.4 5.3 8.4c0-.4.3-.7.7-.7h2.8c.4 0 .7.3.7.7 0 1.1.2 2.1.5 3.1.1.3 0 .6-.2.8l-1.7 1.7z"/></svg>',
     wa: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 00-8.6 15L2 22l5.1-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-1.2-.5-2.2-1.5-2.7-2.7-.1-.2-.1-.4.1-.5l.9-.7c.2-.1.2-.3.1-.5l-.8-1.6c-.1-.2-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.7.8-.7 1.9 0 3 .9 1.6 2.2 2.9 3.8 3.8 1.1.7 2.2.7 3 0 .3-.2.4-.5.4-.7v-.5c0-.2-.1-.4-.3-.5z"/></svg>',
+    cal: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 2h1.5v2h5V2H16v2h2.5A1.5 1.5 0 0120 5.5v13A1.5 1.5 0 0118.5 20h-13A1.5 1.5 0 014 18.5v-13A1.5 1.5 0 015.5 4H8V2zm10.5 7h-13v9.5h13V9zM9 11h2v2H9v-2zm4 0h2v2h-2v-2z"/></svg>',
     mail: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zm1.4 2L12 11.6 18.6 7H5.4zM19 9.2l-6.4 4.5a1 1 0 01-1.2 0L5 9.2V17h14V9.2z"/></svg>'
   };
 
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; });
+  }
+
+  function BOOK_HREF() {
+    return '/#/consultation';
+  }
+
+  // The header already carries a request button; make its promise the same booking promise as everywhere else.
+  function bookCta() {
+    var l = lang();
+    var label = l === 'ar' ? 'احجز استشارة ↗' : 'Book a consultation ↗';
+    document.querySelectorAll('.dre-brandcta').forEach(function (a) {
+      if (a.textContent.trim() !== label) a.textContent = label;
+      if (a.getAttribute('href') !== BOOK_HREF()) a.setAttribute('href', BOOK_HREF());
+    });
   }
 
   function build() {
@@ -71,6 +90,8 @@
     }).join('');
     wrap.innerHTML =
       '<div><p class="cfx-foot-title">' + t.title + '</p>' +
+      '<a class="cfx-book" href="' + BOOK_HREF() + '" data-cfx="book">' + ICON.cal +
+        '<span><b>' + t.book + '</b><small>' + t.bookSub + '</small></span></a>' +
       '<div class="cfx-foot-quick">' +
         '<a href="tel:' + CONTACT.phone + '">' + ICON.phone + '<span><b dir="ltr">' + CONTACT.phoneDisplay + '</b><small>' + t.callSub + '</small></span></a>' +
         '<a href="https://wa.me/' + CONTACT.whatsapp + '?text=' + encodeURIComponent(l === 'ar' ? 'مرحبًا، أوّد حجز استشارة مع د. أحمد النجار.' : 'Hello, I would like to book a consultation with Dr. Ahmed Elnagar.') + '" target="_blank" rel="noreferrer">' + ICON.wa + '<span><b>' + t.wa + '</b><small>' + t.waSub + '</small></span></a>' +
@@ -201,17 +222,34 @@
 
 
 
+
+  // Latin runs inside Arabic sentences must not be reordered by bidi (e.g. "4D،" / "1500nm").
+  var MIX_SEL = 'h1,h2,h3,h4,p,.dre-h3,.dre-opt-title,.dre-opt-desc,.dre-kv-v,.dre-pass-ref,.dre-tooltag,.dre-badge,figcaption,summary';
+  function isolateLatin() {
+    document.querySelectorAll(MIX_SEL).forEach(function (el) {
+      if (el.querySelector('bdi[data-cfx]')) return;
+      var txt = el.textContent || '';
+      if (!/[A-Za-z]{2}/.test(txt) || !/[\u0600-\u06FF]/.test(txt)) return;
+      var html = el.innerHTML;
+      if (/<[a-z]/i.test(html)) return; // only plain-text headings
+      var out = txt.replace(/([A-Za-z][A-Za-z0-9+.\-]*(?:\s+[A-Za-z0-9+.\-]+)*)/g, '<bdi dir="ltr" data-cfx="1">$1</bdi>');
+      if (out !== txt) el.innerHTML = out;
+    });
+  }
+
   function start() {
     mount();
     navLink();
     linkNumbers();
     cardLink();
+    bookCta();
     latinDigits();
+    isolateLatin();
     window.addEventListener('scroll', onScroll, { passive: true });
     lastY = window.scrollY || 0;
     var root = document.getElementById('root') || document.body;
-    new MutationObserver(function () { mount(); navLink(); linkNumbers(); latinDigits(); }).observe(root, { childList: true, subtree: true });
-    new MutationObserver(function () { mount(); navLink(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    new MutationObserver(function () { mount(); navLink(); bookCta(); linkNumbers(); latinDigits(); isolateLatin(); }).observe(root, { childList: true, subtree: true });
+    new MutationObserver(function () { mount(); navLink(); bookCta(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
