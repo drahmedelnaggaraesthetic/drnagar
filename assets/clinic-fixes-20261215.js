@@ -237,18 +237,35 @@
     });
   }
 
+  // Standalone pages (/card/, /symbols/, /samar/, /christmas/) have no site footer:
+  // give them the same booking route instead of leaving a page with no way to book.
+  function standaloneCta() {
+    var existing = document.querySelector('[data-cfx="fab-book"]');
+    if (document.querySelector('[data-cfx="foot"]')) { if (existing) existing.remove(); return; }
+    var l = lang();
+    var label = l === 'ar' ? 'احجز استشارة' : 'Book a consultation';
+    if (existing) { if (existing.textContent.indexOf(label) < 0) existing.innerHTML = ICON.cal + '<span>' + label + '</span>'; return; }
+    var a = document.createElement('a');
+    a.className = 'cfx-fab-book';
+    a.setAttribute('data-cfx', 'fab-book');
+    a.href = BOOK_HREF();
+    a.innerHTML = ICON.cal + '<span>' + label + '</span>';
+    document.body.appendChild(a);
+  }
+
   function start() {
     mount();
     navLink();
     linkNumbers();
     cardLink();
     bookCta();
+    standaloneCta();
     latinDigits();
     isolateLatin();
     window.addEventListener('scroll', onScroll, { passive: true });
     lastY = window.scrollY || 0;
     var root = document.getElementById('root') || document.body;
-    new MutationObserver(function () { mount(); navLink(); bookCta(); linkNumbers(); latinDigits(); isolateLatin(); }).observe(root, { childList: true, subtree: true });
+    new MutationObserver(function () { mount(); navLink(); bookCta(); standaloneCta(); linkNumbers(); latinDigits(); isolateLatin(); }).observe(root, { childList: true, subtree: true });
     new MutationObserver(function () { mount(); navLink(); bookCta(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
 
