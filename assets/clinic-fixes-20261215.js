@@ -7,7 +7,7 @@
   window.__clinicFixes = 1;
 
   // Deployment settings. Change them here only; nothing is hardcoded in the app.
-  window.DRE_INTAKE_URL = window.DRE_INTAKE_URL || 'https://clinic-analytics-production.drahmedelnaggar90.workers.dev/intake';
+  window.DRE_INTAKE_URL = window.DRE_INTAKE_URL || 'https://clinic-intake.drahmedelnaggar90.workers.dev/intake';
   window.DRE_CLINIC_EMAIL = window.DRE_CLINIC_EMAIL || 'nagaraesthetic@gmail.com'; // confirmed by the doctor 15 Dec 2026
 
   var CONTACT = {
