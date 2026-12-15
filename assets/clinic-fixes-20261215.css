@@ -230,3 +230,24 @@ html.dre-typing .cfx-fab-book { opacity: 0; pointer-events: none; }
 .cfx-price-note .cfx-price-rule { width: 46px; height: 2px; margin: 14px 0 18px; border-radius: 2px; background: linear-gradient(90deg,#d8b76a,#b08a4f); }
 .cfx-price-note p { margin: 0 0 6px; font-size: 15px; line-height: 1.9; font-weight: 350; color: #efe8da; text-wrap: pretty; }
 .cfx-price-note p.cfx-price-promise { margin: 24px 0 0; font-size: 16.5px; line-height: 1.85; font-weight: 500; color: #d8b76a; }
+
+/* Item 5: home links straight to real topic pages. */
+.cfx-home-topics { margin: 30px 0 6px; padding: 24px 14px 20px; border-top: 1px solid rgba(211,175,109,.22); }
+.cfx-home-topics-h { margin: 0; font-family: Cairo, "Readex Pro", system-ui, "Segoe UI", Tahoma, sans-serif; font-size: 22px; line-height: 1.5; font-weight: 600; color: #d8b76a; }
+.cfx-home-topics-rule { width: 46px; height: 2px; margin: 12px 0 14px; border-radius: 2px; background: linear-gradient(90deg,#d8b76a,#b08a4f); }
+.cfx-home-topics-sub { margin: 0 0 14px; font-size: 13.5px; line-height: 1.8; color: #b9b2a6; }
+.cfx-home-topics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.cfx-home-topics-grid a.cfx-home-topic { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 46px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(211,175,109,.26); color: #efe8da; text-decoration: none; font-size: 13.5px; line-height: 1.5; }
+.cfx-home-topics-grid a.cfx-home-topic span { color: var(--dre-gold); }
+.cfx-home-topics-all { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; color: var(--dre-gold); font-weight: 600; font-size: 14px; text-decoration: none; }
+
+/* Item 13 polish: the existing before/after slider. */
+.dre-compare, .dre-compare-frame { width: 100%; max-width: 100%; margin-inline: 0; }
+.dre-compare-frame .dre5-ba { width: 100%; max-width: 100%; display: block; }
+.dre-compare-frame .dre5-ba-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dre-compare-frame .dre5-ba-top { position: absolute; top: 0; bottom: 0; overflow: hidden; }
+.dre-compare-frame .dre5-ba-top .dre5-ba-img { position: absolute; top: 0; bottom: 0; height: 100%; }
+.dre-compare-frame .dre5-ba-tag { position: absolute; top: 10px; z-index: 3; font-size: 12px; padding: 3px 9px; border-radius: 999px; }
+.dre-compare-frame .dre5-ba-grip { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; min-width: 38px; }
+.dre-compare-frame .dre5-ba-line { touch-action: none; }
+.dre-compare-frame .dre5-ba { touch-action: pan-y; }

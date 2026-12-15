@@ -499,6 +499,122 @@
     if (sec && sec.parentElement && sec.nextElementSibling !== note) sec.parentElement.insertBefore(note, sec.nextSibling);
   }
 
+  // Item 5: the home page links to real topic pages instead of stopping at the library door.
+  var HOME_TOPICS = [
+    ['a-rhinoplasty', 'تجميل الأنف', 'Rhinoplasty'],
+    ['a-blepharoplasty', 'شد الجفون', 'Eyelid surgery'],
+    ['a-smas', 'شد الوجه والرقبة', 'Face and neck lift'],
+    ['a-vaser4d', 'نحت القوام بالفيزر', '4D VASER contouring'],
+    ['b-full_abdominoplasty', 'شد البطن الكلي', 'Full abdominoplasty'],
+    ['b-mommy_makeover', 'باقة ما بعد الولادة', 'Mommy makeover'],
+    ['a-botox', 'البوتوكس', 'Botox'],
+    ['f-filler', 'الفيلر التشريحي', 'Anatomical filler'],
+    ['a-otoplasty', 'تجميل الأذن', 'Ear reshaping'],
+    ['b-gynecomastia', 'التثدي للرجال', 'Gynaecomastia']
+  ];
+
+  function homeTopics() {
+    var path = route();
+    if (path !== '/') return;
+    var en = lang() === 'en';
+    var foot = document.querySelector('.dre6-foot');
+    var box = document.querySelector('[data-cfx="home-topics"]');
+    if (!box) {
+      box = document.createElement('section');
+      box.className = 'cfx-home-topics';
+      box.setAttribute('data-cfx', 'home-topics');
+    }
+    var h = en ? 'Start from the procedure' : 'ابدأ من الإجراء نفسه';
+    var sub = en ? 'Every procedure has its own page: technique, candidates, recovery.' : 'كل إجراء له صفحة: التقنية، من يناسبه، والتعافي.';
+    var items = HOME_TOPICS.map(function (x) {
+      var href = (en ? '/en/library/topics/' : '/library/topics/') + x[0] + '/';
+      return '<a class="cfx-home-topic" href="' + href + '">' + (en ? x[2] : x[1]) + '<span aria-hidden="true">↗</span></a>';
+    }).join('');
+    var allHref = en ? '/en/library/' : '/library/';
+    var allTxt = en ? 'All topics' : 'كل المواضيع';
+    var html = '<h2 class="cfx-home-topics-h">' + h + '</h2><div class="cfx-home-topics-rule"></div>' +
+      '<p class="cfx-home-topics-sub">' + sub + '</p>' +
+      '<div class="cfx-home-topics-grid">' + items + '</div>' +
+      '<a class="cfx-home-topics-all" href="' + allHref + '">' + allTxt + ' <span aria-hidden="true">↗</span></a>';
+    if (box.getAttribute('data-lang') !== (en ? 'en' : 'ar')) {
+      box.innerHTML = html;
+      box.setAttribute('data-lang', en ? 'en' : 'ar');
+    }
+    var anchor = document.querySelector('[data-cfx="svc-book"]') || foot;
+    if (anchor && anchor.parentElement && box.nextElementSibling !== anchor) anchor.parentElement.insertBefore(box, anchor);
+  }
+
+  // Item 13 (polish): the existing before/after slider - alignment, RTL direction, one-finger drag.
+  function fixCompare() {
+    var rtl = (getComputedStyle(document.documentElement).direction === 'rtl');
+    var nodes = document.querySelectorAll('.dre5-ba');
+    for (var i = 0; i < nodes.length; i++) {
+      (function (el) {
+        if (el.getAttribute('data-cfx-cmp') === '1') return;
+        el.setAttribute('data-cfx-cmp', '1');
+        var top = el.querySelector('.dre5-ba-top');
+        var line = el.querySelector('.dre5-ba-line');
+        var base = el.querySelector('img.dre5-ba-img');
+        var tagB = el.querySelector('.dre5-ba-tag-b');
+        var tagA = el.querySelector('.dre5-ba-tag-a');
+        if (!top || !line || !base) return;
+        var applyAspect = function () {
+          if (base.naturalWidth && base.naturalHeight) {
+            el.style.aspectRatio = base.naturalWidth + ' / ' + base.naturalHeight;
+          }
+        };
+        applyAspect();
+        if (!base.complete) base.addEventListener('load', applyAspect, { once: true });
+        top.style.left = rtl ? 'auto' : '0';
+        top.style.right = rtl ? '0' : 'auto';
+        if (tagB) { tagB.style.left = rtl ? 'auto' : '10px'; tagB.style.right = rtl ? '10px' : 'auto'; }
+        if (tagA) { tagA.style.left = rtl ? '10px' : 'auto'; tagA.style.right = rtl ? 'auto' : '10px'; }
+        var p = 50;
+        var apply = function () {
+          top.style.width = p + '%';
+          line.style.left = rtl ? 'auto' : p + '%';
+          line.style.right = rtl ? p + '%' : 'auto';
+          el.setAttribute('aria-valuenow', String(Math.round(p)));
+        };
+        apply();
+        var move = function (clientX) {
+          var r = el.getBoundingClientRect();
+          if (!r.width) return;
+          var raw = ((clientX - r.left) / r.width) * 100;
+          p = Math.max(2, Math.min(98, rtl ? 100 - raw : raw));
+          apply();
+        };
+        var dragging = false;
+        el.addEventListener('pointerdown', function (e) {
+          e.stopPropagation();
+          dragging = true;
+          try { el.setPointerCapture(e.pointerId); } catch (err) {}
+          move(e.clientX);
+        }, true);
+        el.addEventListener('pointermove', function (e) {
+          if (!dragging) return;
+          e.stopPropagation();
+          move(e.clientX);
+        }, true);
+        el.addEventListener('pointerup', function (e) { dragging = false; e.stopPropagation(); }, true);
+        el.addEventListener('pointercancel', function () { dragging = false; }, true);
+        el.addEventListener('touchmove', function (e) {
+          if (!e.touches || !e.touches[0]) return;
+          e.preventDefault();
+          move(e.touches[0].clientX);
+        }, { passive: false });
+        el.addEventListener('keydown', function (e) {
+          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+          e.preventDefault();
+          e.stopPropagation();
+          var step = (e.key === 'ArrowRight' ? 4 : -4) * (rtl ? -1 : 1);
+          p = Math.max(2, Math.min(98, p + step));
+          apply();
+        }, true);
+      })(nodes[i]);
+    }
+  }
+
   function start() {
     mount();
     navLink();
@@ -511,13 +627,15 @@
     libraryAllTopics();
     serviceBooking();
     pricingNote();
+    homeTopics();
+    fixCompare();
     arabicEyebrows();
     latinDigits();
     isolateLatin();
     window.addEventListener('scroll', onScroll, { passive: true });
     lastY = window.scrollY || 0;
     var root = document.getElementById('root') || document.body;
-    new MutationObserver(function () { mount(); navLink(); bookCta(); standaloneCta(); realLinks(); crumbs(); libraryAllTopics(); serviceBooking(); pricingNote(); arabicEyebrows(); linkNumbers(); latinDigits(); isolateLatin(); }).observe(root, { childList: true, subtree: true });
+    new MutationObserver(function () { mount(); navLink(); bookCta(); standaloneCta(); realLinks(); crumbs(); libraryAllTopics(); serviceBooking(); pricingNote(); homeTopics(); fixCompare(); arabicEyebrows(); linkNumbers(); latinDigits(); isolateLatin(); }).observe(root, { childList: true, subtree: true });
     new MutationObserver(function () { mount(); navLink(); bookCta(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
 
