@@ -207,3 +207,5 @@ html.dre-typing .cfx-fab-book { opacity: 0; pointer-events: none; }
 .cfx-all-topics b { display: block; font-size: 15px; color: var(--dre-gold); }
 .cfx-all-topics small { display: block; font-size: 12.5px; color: var(--ds-ink-2); margin-top: 2px; }
 .cfx-all-topics { align-self: start; }
+.cfx-all-topics small { color: #cfc7b8; }
+.cfx-crumbs { position: relative; z-index: 1; padding: 6px 0 2px; }

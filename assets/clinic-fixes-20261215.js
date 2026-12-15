@@ -344,8 +344,12 @@
     nav.innerHTML = '<a href="' + (en ? '/en/' : '/') + '">' + (en ? 'Home' : 'الرئيسية') + '</a>' +
       '<span aria-hidden="true">›</span><a href="' + (en ? '/en/library/' : '/library/') + '">' + (en ? 'Medical library' : 'المكتبة الطبية') + '</a>' +
       '<span aria-hidden="true">›</span><span class="here">' + here + '</span>';
-    var main = document.querySelector('main') || document.getElementById('root') || document.body;
-    main.insertBefore(nav, main.firstChild);
+    var head = document.querySelector('.dre-masthead');
+    if (head && head.parentElement) head.parentElement.insertBefore(nav, head.nextSibling);
+    else {
+      var main = document.querySelector('main') || document.getElementById('root') || document.body;
+      main.insertBefore(nav, main.firstChild);
+    }
   }
 
   function route() {
