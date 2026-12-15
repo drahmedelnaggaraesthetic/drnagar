@@ -31,7 +31,7 @@
     }
     /* Rebuild right after the app commits over the prerendered DOM: continue the same sweep. */
     const resume = window.__dreCapture ? 0 : (window.__dreMoSig === sig && typeof window.__dreMoT0 === 'number' ? performance.now() - window.__dreMoT0 : 0);
-    const clone = document.createElement('div');
+    const clone = document.createElement('span');
     clone.className = 'dre7-title dre-mo-title';
     clone.setAttribute('aria-hidden', 'true');
     clone.dataset.sig = sig;
@@ -73,8 +73,9 @@
   };
   const buildMarquee = (lang) => {
     const items = MQ[lang];
-    const track = [];
-    for (let r = 0; r < 2; r++) items.forEach((t) => track.push('<span class="dre5-mq-item"><i></i>' + t + '</span>'));
+    const row = items.map((t) => '<span class="dre5-mq-item"><i></i>' + t + '</span>').join('');
+    /* one exposed row for assistive tech; the duplicated row that closes the loop is inert */
+    const track = [row, '<span class="dre5-mq-dup" aria-hidden="true" inert style="display:contents">' + row + '</span>'];
     const mq = document.createElement('div');
     mq.className = 'dre5-mq dre-mo-mq';
     mq.dataset.lang = lang;
