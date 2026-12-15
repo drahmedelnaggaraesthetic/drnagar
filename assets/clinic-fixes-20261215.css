@@ -1,0 +1,144 @@
+/* clinic-fixes-20261215.css · development-report items 3, 9, 8 (layout layer)
+   Loaded after main.css on every page. Additive only: no existing rule is overridden
+   except the floating elements this batch is meant to fix. */
+
+/* ── 9 · floating elements must never sit on top of content ───────────────── */
+
+/* The 2027 hanging card is removed from the page canvas and lives in the menu now
+   (link added in the navigation). Kept in the DOM so /card/ keeps working. */
+html body .gb-wrap { display: none !important; }
+html body .gb-veil:not(.gb-show) { pointer-events: none !important; }
+
+/* WhatsApp bubble: icon-only disc, clear of the safe area, and it steps aside
+   whenever the patient is typing in a field. */
+.dre-wafab {
+  width: 52px !important;
+  height: 52px !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+  inset-inline-end: 14px !important;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.dre-wafab > span { display: none !important; }
+.dre-wafab > svg { width: 22px !important; height: 22px !important; }
+html.dre-typing .dre-wafab { opacity: 0; transform: translateY(10px) scale(.9); pointer-events: none; }
+
+/* Nothing may end up underneath the floating bubble. */
+body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; }
+
+/* The mini player strip, when present, gets the same clearance. */
+.smr-ln { margin-bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important; }
+
+/* ── 9 · tap targets under 44px and 10–11.6px gold text ───────────────────── */
+.dre-masthead .dre-brandname { min-height: 44px; display: inline-flex; align-items: center; }
+.dre-masthead .dre-brandcta { min-height: 44px; display: inline-flex; align-items: center; }
+.dre6-foot a, .cfx-foot a { min-height: 44px; }
+.dre-navigation > summary { min-height: 44px; display: flex; align-items: center; }
+.smr-hbtn { width: 40px !important; height: 40px !important; }
+
+/* ── 3 · contact block in the footer ──────────────────────────────────────── */
+.cfx-foot {
+  width: 100%;
+  margin: 4px 0 2px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(211, 175, 109, .22);
+  display: grid;
+  gap: 18px;
+  direction: inherit;
+  text-align: start;
+}
+.cfx-foot-title {
+  font-size: 13px;
+  letter-spacing: .04em;
+  color: #d3af6d;
+  margin: 0 0 2px;
+}
+.cfx-foot-quick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.cfx-foot-quick a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 52px;
+  padding: 9px 12px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(211, 175, 109, .3);
+  border-radius: 14px;
+  color: #f1e9dd;
+  font-size: 14px;
+  text-decoration: none;
+  line-height: 1.35;
+}
+.cfx-foot-quick a:active { background: rgba(211, 175, 109, .1); }
+.cfx-foot-quick a svg { flex: none; color: #d3af6d; }
+.cfx-foot-quick a b { font-weight: 600; display: block; overflow-wrap: anywhere; word-break: break-word; }
+.cfx-foot-quick a:last-child { grid-column: 1 / -1; }
+.cfx-foot-quick a span { min-width: 0; }
+.cfx-foot-quick a b { font-size: 13.5px; }
+.cfx-foot-quick a small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cfx-foot-quick a small { display: block; font-size: 12px; color: #9aa0ab; margin-top: 2px; }
+.cfx-foot-branches { display: grid; gap: 9px; }
+.cfx-foot-branch {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #cfd4dc;
+  text-decoration: none;
+  min-height: 44px;
+  padding: 2px 0;
+}
+.cfx-foot-branch b { display: block; color: #f1e9dd; font-weight: 600; margin-bottom: 2px; }
+.cfx-foot-branch span { display: block; color: #9aa0ab; font-size: 12.5px; }
+.cfx-foot-hours {
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: #9aa0ab;
+  margin: 0;
+}
+.cfx-foot-hours b { color: #cfd4dc; font-weight: 600; }
+@media (min-width: 720px) {
+  .cfx-foot-quick { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cfx-foot-branches { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+}
+
+/* 2027 card entry, moved from the page canvas into the menu */
+.cfx-nav-2027 { display: inline-flex; align-items: center; min-height: 44px; font-size: 13.5px; color: #d3af6d; text-decoration: none; letter-spacing: .02em; }
+.dre-desktop-nav .cfx-nav-2027 { padding: 0 10px; }
+
+/* type scale inside the contact chips */
+.cfx-foot .cfx-foot-quick a b { font-size: 13.5px; line-height: 1.3; }
+.cfx-foot .cfx-foot-quick a[href^="tel:"] b { font-size: 15.5px; letter-spacing: .01em; }
+.cfx-foot .cfx-foot-quick a[href^="mailto:"] b { font-size: 12.5px; font-weight: 500; }
+
+/* ── 1·2·5 · consultation intake: identity, submission, confirmation ───────── */
+.cfx-phone { margin-top: 12px; }
+.cfx-phone-row { display: flex; gap: 8px; align-items: stretch; }
+.cfx-phone-row .cfx-cc {
+  width: 108px; flex: none; padding-inline: 8px; text-align: center;
+  font-variant-numeric: tabular-nums; font-size: 13.5px;
+}
+.cfx-phone-row input { flex: 1 1 auto; min-width: 0; letter-spacing: .06em; }
+.cfx-hint { font-size: 12.5px; line-height: 1.7; color: #6f6450; margin: 7px 0 0; }
+.cfx-hint-warn { color: #a4442f; font-weight: 600; }
+.dre-btn[disabled] { opacity: .45; cursor: not-allowed; }
+.cfx-send-wrap { display: grid; gap: 9px; width: 100%; }
+.cfx-sent {
+  width: 100%; border: 1px solid rgba(78, 129, 115, .45); border-radius: 16px;
+  background: rgba(78, 129, 115, .09); padding: 14px 15px; display: grid; gap: 8px;
+}
+.cfx-sent b { font-size: 15px; color: #2f5c4f; letter-spacing: .01em; }
+.cfx-sent p { margin: 0; font-size: 13px; line-height: 1.8; color: #3c4a44; }
+.cfx-err {
+  margin: 0; font-size: 12.5px; line-height: 1.7; color: #8d2f1f;
+  background: rgba(196, 90, 62, .09); border: 1px solid rgba(196, 90, 62, .35);
+  border-radius: 12px; padding: 10px 12px;
+}
+html[dir="ltr"] .cfx-hint, html[dir="ltr"] .cfx-err { text-align: left; }
