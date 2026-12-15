@@ -314,6 +314,68 @@
     hits.forEach(function (n) { n.nodeValue = n.nodeValue.replace(n.nodeValue.trim(), AR_EYEBROW[n.nodeValue.trim()]); });
   }
 
+  // Item 10: internal links should be real URLs, not "/#/route" (crawlable, shareable, openable in a new tab).
+  var REAL_ROUTES = { consultation:1, face:1, rhino:1, travel:1, recovery:1, library:1, body:1, assessment:1, facelift:1, compass:1, symbols:1, card:1, christmas:1, samar:1 };
+
+  function realLinks() {
+    var en = lang() === 'en';
+    document.querySelectorAll('a[href^="/#/"]').forEach(function (a) {
+      var m = (a.getAttribute('href') || '').match(/^\/#\/([a-z0-9_-]+)/);
+      if (!m || !REAL_ROUTES[m[1]]) return;
+      a.setAttribute('href', (en ? '/en/' : '/') + m[1] + '/');
+    });
+    document.querySelectorAll('a[href="/#/"]').forEach(function (a) {
+      a.setAttribute('href', en ? '/en/' : '/');
+    });
+  }
+
+  // Item 10: breadcrumbs on topic pages, and a way from the library to all its topics.
+  function crumbs() {
+    var path = location.pathname.replace(/^\/en(?=\/|$)/, '');
+    var m = path.match(/^\/library\/topics\/([a-z0-9_-]+)\/?$/);
+    if (!m) return;
+    if (document.querySelector('[data-cfx="crumbs"]')) return;
+    var en = lang() === 'en';
+    var nav = document.createElement('nav');
+    nav.className = 'cfx-crumbs';
+    nav.setAttribute('data-cfx', 'crumbs');
+    var h1 = document.querySelector('h1');
+    var here = h1 ? h1.textContent.trim().slice(0, 70) : '';
+    nav.innerHTML = '<a href="' + (en ? '/en/' : '/') + '">' + (en ? 'Home' : 'الرئيسية') + '</a>' +
+      '<span aria-hidden="true">›</span><a href="' + (en ? '/en/library/' : '/library/') + '">' + (en ? 'Medical library' : 'المكتبة الطبية') + '</a>' +
+      '<span aria-hidden="true">›</span><span class="here">' + here + '</span>';
+    var main = document.querySelector('main') || document.getElementById('root') || document.body;
+    main.insertBefore(nav, main.firstChild);
+  }
+
+  function route() {
+    return (location.pathname + (location.hash || '')).replace(/#/g, '').replace(/\/+/g, '/').replace(/^\/en(?=\/|$)/, '').replace(/\/$/, '') || '/';
+  }
+
+  function libraryAllTopics() {
+    var path = route();
+    if (path !== '/library') return;
+    var existing = document.querySelector('[data-cfx="all-topics"]');
+    if (existing) {
+      var f0 = document.querySelector('.dre6-foot');
+      if (f0 && f0.parentElement && existing.nextElementSibling !== f0) f0.parentElement.insertBefore(existing, f0);
+      return;
+    }
+    var en = lang() === 'en';
+    var a = document.createElement('a');
+    a.className = 'cfx-all-topics';
+    a.setAttribute('data-cfx', 'all-topics');
+    a.href = en ? '/en/library/topics/' : '/library/topics/';
+    a.innerHTML = '<b>' + (en ? 'All library topics' : 'كل مواضيع المكتبة') + '</b><small>' +
+      (en ? 'Every procedure in one index' : 'كل إجراء في فهرس واحد') + ' ↗</small>';
+    var foot = document.querySelector('.dre6-foot');
+    if (foot && foot.parentElement) foot.parentElement.insertBefore(a, foot);
+    else {
+      var main = document.querySelector('main') || document.getElementById('root') || document.body;
+      main.appendChild(a);
+    }
+  }
+
   function start() {
     mount();
     navLink();
@@ -321,13 +383,16 @@
     cardLink();
     bookCta();
     standaloneCta();
+    realLinks();
+    crumbs();
+    libraryAllTopics();
     arabicEyebrows();
     latinDigits();
     isolateLatin();
     window.addEventListener('scroll', onScroll, { passive: true });
     lastY = window.scrollY || 0;
     var root = document.getElementById('root') || document.body;
-    new MutationObserver(function () { mount(); navLink(); bookCta(); standaloneCta(); arabicEyebrows(); linkNumbers(); latinDigits(); isolateLatin(); }).observe(root, { childList: true, subtree: true });
+    new MutationObserver(function () { mount(); navLink(); bookCta(); standaloneCta(); realLinks(); crumbs(); libraryAllTopics(); arabicEyebrows(); linkNumbers(); latinDigits(); isolateLatin(); }).observe(root, { childList: true, subtree: true });
     new MutationObserver(function () { mount(); navLink(); bookCta(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
 
