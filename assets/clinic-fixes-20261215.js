@@ -419,13 +419,13 @@
       h: 'الأسعار بتتحدد بعد الفحص',
       l: ['بدون مبالغة، وكل حالة ليها تفاصيلها.',
           'بتعرف الرقم كامل في الاستشارة، قبل أي خطوة.',
-          'ومفيش مبلغ يزيد بعد كده من غير علمك.']
+          'والسعر اللي بتعرفه هو اللي بتدفعه.']
     },
     en: {
       h: 'Pricing is set after your assessment',
       l: ['No exaggeration, and every case has its own details.',
           'You know the full figure at your consultation, before any step.',
-          'And no amount increases afterwards without your knowledge.']
+          'The price you are told is the price you pay.']
     }
   };
 
