@@ -44,6 +44,21 @@ Deploy `POST /intake` on `clinic-analytics-production`:
 - needs Cloudflare dashboard access (vault: "Cloudflare (drahmedelnaggar90@gmail.com)").
 Until that route exists the page shows the honest error state, never a false confirmation.
 
+## Batch 1 review round (all of main's decisions applied)
+
+- consent line under the send button (AR + EN); "تم استلام طلبك" on a dark panel with light text.
+- per-country digit length (CCT table), leading zero stripped, Latin digits in the payload, placeholder follows the country.
+- meter starts at 0 %, 20/20/20/10/15/15 weights, 100 % on a complete file; BMI row disappears when empty.
+- fetch timeout 15 s; draft cleared after a successful send, so the next request gets a new number.
+- "three steps" → "four" in EN too; the applier exits non-zero when a replacement does not match, and refuses fewer than 340 patched pages.
+- bottom bubble / mini strip hide on scroll down; 2027 card is a menu entry (mobile + desktop) plus a link from /symbols/.
+- map links checked one by one: Heliopolis and Fifth Settlement resolve to the right addresses; the Haram share.google link resolves to a non-maps page and was removed, address kept as text.
+- **item 12 done**: 20 treatment pages no longer carry a bare number as their description; each now describes the technique plus that page's own stay / hospital / flying numbers (apply-metadescriptions.py).
+
+## Still open
+1. `/intake` route on the worker (server-side reference number). The page already displays a `ref` returned by the server.
+2. Phone digits on the Arabic pass card render Arabic-Indic: startup-addons.js localises digits after paint. href and payload are Latin; display only. Needs a decision (exempt numeric elements, or keep the site's convention).
+
 ## Not started
 Items 8 (arabize), 10 (real links + library anchors), 11 (section content before JS),
 12 (topic meta descriptions), 13 (cases + booking block), 14 (travel page).
