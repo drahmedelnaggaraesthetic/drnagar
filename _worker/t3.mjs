@@ -1,0 +1,11 @@
+import worker from './clinic-intake.js';
+const env = {};
+const req = (b)=>new Request('https://w.dev/intake',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});
+let r = await worker.fetch(req({name:'تجربة — تجاهل',phone:'+20 1012345678'}),env);
+console.log('NO CONFIG', r.status, await r.text());
+const env2={CLINIC_EMAIL:'nagaraesthetic@gmail.com',EMAIL_API_KEY:'k'};
+globalThis.fetch=async()=>new Response('{}',{status:200});
+r=await worker.fetch(req({name:'تجربة — تجاهل',phone:'+20 1012345678'}),env2);
+console.log('WITH MAIL', r.status, await r.text());
+r=await worker.fetch(new Request('https://w.dev/intake',{method:'OPTIONS'}),env2);
+console.log('OPTIONS', r.status, r.headers.get('access-control-allow-origin'));

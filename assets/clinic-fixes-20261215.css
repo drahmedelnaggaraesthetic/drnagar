@@ -251,3 +251,12 @@ html.dre-typing .cfx-fab-book { opacity: 0; pointer-events: none; }
 .dre-compare-frame .dre5-ba-grip { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; min-width: 38px; }
 .dre-compare-frame .dre5-ba-line { touch-action: none; }
 .dre-compare-frame .dre5-ba { touch-action: pan-y; }
+
+/* Batch 2, item 2: the "unfinished file" line. In flow, one line, never over content. */
+.cfx-resume{display:flex;align-items:center;gap:8px;margin:10px auto;padding:9px 13px;max-width:var(--dre-max,880px);width:calc(100% - 32px);box-sizing:border-box;
+  border:1px solid rgba(211,175,109,.34);border-radius:12px;background:rgba(211,175,109,.07);color:inherit;text-decoration:none;
+  font-size:13px;line-height:1.5}
+.cfx-resume:hover{border-color:rgba(211,175,109,.6);background:rgba(211,175,109,.11)}
+.cfx-resume-dot{width:7px;height:7px;min-width:7px;border-radius:50%;background:#d3af6d;box-shadow:0 0 0 3px rgba(211,175,109,.18)}
+.cfx-resume span:nth-child(2){flex:1}
+.cfx-resume-go{opacity:.75;font-size:13px}

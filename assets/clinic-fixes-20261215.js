@@ -62,8 +62,32 @@
     return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; });
   }
 
+  // Batch 2, item 1: a service page carries its procedure into the consultation,
+  // so the patient never lands on an unselected card. Keys are the SPA routes.
+  var PROC = {
+    '/face': { id: 'facelift', ar: 'شد الوجه والرقبة', en: 'Face and neck lift' },
+    '/body': { id: 'vaser', ar: 'نحت القوام بالفيزر', en: '4D VASER body contouring' },
+    '/rhino': { id: 'rhino', ar: 'تجميل الأنف', en: 'Rhinoplasty' },
+    '/facelift': { id: 'facelift', ar: 'شد الوجه والرقبة', en: 'Face and neck lift' }
+  };
+
+  function procOf() {
+    return PROC[route()] || null;
+  }
+
+  function waText(en) {
+    var p = procOf();
+    if (!p) return en ? 'Hello, I would like to book a consultation with Dr. Ahmed Elnagar.' : 'مرحبًا، أوّد حجز استشارة مع د. أحمد النجار.';
+    return en ? p.en + ' — I would like a consultation with Dr. Ahmed Elnagar.' : p.ar + ' — أطلب استشارة مع د. أحمد النجار.';
+  }
+
+  function waHref(en) {
+    return 'https://wa.me/' + CONTACT.whatsapp + '?text=' + encodeURIComponent(waText(en));
+  }
+
   function BOOK_HREF() {
-    return '/#/consultation';
+    var p = procOf();
+    return p ? '/#/consultation?proc=' + p.id : '/#/consultation';
   }
 
   // The header already carries a request button; make its promise the same booking promise as everywhere else.
@@ -112,7 +136,7 @@
         '<span><b>' + t.book + '</b><small>' + t.bookSub + '</small></span></a>' +
       '<div class="cfx-foot-quick">' +
         '<a href="tel:' + CONTACT.phone + '">' + ICON.phone + '<span><b dir="ltr">' + CONTACT.phoneDisplay + '</b><small>' + t.callSub + '</small></span></a>' +
-        '<a href="https://wa.me/' + CONTACT.whatsapp + '?text=' + encodeURIComponent(l === 'ar' ? 'مرحبًا، أوّد حجز استشارة مع د. أحمد النجار.' : 'Hello, I would like to book a consultation with Dr. Ahmed Elnagar.') + '" target="_blank" rel="noreferrer">' + ICON.wa + '<span><b>' + t.wa + '</b><small>' + t.waSub + '</small></span></a>' +
+        '<a href="https://wa.me/' + CONTACT.whatsapp + '?text=' + encodeURIComponent(waText(l === 'en')) + '" target="_blank" rel="noreferrer">' + ICON.wa + '<span><b>' + t.wa + '</b><small>' + t.waSub + '</small></span></a>' +
         (CONTACT.email ? '<a href="mailto:' + CONTACT.email + '">' + ICON.mail + '<span><b dir="ltr">' + CONTACT.email + '</b><small>' + t.mailSub + '</small></span></a>' : '') +
       '</div>' +
       '<p class="cfx-foot-hours">' + t.hours + '</p></div>' +
@@ -320,9 +344,10 @@
   function realLinks() {
     var en = lang() === 'en';
     document.querySelectorAll('a[href^="/#/"]').forEach(function (a) {
-      var m = (a.getAttribute('href') || '').match(/^\/#\/([a-z0-9_-]+)/);
+      var href = a.getAttribute('href') || '';
+      var m = href.match(/^\/#\/([a-z0-9_-]+)([^#]*)$/);
       if (!m || !REAL_ROUTES[m[1]]) return;
-      a.setAttribute('href', (en ? '/en/' : '/') + m[1] + '/');
+      a.setAttribute('href', (en ? '/en/' : '/') + m[1] + '/' + m[2]);
     });
     document.querySelectorAll('a[href="/#/"]').forEach(function (a) {
       a.setAttribute('href', en ? '/en/' : '/');
@@ -396,9 +421,7 @@
     var wrap = document.createElement('section');
     wrap.className = 'cfx-svc-book';
     wrap.setAttribute('data-cfx', 'svc-book');
-    var wa = 'https://wa.me/' + CONTACT.whatsapp + '?text=' + encodeURIComponent(en
-      ? 'Hello, I would like to book a consultation with Dr. Ahmed Elnagar.'
-      : 'مرحبًا، أوّد حجز استشارة مع د. أحمد النجار.');
+    var wa = waHref(en);
     wrap.innerHTML =
       '<p class="cfx-svc-k">' + (en ? 'Next step' : 'الخطوة التالية') + '</p>' +
       '<h2>' + (en ? 'Book your consultation' : 'احجز استشارتك') + '</h2>' +
@@ -615,6 +638,81 @@
     }
   }
 
+  // Batch 2, item 1: on a service page every WhatsApp entry point opens with the
+  // procedure name instead of the generic "I would like to book".
+  function procWa() {
+    if (!procOf()) return;
+    var en = lang() === 'en';
+    var txt = waText(en);
+    document.querySelectorAll('a[href*="wa.me/"]').forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      var next = href.split('?')[0] + '?text=' + encodeURIComponent(txt);
+      if (a.getAttribute('href') !== next) a.setAttribute('href', next);
+    });
+  }
+
+  // Batch 2, item 2: the saved consultation draft, so a patient can pick it up again.
+  function arDigits(n) {
+    return String(n).replace(/[0-9]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'[+c]; });
+  }
+
+  function draftPct() {
+    var d = null;
+    try { d = JSON.parse(localStorage.getItem('dre-consult-v1') || 'null'); } catch (e) { return 0; }
+    if (!d || typeof d !== 'object') return 0;
+    if (typeof d.ready === 'number' && isFinite(d.ready)) return Math.max(0, Math.min(100, Math.round(d.ready)));
+    var nm = String(d.name || '').trim(), ct = String(d.city || '').trim(), nt = String(d.notes || '').trim();
+    var ph = String(d.phone || '').replace(/\D/g, '').replace(/^0+/, '');
+    var procs = Array.isArray(d.procs) ? d.procs : [];
+    var qs = Array.isArray(d.qs) ? d.qs : [];
+    return Math.min(100, (d.flex ? 20 : 0) + (nm.length >= 2 ? 20 : 0) + (ph.length >= 8 ? 20 : 0) +
+      (ct.length >= 2 ? 10 : 0) + (procs.length ? 15 : 0) + (qs.length || nt.length > 4 ? 15 : 0));
+  }
+
+  function placeResume(bar, onHome) {
+    if (onHome) {
+      var head = document.querySelector('.dre-masthead');
+      var host = (head && head.parentElement) || document.querySelector('main') || document.getElementById('root') || document.body;
+      var anchor = head ? head.nextElementSibling : host.firstChild;
+      if (bar.parentElement !== host) { if (anchor) host.insertBefore(bar, anchor); else host.appendChild(bar); return; }
+      if (anchor && bar.nextElementSibling !== anchor) host.insertBefore(bar, anchor);
+      return;
+    }
+    var consult = document.querySelector('.dre-consultation');
+    if (consult && consult.parentElement) {
+      if (bar.nextElementSibling !== consult) consult.parentElement.insertBefore(bar, consult);
+      return;
+    }
+    var main = document.querySelector('main') || document.getElementById('root') || document.body;
+    if (bar.parentElement !== main) main.insertBefore(bar, main.firstChild);
+  }
+
+  function resumeBar() {
+    var path = route();
+    var onHome = path === '/';
+    var onConsult = path === '/consultation';
+    if (!onHome && !onConsult) return;
+    var pct = draftPct();
+    var bar = document.querySelector('[data-cfx="resume"]');
+    if (pct <= 0 || pct >= 100) { if (bar) bar.remove(); return; }
+    var en = lang() === 'en';
+    var label = en ? 'Your file is ' + pct + '% complete — pick up where you left off'
+                   : 'عندك ملف ناقص ' + arDigits(pct) + '٪ — كمّل من حيث وقفت';
+    if (!bar) {
+      bar = document.createElement('a');
+      bar.className = 'cfx-resume';
+      bar.setAttribute('data-cfx', 'resume');
+    }
+    bar.href = en ? '/en/consultation/' : '/consultation/';
+    if (bar.getAttribute('data-lang') !== lang() || bar.getAttribute('data-pct') !== String(pct)) {
+      bar.setAttribute('data-lang', lang());
+      bar.setAttribute('data-pct', String(pct));
+      bar.innerHTML = '<span class="cfx-resume-dot" aria-hidden="true"></span><span>' + label + '</span>' +
+        '<span class="cfx-resume-go" aria-hidden="true">↗</span>';
+    }
+    placeResume(bar, onHome);
+  }
+
   function start() {
     mount();
     navLink();
@@ -628,6 +726,8 @@
     serviceBooking();
     pricingNote();
     homeTopics();
+    procWa();
+    resumeBar();
     fixCompare();
     arabicEyebrows();
     latinDigits();
@@ -635,7 +735,7 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     lastY = window.scrollY || 0;
     var root = document.getElementById('root') || document.body;
-    new MutationObserver(function () { mount(); navLink(); bookCta(); standaloneCta(); realLinks(); crumbs(); libraryAllTopics(); serviceBooking(); pricingNote(); homeTopics(); fixCompare(); arabicEyebrows(); linkNumbers(); latinDigits(); isolateLatin(); }).observe(root, { childList: true, subtree: true });
+    new MutationObserver(function () { mount(); navLink(); bookCta(); standaloneCta(); realLinks(); crumbs(); libraryAllTopics(); serviceBooking(); pricingNote(); homeTopics(); procWa(); resumeBar(); fixCompare(); arabicEyebrows(); linkNumbers(); latinDigits(); isolateLatin(); }).observe(root, { childList: true, subtree: true });
     new MutationObserver(function () { mount(); navLink(); bookCta(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
 
