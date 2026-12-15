@@ -221,3 +221,12 @@ html.dre-typing .cfx-fab-book { opacity: 0; pointer-events: none; }
 .cfx-svc-book .cfx-svc-wa { background: #1f7a4d; color: #fff; }
 .cfx-svc-book .cfx-svc-tel { border: 1px solid rgba(211,175,109,.4); color: var(--dre-gold); }
 @media (min-width: 700px) { .cfx-svc-book .cfx-svc-actions { grid-template-columns: 1fr 1fr 1fr; } }
+
+/* Service pages + consultation: pricing reassurance note (item 14). */
+.cfx-price-note { position: relative; margin: 34px 0 6px; padding: 30px 14px 26px; }
+.cfx-price-note::before { content: ""; display: block; width: 46px; height: 2px; margin: 0 0 20px; border-radius: 2px; background: linear-gradient(90deg,#d8b76a,#b08a4f); }
+.cfx-price-note h2 { margin: 0; font-family: Cairo, "Readex Pro", system-ui, "Segoe UI", Tahoma, sans-serif; font-size: 24px; line-height: 1.5; font-weight: 600; color: #d8b76a; }
+.cfx-price-note h2::before, .cfx-price-note h2:before { content: none !important; display: none !important; }
+.cfx-price-note .cfx-price-rule { width: 46px; height: 2px; margin: 14px 0 18px; border-radius: 2px; background: linear-gradient(90deg,#d8b76a,#b08a4f); }
+.cfx-price-note p { margin: 0 0 6px; font-size: 15px; line-height: 1.9; font-weight: 350; color: #efe8da; text-wrap: pretty; }
+.cfx-price-note p.cfx-price-promise { margin: 24px 0 0; font-size: 16.5px; line-height: 1.85; font-weight: 500; color: #d8b76a; }

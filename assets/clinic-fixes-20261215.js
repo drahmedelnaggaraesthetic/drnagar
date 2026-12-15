@@ -413,6 +413,92 @@
     else (document.querySelector('main') || document.body).appendChild(wrap);
   }
 
+  // Item 14 (approved wording): no numbers on the site, a reassurance note instead.
+  var PRICE_COPY = {
+    ar: {
+      h: 'الأسعار بتتحدد بعد الفحص',
+      l: ['بدون مبالغة، وكل حالة ليها تفاصيلها.',
+          'بتعرف الرقم كامل في الاستشارة، قبل أي خطوة.',
+          'ومفيش مبلغ يزيد بعد كده من غير علمك.']
+    },
+    en: {
+      h: 'Pricing is set after your assessment',
+      l: ['No exaggeration, and every case has its own details.',
+          'You know the full figure at your consultation, before any step.',
+          'And no amount increases afterwards without your knowledge.']
+    }
+  };
+
+  // Keep a paragraph from ending on a single orphaned word: glue the last two words.
+  function fixOrphan(p) {
+    if (!p || !p.firstChild) return;
+    for (var pass = 0; pass < 2; pass++) {
+      var text = p.textContent;
+      var words = text.trim().split(' ');
+      if (words.length < 3) return;
+      var rg = document.createRange();
+      rg.selectNodeContents(p);
+      var rects = rg.getClientRects();
+      if (!rects.length) return;
+      var lastLine = rects[rects.length - 1].width;
+      var lastWord = words[words.length - 1];
+      var probe = document.createRange();
+      var node = p.firstChild;
+      var idx = node.nodeValue.lastIndexOf(lastWord);
+      if (idx < 0) return;
+      probe.setStart(node, idx);
+      probe.setEnd(node, idx + lastWord.length);
+      var wWord = probe.getBoundingClientRect().width;
+      if (!wWord) return;
+      if (lastLine > wWord * 1.12) return; // last line already holds more than one word
+      var cut = text.lastIndexOf(' ');
+      if (cut < 0) return;
+      p.textContent = text.slice(0, cut) + '\u00A0' + text.slice(cut + 1);
+    }
+  }
+
+  function pricingNote() {
+    var path = route();
+    var onService = !!SERVICE_ROUTES[path];
+    var onConsult = path === '/consultation';
+    if (!onService && !onConsult) return;
+    var en = lang() === 'en';
+    var copy = en ? PRICE_COPY.en : PRICE_COPY.ar;
+    var svc = document.querySelector('[data-cfx="svc-book"]');
+    var foot = document.querySelector('.dre6-foot');
+    var note = document.querySelector('[data-cfx="price-note"]');
+    if (!note) {
+      note = document.createElement('section');
+      note.className = 'cfx-price-note';
+      note.setAttribute('data-cfx', 'price-note');
+      note.innerHTML = '<h2></h2><div class="cfx-price-rule"></div><p></p><p></p><p></p>';
+    }
+    var h = note.querySelector('h2');
+    if (h.textContent !== copy.h) h.textContent = copy.h;
+    var ps = note.querySelectorAll('p');
+    for (var i = 0; i < 3; i++) {
+      var want = copy.l[i].replace(/\u00A0/g, ' ');
+      if (ps[i].textContent.replace(/\u00A0/g, ' ') !== want) ps[i].textContent = copy.l[i];
+    }
+    if (!ps[2].className) ps[2].className = 'cfx-price-promise';
+    for (var j = 0; j < 3; j++) fixOrphan(ps[j]);
+    if (onService) {
+      var before = svc || foot;
+      if (before && before.parentElement) {
+        if (note.nextElementSibling !== before) before.parentElement.insertBefore(note, before);
+      } else if (!note.parentElement) {
+        (document.querySelector('main') || document.body).appendChild(note);
+      }
+      return;
+    }
+    // Consultation page: under the FAQ, not above the booking pass.
+    var faqs = document.querySelectorAll('details.dre-faq');
+    if (!faqs.length) return;
+    var last = faqs[faqs.length - 1];
+    var sec = last.closest('section') || last.parentElement;
+    if (sec && sec.parentElement && sec.nextElementSibling !== note) sec.parentElement.insertBefore(note, sec.nextSibling);
+  }
+
   function start() {
     mount();
     navLink();
@@ -424,13 +510,14 @@
     crumbs();
     libraryAllTopics();
     serviceBooking();
+    pricingNote();
     arabicEyebrows();
     latinDigits();
     isolateLatin();
     window.addEventListener('scroll', onScroll, { passive: true });
     lastY = window.scrollY || 0;
     var root = document.getElementById('root') || document.body;
-    new MutationObserver(function () { mount(); navLink(); bookCta(); standaloneCta(); realLinks(); crumbs(); libraryAllTopics(); serviceBooking(); arabicEyebrows(); linkNumbers(); latinDigits(); isolateLatin(); }).observe(root, { childList: true, subtree: true });
+    new MutationObserver(function () { mount(); navLink(); bookCta(); standaloneCta(); realLinks(); crumbs(); libraryAllTopics(); serviceBooking(); pricingNote(); arabicEyebrows(); linkNumbers(); latinDigits(); isolateLatin(); }).observe(root, { childList: true, subtree: true });
     new MutationObserver(function () { mount(); navLink(); bookCta(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
 
