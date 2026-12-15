@@ -209,3 +209,15 @@ html.dre-typing .cfx-fab-book { opacity: 0; pointer-events: none; }
 .cfx-all-topics { align-self: start; }
 .cfx-all-topics small { color: #cfc7b8; }
 .cfx-crumbs { position: relative; z-index: 1; padding: 6px 0 2px; }
+
+/* Service pages: booking block before the footer (item 13). */
+.cfx-svc-book { margin: 26px 0 10px; padding: 20px 18px; border-radius: 18px; background: linear-gradient(160deg,#161310 0%,#0f0d0a 100%); border: 1px solid rgba(211,175,109,.28); }
+.cfx-svc-book .cfx-svc-k { margin: 0 0 6px; font-size: 11.5px; letter-spacing: .08em; color: var(--dre-gold); }
+.cfx-svc-book h2 { margin: 0 0 6px; font-size: 20px; line-height: 1.35; }
+.cfx-svc-book .cfx-svc-s { margin: 0 0 14px; font-size: 13.5px; color: #b9b2a6; line-height: 1.7; }
+.cfx-svc-book .cfx-svc-actions { display: grid; gap: 9px; }
+.cfx-svc-book a { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 14.5px; }
+.cfx-svc-book .cfx-svc-primary { background: linear-gradient(180deg,#d9b878,#c39a55); color: #201a10; }
+.cfx-svc-book .cfx-svc-wa { background: #1f7a4d; color: #fff; }
+.cfx-svc-book .cfx-svc-tel { border: 1px solid rgba(211,175,109,.4); color: var(--dre-gold); }
+@media (min-width: 700px) { .cfx-svc-book .cfx-svc-actions { grid-template-columns: 1fr 1fr 1fr; } }

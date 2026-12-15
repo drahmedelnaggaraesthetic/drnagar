@@ -380,6 +380,39 @@
     }
   }
 
+  // Item 13: every service section ends with a booking block, not just a WhatsApp link.
+  var SERVICE_ROUTES = { '/body': 1, '/face': 1, '/rhino': 1, '/facelift': 1, '/assessment': 1 };
+
+  function serviceBooking() {
+    if (!SERVICE_ROUTES[route()]) return;
+    var existing = document.querySelector('[data-cfx="svc-book"]');
+    var footNow = document.querySelector('.dre6-foot');
+    if (existing) {
+      // Keep it directly above the footer even when the page renders the footer after us.
+      if (footNow && footNow.parentElement && existing.nextElementSibling !== footNow) footNow.parentElement.insertBefore(existing, footNow);
+      return;
+    }
+    var en = lang() === 'en';
+    var wrap = document.createElement('section');
+    wrap.className = 'cfx-svc-book';
+    wrap.setAttribute('data-cfx', 'svc-book');
+    var wa = 'https://wa.me/' + CONTACT.whatsapp + '?text=' + encodeURIComponent(en
+      ? 'Hello, I would like to book a consultation with Dr. Ahmed Elnagar.'
+      : 'مرحبًا، أوّد حجز استشارة مع د. أحمد النجار.');
+    wrap.innerHTML =
+      '<p class="cfx-svc-k">' + (en ? 'Next step' : 'الخطوة التالية') + '</p>' +
+      '<h2>' + (en ? 'Book your consultation' : 'احجز استشارتك') + '</h2>' +
+      '<p class="cfx-svc-s">' + (en ? 'By prior booking: your appointment time is arranged with you directly.' : 'المواعيد بالحجز المسبق، والمواعيد بتتحدد معاك.') + '</p>' +
+      '<div class="cfx-svc-actions">' +
+        '<a class="cfx-svc-primary" href="' + BOOK_HREF() + '">' + (en ? 'Book a consultation' : 'احجز استشارة') + '</a>' +
+        '<a class="cfx-svc-wa" href="' + wa + '" target="_blank" rel="noreferrer">' + (en ? 'WhatsApp' : 'واتساب') + '</a>' +
+        '<a class="cfx-svc-tel" href="tel:' + CONTACT.phone + '"><b dir="ltr">' + CONTACT.phoneDisplay + '</b></a>' +
+      '</div>';
+    var foot = document.querySelector('.dre6-foot');
+    if (foot && foot.parentElement) foot.parentElement.insertBefore(wrap, foot);
+    else (document.querySelector('main') || document.body).appendChild(wrap);
+  }
+
   function start() {
     mount();
     navLink();
@@ -390,13 +423,14 @@
     realLinks();
     crumbs();
     libraryAllTopics();
+    serviceBooking();
     arabicEyebrows();
     latinDigits();
     isolateLatin();
     window.addEventListener('scroll', onScroll, { passive: true });
     lastY = window.scrollY || 0;
     var root = document.getElementById('root') || document.body;
-    new MutationObserver(function () { mount(); navLink(); bookCta(); standaloneCta(); realLinks(); crumbs(); libraryAllTopics(); arabicEyebrows(); linkNumbers(); latinDigits(); isolateLatin(); }).observe(root, { childList: true, subtree: true });
+    new MutationObserver(function () { mount(); navLink(); bookCta(); standaloneCta(); realLinks(); crumbs(); libraryAllTopics(); serviceBooking(); arabicEyebrows(); linkNumbers(); latinDigits(); isolateLatin(); }).observe(root, { childList: true, subtree: true });
     new MutationObserver(function () { mount(); navLink(); bookCta(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
 
