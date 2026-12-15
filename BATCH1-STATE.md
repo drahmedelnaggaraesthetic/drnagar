@@ -69,3 +69,27 @@ Items 8 (arabize), 10 (real links + library anchors), 11 (section content before
 - Serve with `python3 -m http.server 8099` in the same bash call as the screenshots, then
   `pkill -f "[h]ttp.server 8099"` (a bare `pkill -f http.server` kills the shell itself).
 - Verify edited minified chunks with `cp file /tmp/x.mjs && node --check /tmp/x.mjs` before testing.
+
+## 2026-12-15 08:10 · state before publish
+
+Ready in the tree, committed as 812cb26:
+- Contact block (footer, all pages): booking CTA, tel, WhatsApp, clinic email
+  nagaraesthetic@gmail.com, three branches with verified maps, NO fixed hours
+  ("المواعيد بالحجز المسبق، والمواعيد بتتحدد معاك"). Header CTA wording = booking.
+- Send button fallback: endpoint unset -> straight to WhatsApp; request fails ->
+  WhatsApp after a short beat; success -> confirmation screen only. Tested locally
+  (500 mock, unset endpoint, 200 mock).
+- Latin digits on phone elements (startup-addons.js exemption).
+
+Worker (_worker/clinic-intake.js, not yet deployed):
+- POST /intake validates, builds the record, emails it via Resend
+  (env CLINIC_EMAIL + EMAIL_API_KEY, from MAIL_FROM or onboarding@resend.dev).
+- Returns ok+ref only when the mail API accepted it; 502 mail_failed, 503
+  mail_not_configured -> the page falls back to WhatsApp.
+- KV archive optional (only when an INTAKE namespace is bound).
+- Node tests: OK 200 / mail fail 502 / no config 503 / bad identity 422 / OPTIONS 204.
+
+Waiting on:
+1. GitHub device code 6FBA-B9D4 (expires ~08:18) entered by the doctor -> push.
+2. Clinic Gmail connection (nagaraesthetic@gmail.com) -> create Resend account with
+   that address, verify from the inbox, API key -> worker secret -> real test.
