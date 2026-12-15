@@ -6,11 +6,15 @@
   if (window.__clinicFixes) return;
   window.__clinicFixes = 1;
 
+  // Deployment settings. Change them here only; nothing is hardcoded in the app.
+  window.DRE_INTAKE_URL = window.DRE_INTAKE_URL || 'https://clinic-analytics-production.drahmedelnaggar90.workers.dev/intake';
+  window.DRE_CLINIC_EMAIL = window.DRE_CLINIC_EMAIL || ''; // set once the doctor confirms the address
+
   var CONTACT = {
     phone: '+201210304060',
     phoneDisplay: '0121 030 4060',
     whatsapp: '201210304060',
-    email: 'drahmedelnaggar90@gmail.com',
+    email: (window.DRE_CLINIC_EMAIL || '').trim(),
     branches: [
       { ar: 'مصر الجديدة', en: 'Heliopolis', aAr: '٨٣ شارع الميرغني', aEn: '83 El-Merghany St', map: 'https://maps.app.goo.gl/6reVpWCjq7KdHFNa8' },
       { ar: 'التجمع الخامس', en: 'Fifth Settlement', aAr: 'شمال التسعين، جوار مسجد حسن الشربتلي، مركز UMC، الدور الثاني، عيادة ٢٢٦', aEn: 'North 90th St, next to Hassan El-Sharbatly mosque, UMC center, 2nd floor, clinic 226', map: 'https://maps.app.goo.gl/TCCpTL85uMBjSYqu9' },
@@ -69,7 +73,7 @@
       '<div class="cfx-foot-quick">' +
         '<a href="tel:' + CONTACT.phone + '">' + ICON.phone + '<span><b dir="ltr">' + CONTACT.phoneDisplay + '</b><small>' + t.callSub + '</small></span></a>' +
         '<a href="https://wa.me/' + CONTACT.whatsapp + '?text=' + encodeURIComponent(l === 'ar' ? 'مرحبًا، أوّد حجز استشارة مع د. أحمد النجار.' : 'Hello, I would like to book a consultation with Dr. Ahmed Elnagar.') + '" target="_blank" rel="noreferrer">' + ICON.wa + '<span><b>' + t.wa + '</b><small>' + t.waSub + '</small></span></a>' +
-        '<a href="mailto:' + CONTACT.email + '">' + ICON.mail + '<span><b dir="ltr">' + CONTACT.email + '</b><small>' + t.mailSub + '</small></span></a>' +
+        (CONTACT.email ? '<a href="mailto:' + CONTACT.email + '">' + ICON.mail + '<span><b dir="ltr">' + CONTACT.email + '</b><small>' + t.mailSub + '</small></span></a>' : '') +
       '</div>' +
       '<p class="cfx-foot-hours">' + t.hours + '</p></div>' +
       '<div><p class="cfx-foot-title">' + t.branches + '</p><div class="cfx-foot-branches">' + branches + '</div></div>';
