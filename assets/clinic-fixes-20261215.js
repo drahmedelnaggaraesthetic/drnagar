@@ -76,6 +76,24 @@
     });
   }
 
+  // A page that already lists the clinics does not need them twice in the footer.
+  function pageListsBranches() {
+    // Routes that ship their own clinics section (home, consultation): the footer must not repeat it.
+    var path = (location.pathname + location.hash).replace(/^\/en(?=\/|#|$)/, '').replace(/\/$/, '');
+    if (/(^|\/)consultation(\/|$)/.test(path) || path === '' || path === '/' || path === '#/') return true;
+    var inFoot = document.querySelector('[data-cfx="foot"]');
+    var cards = [].slice.call(document.querySelectorAll('.dre-branch')).filter(function (el) {
+      return !inFoot || !inFoot.contains(el);
+    });
+    if (cards.length) return true;
+    if (document.querySelector('.dre7-branches')) return true;
+    var heads = [].slice.call(document.querySelectorAll('h1,h2,h3,.dre-h3,.dre-field-lbl,.cfx-foot-title'));
+    return heads.some(function (el) {
+      if (inFoot && inFoot.contains(el)) return false;
+      return /فروع العيادة|الفروع الثلاثة|Cairo Clinic Branches|Clinic Branches/i.test(el.textContent || '');
+    });
+  }
+
   function build() {
     var l = lang();
     var t = T[l];
@@ -98,7 +116,7 @@
         (CONTACT.email ? '<a href="mailto:' + CONTACT.email + '">' + ICON.mail + '<span><b dir="ltr">' + CONTACT.email + '</b><small>' + t.mailSub + '</small></span></a>' : '') +
       '</div>' +
       '<p class="cfx-foot-hours">' + t.hours + '</p></div>' +
-      '<div><p class="cfx-foot-title">' + t.branches + '</p><div class="cfx-foot-branches">' + branches + '</div></div>';
+      (pageListsBranches() ? '' : '<div><p class="cfx-foot-title">' + t.branches + '</p><div class="cfx-foot-branches">' + branches + '</div></div>');
     return wrap;
   }
 
