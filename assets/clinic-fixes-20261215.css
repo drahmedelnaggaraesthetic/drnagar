@@ -4,9 +4,9 @@
 
 /* ── 9 · floating elements must never sit on top of content ───────────────── */
 
-/* The 2027 hanging card is removed from the page canvas and lives in the menu now
-   (link added in the navigation). Kept in the DOM so /card/ keeps working. */
-html body .gb-wrap { display: none !important; }
+/* The 2027 hanging card stays on the home canvas, exactly as it shipped: it was
+   hidden in batch 1 and the doctor asked for it back. Only the veil behind it is
+   made inert while the card is closed. */
 html body .gb-veil:not(.gb-show) { pointer-events: none !important; }
 
 /* WhatsApp bubble: icon-only disc, clear of the safe area, and it steps aside
