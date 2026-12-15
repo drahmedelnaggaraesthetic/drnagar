@@ -271,6 +271,49 @@
     document.body.appendChild(a);
   }
 
+  // Item 8: the Arabic build prints some section eyebrows and pass labels in English.
+  var AR_EYEBROW = {
+    '01 · ASSESSMENT': '٠١ · التقييم',
+    '01 · WHERE TO BEGIN': '٠١ · من أين تبدأ',
+    '02 · FACE & NECK': '٠٢ · الوجه والرقبة',
+    '02 · THE SURGEON': '٠٢ · الطبيب',
+    '03 · BODY': '٠٣ · القوام',
+    '03 · FROM THE CLINIC ARCHIVE': '٠٣ · من أرشيف العيادة',
+    '04 · BEFORE YOU ASK': '٠٤ · قبل ما تسأل',
+    '04 · RHINOPLASTY': '٠٤ · الأنف',
+    '05 · CAIRO CLINICS': '٠٥ · عيادات القاهرة',
+    '05 · CAIRO JOURNEY': '٠٥ · رحلة القاهرة',
+    '06 · RECOVERY': '٠٦ · التعافي',
+    'PRIVATE CONSULTATION': 'استشارة خاصة عن بُعد',
+    'PRIVATE VIDEO CONSULTATION PASS': 'بطاقة استشارة فيديو خاصة',
+    'PRIVATE VIRTUAL CONSULTATION': 'استشارة افتراضية خاصة',
+    'THE PATIENT LIBRARY': 'مكتبة المريض',
+    'PATIENT KNOWLEDGE LIBRARY': 'مكتبة المعرفة للمرضى',
+    'ADVANCED FACELIFT': 'شد الوجه المتقدم',
+    'EXPLORE THE PORTAL': 'استكشف البوابة',
+    'NEW AT THE CLINIC': 'جديد في العيادة',
+    'NEW TECHNIQUE': 'تقنية جديدة',
+    'YOUR NEXT STEP': 'خطوتك التالية',
+    'ANOTHER CASE FROM THE CLINIC': 'حالة أخرى من العيادة',
+    'CASE VIDEO': 'فيديو الحالة'
+  };
+
+  function arabicEyebrows() {
+    if (lang() !== 'ar') return;
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var t = (n.nodeValue || '').trim();
+        if (!t || !AR_EYEBROW.hasOwnProperty(t)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (!p || p.closest('script,style,noscript,[data-cfx="foot"]')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var hits = [];
+    while (walker.nextNode()) hits.push(walker.currentNode);
+    hits.forEach(function (n) { n.nodeValue = n.nodeValue.replace(n.nodeValue.trim(), AR_EYEBROW[n.nodeValue.trim()]); });
+  }
+
   function start() {
     mount();
     navLink();
@@ -278,12 +321,13 @@
     cardLink();
     bookCta();
     standaloneCta();
+    arabicEyebrows();
     latinDigits();
     isolateLatin();
     window.addEventListener('scroll', onScroll, { passive: true });
     lastY = window.scrollY || 0;
     var root = document.getElementById('root') || document.body;
-    new MutationObserver(function () { mount(); navLink(); bookCta(); standaloneCta(); linkNumbers(); latinDigits(); isolateLatin(); }).observe(root, { childList: true, subtree: true });
+    new MutationObserver(function () { mount(); navLink(); bookCta(); standaloneCta(); arabicEyebrows(); linkNumbers(); latinDigits(); isolateLatin(); }).observe(root, { childList: true, subtree: true });
     new MutationObserver(function () { mount(); navLink(); bookCta(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
 
