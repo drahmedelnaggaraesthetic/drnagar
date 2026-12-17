@@ -1,0 +1,41 @@
+<!doctype html><html lang="ar" dir="rtl"><head><style>html,body{background:#0a0805}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>غرفة القرار | د. أحمد النجار</title><meta name="description" content="قرارك يُدرس مع فريقك الطبي بهدوء قبل أي خطوة: البدائل والحدود والتعافي وأسئلتك.">
+<meta property="og:title" content="غرفة القرار | د. أحمد النجار"><meta property="og:image" content="team.webp">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:#0a0908;color:#f3ead9;font-family:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,sans-serif;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+a{color:inherit;text-decoration:none}.wrap{max-width:560px;margin:auto;padding:0 22px 48px}
+.kicker{color:#c9a86a;font-size:12px;letter-spacing:2px;margin:26px 0 8px}
+h1{font-family:"Noto Naskh Arabic",serif;font-size:42px;line-height:1.2}
+.sub{color:#b8ab93;line-height:1.9;margin:10px 0 20px;font-size:15px}
+.cta{display:block;background:#c9a86a;color:#171208;text-align:center;padding:16px;border-radius:999px;font-weight:700;font-size:16px;margin:22px 0 10px}
+.note{text-align:center;color:#7d7260;font-size:12px;line-height:1.8}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0 0;font-size:13px;color:#c9a86a}
+.top a{border:1px solid #4a3f2c;border-radius:999px;padding:8px 16px;color:#f3ead9}
+
+.photo{height:340px;overflow:hidden;position:relative}.photo img{width:100%;height:100%;object-fit:cover;object-position:center 38%;display:block}
+.photo:after{content:"";position:absolute;inset:auto 0 0;height:110px;background:linear-gradient(transparent,#0a0908)}
+.choices{display:flex;gap:8px;flex-wrap:wrap}.choices button{flex:1;min-width:70px;padding:12px 4px;border:1px solid #4a3f2c;border-radius:999px;background:none;color:#e8dcc2;font:inherit;font-size:14px;cursor:pointer}
+.choices button.on{background:#c9a86a;color:#171208;border-color:#c9a86a;font-weight:700}
+.path{margin-top:18px;border-top:1px solid #2c2619}.row{display:flex;gap:14px;padding:14px 2px;border-bottom:1px solid #2c2619}
+.row b{color:#c9a86a;font-size:12px;font-weight:400;padding-top:4px}.row h3{font-size:16px;min-width:72px}.row p{color:#b8ab93;font-size:14px;line-height:1.9}
+</style></head><body>
+<div class="photo"><img src="team.webp" alt="الفريق الجراحي"></div>
+<main class="wrap"><div class="kicker">قرار واعٍ · حدود واضحة</div><h1>غرفة القرار</h1>
+<p class="sub">قرارك يُدرس مع فريقك الطبي، بهدوء، قبل أي خطوة. اختر ما يشغلك، وسنراجع معاً البدائل وحدودها.</p>
+<div class="choices" role="tablist"></div><div class="path" id="path"></div>
+<a class="cta" id="cta" href="#" target="_blank" rel="noopener">رتّب استشارتك</a>
+<p class="note">المفاضلة إرشادية، والقرار الطبي النهائي بعد الكشف وتقييم حالتك.</p>
+<p class="note"><a href="/doctor-says-no/">اسمع: الدكتور اللي بيقول لأ</a> · <a href="/">الرئيسية</a></p></main>
+<script>
+const D={"nose": ["الأنف", "تجميل الأنف التحفظي، تصحيح الحاجز إن لزم، أو تأجيل ومتابعة إن لم تكن الجراحة هي الحل.", "لا ننسخ أنفاً من صورة، ولا نعد بنتيجة مطابقة؛ الشكل والتنفس معاً يحددان الممكن.", "تورم وكدمات في الأيام الأولى، والنتيجة تستقر تدريجياً على مدى أشهر.", "إيه اللي مضايقك أكثر: الشكل أم التنفس؟ وهل عندك حساسية أو عملية سابقة؟"], "face": ["الوجه", "حقن مدروس، شد أو تجديد حسب الحالة، أو خطة على مراحل بدل إجراء واحد كبير.", "الامتلاء الزائد يغيّر الملامح، وبعض الحالات تحتاج علاج الترهل لا إضافة حجم.", "يختلف حسب الإجراء؛ من أيام بسيطة للحقن إلى أسابيع للجراحة.", "هدفك تجديد هادئ أم تغيير واضح؟ وإيه المناسبة أو التوقيت اللي في بالك؟"], "body": ["القوام", "شفط وتنسيق، شد، أو خطة مراحل تحافظ على التناسق والأمان.", "كمية الدهون ومدة التخدير لهما حدود أمان لا نتجاوزها مهما كان الطلب.", "مشد ومتابعة في الأسابيع الأولى، والعودة للنشاط تدريجياً حسب حالتك.", "وزنك ثابت من إمتى؟ وإيه المنطقة اللي مضايقاك أكثر؟"], "post": ["بعد الولادة", "متابعة وتجهيز الآن، ثم شد أو تنسيق قوام في التوقيت الآمن بعد استقرار الحالة.", "الجسم ما زال يتعافى، والرضاعة والهرمونات تغيّر التوقيت والنتيجة.", "يُحدد بعد الكشف؛ الهدف نتيجة ثابتة لا مؤقتة.", "ولدت من إمتى؟ ولسه بترضعي؟ ووزنك استقر؟"]};
+const labels=[["البدائل",1],["الحدود",2],["التعافي",3],["أسئلتك",4]];
+let cur="nose";
+const ch=document.querySelector(".choices"),path=document.getElementById("path"),cta=document.getElementById("cta");
+Object.entries(D).forEach(([k,v])=>{const b=document.createElement("button");b.textContent=v[0];b.dataset.k=k;b.onclick=()=>{cur=k;render()};ch.appendChild(b)});
+function render(){document.querySelectorAll(".choices button").forEach(b=>b.classList.toggle("on",b.dataset.k===cur));
+path.innerHTML=labels.map(([t,i],n)=>`<div class="row"><b>0${n+1}</b><h3>${t}</h3><p>${D[cur][i]}</p></div>`).join("");
+const msg=`مرحباً فريق عيادات د. أحمد النجار، دخلت غرفة القرار واخترت: ${D[cur][0]}. أسئلتي: ${D[cur][4]} أرغب في ترتيب استشارة.`;
+cta.href="https://wa.me/201210304060?text="+encodeURIComponent(msg);}
+render();
+</script></body></html>
