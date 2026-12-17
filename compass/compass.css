@@ -266,7 +266,7 @@
 .bc .gcnt{font-size:13px;color:var(--mut);direction:ltr;font-variant-numeric:tabular-nums}
 .bc .gtrack{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
 .bc .gtrack::-webkit-scrollbar{display:none}
-.bc .gtrack img{flex:0 0 84%;width:84%;height:auto;aspect-ratio:720/965;object-fit:cover;border-radius:14px;scroll-snap-align:center;cursor:zoom-in;background:#111;border:1px solid var(--line)}
+.bc .gtrack img{flex:0 0 84%;width:84%;height:auto;aspect-ratio:720/965;object-fit:cover;border-radius:14px;scroll-snap-align:center;cursor:zoom-in;background:#1b1610;background-image:linear-gradient(135deg,#241d15,#15100b 60%,#1b1610);border:1px solid var(--line)}
 .bc .gal1 .gtrack img{border-color:rgba(224,82,94,.45)}
 .bc .gctl{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
 .bc .gdots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;flex:1}
