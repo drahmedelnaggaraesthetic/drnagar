@@ -9,7 +9,7 @@ a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
 .top{display:flex;justify-content:space-between;align-items:center;padding:20px 0 6px;font-size:13px}
 .top a{border:1px solid rgba(243,234,217,.3);border-radius:999px;padding:8px 16px;color:#f3ead9}
 .nightbtn{background:none;border:1px solid rgba(201,168,106,.45);color:#e9d5a8;border-radius:999px;padding:8px 16px;font-size:13px}
-.hero{text-align:center;position:relative;margin:10px -20px 0;padding:395px 24px 26px;overflow:hidden}
+.hero{text-align:center;position:relative;margin:10px -20px 0;padding:205px 24px 22px;overflow:hidden}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;animation:heroZoom 9s ease-out both}@keyframes heroZoom{from{transform:scale(1.07)}to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,8,.02) 38%,rgba(10,9,8,.68) 66%,#0a0908 96%)}
 .hero>*{position:relative;z-index:1}
@@ -20,7 +20,7 @@ a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
 h1{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;font-weight:700;font-size:46px;line-height:1.45;margin:22px 0 12px;letter-spacing:0;text-shadow:0 3px 24px rgba(0,0,0,.55)}h1 .ln{display:block;opacity:0;transform:translateY(16px);filter:blur(6px);animation:rise 1s cubic-bezier(.22,.8,.3,1) forwards}h1 .ln2{animation-delay:.35s;font-size:34px;font-weight:400;color:#e6d9bd}h1 b{background:linear-gradient(120deg,#f0dcab,#c9a86a 60%,#e9d5a8);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
 h1 b{color:#e9d5a8;font-weight:600}
 .sub{color:#d8c9a8;font-size:16px;line-height:2.05;max-width:450px;margin:auto;opacity:0;animation:rise 1s .7s cubic-bezier(.22,.8,.3,1) forwards}@keyframes rise{to{opacity:1;transform:none;filter:none}}
-.fp{margin:14px auto 0;width:104px;height:104px;position:relative;filter:drop-shadow(0 4px 18px rgba(0,0,0,.6))}
+.fp{margin:10px auto 0;width:72px;height:72px;position:relative;filter:drop-shadow(0 4px 18px rgba(0,0,0,.6))}
 .fp svg{width:100%;height:100%}
 .fp .ring{fill:none;stroke:#c9a86a;stroke-linecap:round;opacity:.85;transform-origin:50% 50%;animation:pulse 3.6s ease-in-out infinite}
 .fp .r2{animation-delay:.5s;opacity:.6}.fp .r3{animation-delay:1s;opacity:.42}.fp .r4{animation-delay:1.5s;opacity:.28}
@@ -84,6 +84,28 @@ h1 b{color:#e9d5a8;font-weight:600}
 .del{background:none;border:none;color:#eda08c;font-size:13px;text-decoration:underline;text-underline-offset:3px;margin-top:10px;padding:0}
 .human{display:block;text-align:center;background:rgba(20,17,12,.92);backdrop-filter:blur(8px);border:1px solid rgba(201,168,106,.55);color:#f6eeda;border-radius:999px;padding:15px;font-size:15px;font-weight:700;margin-top:22px;box-shadow:0 12px 34px rgba(0,0,0,.55)}
 .disc{color:#8a7c5e;font-size:12.5px;line-height:1.95;text-align:center;margin-top:20px}
+
+/* tap-to-talk + day stepper (fix 2026-12-19) */
+.talk{display:block;width:100%;margin:20px auto 4px;background:linear-gradient(160deg,#e9d5a8,#c9a86a 55%,#a98f5c);color:#171208;border:none;border-radius:999px;padding:18px 20px;font-size:19px;font-weight:800;box-shadow:0 14px 38px rgba(201,168,106,.35);transition:transform .2s ease}
+.talk:active{transform:scale(.97)}
+.talk .mic{display:inline-flex;vertical-align:-6px;margin-left:8px}
+.talk.listening{background:linear-gradient(160deg,#f3c6b8,#d9826e);animation:talkPulse 1.2s ease-in-out infinite}
+@keyframes talkPulse{0%,100%{box-shadow:0 0 0 0 rgba(217,130,110,.55)}50%{box-shadow:0 0 0 16px rgba(217,130,110,0)}}
+.talkstat{min-height:26px;color:#e9d5a8;font-size:14px;line-height:1.8;margin-top:8px}
+.talkhint{color:#b8a888;font-size:12.5px}
+.dayctl{display:flex;align-items:center;gap:10px;margin-top:16px;background:#14110c;border:1px solid rgba(201,168,106,.45);border-radius:20px;padding:12px}
+.stepbtn{width:56px;height:56px;flex:0 0 auto;border-radius:50%;border:1px solid rgba(201,168,106,.6);background:rgba(201,168,106,.1);color:#e9d5a8;font-size:28px;line-height:1}
+.stepbtn:active{background:#c9a86a;color:#171208}
+.daymid{flex:1;text-align:center}
+.daymid input{width:100%;background:none;border:none;color:#f6eeda;font-size:34px;font-weight:800;text-align:center;font-family:inherit;padding:0}
+.daymid input::placeholder{color:#6d5f45;font-size:22px}
+.daymid small{display:block;color:#b8a888;font-size:12px;margin-top:2px}
+.daychips{margin-top:12px}
+.chip{min-height:44px}
+.askbtn{min-height:52px}
+.nightbtn,.top a{min-height:44px;display:inline-flex;align-items:center}
+.sw{width:60px;height:36px}.sw i{width:26px;height:26px}.sw.on i{transform:translateX(-24px)}
+@media(prefers-reduced-motion:reduce){.talk.listening{animation:none}}
 #qa{display:none}
 </style></head><body>
 <div class="wrap">
@@ -93,6 +115,9 @@ h1 b{color:#e9d5a8;font-weight:600}
     <span class="kicker"><i></i>بصمة صوت سمر · من مكتبة الدكتور</span>
     <h1><span class="ln">احكي قلقِك بهدوء…</span><span class="ln ln2">وسمر ترد عليكِ <b>بمصدرٍ ظاهر</b></span></h1>
     <p class="sub">قولي سؤالك بلهجتك، زي ما بيطلع من قلبك بالظبط، وسمر تسمعك وترد عليكِ من مكتبة د. أحمد النجار: إيه الطبيعي، وإمتى تنتبهي، وإمتى تتواصلي مع العيادة.</p>
+    <button class="talk" id="talkBtn" type="button"><svg class="mic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" stroke="none"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>اضغطي هنا واتكلمي مع سمر</button>
+    <p class="talkstat" id="talkStat" aria-live="polite"></p>
+    <p class="talkhint">أو اكتبي سؤالك تحت — اللي يريحك</p>
     <div class="fp" aria-hidden="true"><svg viewBox="0 0 200 200">
       <path class="ring r4" stroke-width="3" d="M100 14a86 86 0 1 1-60 25"/>
       <path class="ring r3" stroke-width="3.5" d="M100 34a66 66 0 1 1-46 19"/>
@@ -108,7 +133,13 @@ h1 b{color:#e9d5a8;font-weight:600}
     <h2>خلّي إجابتها على قدّ حالتك</h2>
     <p class="hint">خطوة اختيارية صغيرة، بس بتفرق: اختاري إجراءك، ولو عملتي العملية قولي لنا إنتِ في اليوم الكام.</p>
     <div class="chips" id="procChips"></div>
-    <div class="dayrow"><label for="dayInput">أنا في اليوم رقم… بعد العملية</label><input id="dayInput" type="number" min="0" max="365" inputmode="numeric" placeholder="9"></div>
+    <p class="hint" style="margin:16px 0 0">إنتِ في اليوم الكام بعد العملية؟ اضغطي + و − أو اكتبي الرقم بنفسك:</p>
+    <div class="dayctl">
+      <button class="stepbtn" id="dayMinus" type="button" aria-label="يوم أقل">−</button>
+      <div class="daymid"><input id="dayInput" type="number" min="0" max="365" inputmode="numeric" placeholder="؟" aria-label="رقم اليوم بعد العملية"><small>اليوم بعد العملية — اضغطي الرقم لتغييره</small></div>
+      <button class="stepbtn" id="dayPlus" type="button" aria-label="يوم أكثر">+</button>
+    </div>
+    <div class="chips daychips" id="dayChips"></div>
     <div class="stage" id="stageBox">
       <div class="track" id="stageTrack"></div>
       <p class="here" id="stageText"></p>
@@ -231,8 +262,63 @@ PROCS.forEach(function(p){var b=document.createElement("button");b.type="button"
 var sc=document.getElementById("suggChips");
 SUGG.forEach(function(s){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=s;
  b.addEventListener("click",function(){document.getElementById("qInput").value=s;ask(s);});sc.appendChild(b);});
-document.getElementById("dayInput").addEventListener("input",function(e){state.day=e.target.value;renderStage();saveMem();});
+document.getElementById("dayInput").addEventListener("input",function(e){setDay(e.target.value,true);});
 document.getElementById("askForm").addEventListener("submit",function(e){e.preventDefault();ask(document.getElementById("qInput").value);});
+/* --- day stepper + chips --- */
+function setDay(v,fromInput){var n=parseInt(v,10);
+ if(isNaN(n)){state.day="";if(!fromInput)document.getElementById("dayInput").value="";}
+ else{n=Math.max(0,Math.min(365,n));state.day=String(n);
+  if(!fromInput||document.getElementById("dayInput").value!==String(n))document.getElementById("dayInput").value=n;}
+ document.querySelectorAll("#dayChips .chip").forEach(function(c){
+  c.className="chip"+(c.getAttribute("data-day")===state.day?" on":"");});
+ renderStage();saveMem();
+ if(state.lastQ&&document.getElementById("answer").classList.contains("show")){
+  var y=window.scrollY;document.getElementById("answer").innerHTML=answerHTML(state.lastQ);bindAnswer();window.scrollTo(0,y);}}
+var dc=document.getElementById("dayChips");
+[1,3,7,14,30,60,90].forEach(function(d){var b=document.createElement("button");b.type="button";b.className="chip";
+ b.setAttribute("data-day",String(d));b.textContent="اليوم "+d;
+ b.addEventListener("click",function(){setDay(d);});dc.appendChild(b);});
+var clr=document.createElement("button");clr.type="button";clr.className="chip";clr.textContent="لسه ما عملتش العملية";
+clr.addEventListener("click",function(){setDay("");});dc.appendChild(clr);
+document.getElementById("dayPlus").addEventListener("click",function(){setDay((parseInt(state.day,10)||0)+1);});
+document.getElementById("dayMinus").addEventListener("click",function(){setDay(Math.max(0,(parseInt(state.day,10)||0)-1));});
+/* --- tap to talk --- */
+(function(){var btn=document.getElementById("talkBtn"),stat=document.getElementById("talkStat");
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,listening=false,finalText="";
+ function setBtn(txt,listen){btn.innerHTML=txt;btn.className="talk"+(listen?" listening":"");listening=!!listen;}
+ var micSVG=btn.innerHTML;
+ if(!SR){btn.addEventListener("click",function(){
+   stat.textContent="المتصفح ده مش بيدعم الكلام المباشر — اكتبي سؤالك تحت، أو اضغطي علامة الميكروفون في لوحة مفاتيح آيفون واتكلمي.";
+   var q=document.getElementById("qInput");q.scrollIntoView({behavior:"smooth",block:"center"});
+   setTimeout(function(){q.focus();},450);});return;}
+ btn.addEventListener("click",function(){
+  if(listening&&rec){try{rec.stop();}catch(e){}return;}
+  finalText="";var gotError=false,started=false;rec=new SR();rec.lang="ar-EG";rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+  rec.onstart=function(){started=true;setBtn("سمر سامعاكي… اتكلمي دلوقتي، واضغطي تاني للإيقاف",true);
+   stat.textContent="سامعاكي… قولي قلقِك بلهجتك.";};
+  rec.onresult=function(ev){var interim="";
+   for(var i=ev.resultIndex;i<ev.results.length;i++){
+    if(ev.results[i].isFinal)finalText+=ev.results[i][0].transcript;
+    else interim+=ev.results[i][0].transcript;}
+   var shown=(finalText+" "+interim).trim();
+   if(shown){document.getElementById("qInput").value=shown;stat.textContent="سمعتك بتقولي: «"+shown+"»";}};
+  rec.onerror=function(ev){gotError=true;setBtn(micSVG,false);
+   var msgs={"not-allowed":"الميكروفون مقفول — اسمحي للموقع بالميكروفون من إعدادات سفاري، أو اكتبي سؤالك تحت.",
+    "service-not-allowed":"خدمة الكلام مش متاحة هنا — اكتبي سؤالك تحت وسمر ترد عليكِ.",
+    "no-speech":"ما سمعتش حاجة — قرّبي الموبايل واضغطي الزرار واتكلمي تاني، أو اكتبي تحت.",
+    "audio-capture":"مش لاقية ميكروفون — اكتبي سؤالك تحت.",
+    "network":"الكلام محتاج إنترنت — اتأكدي من الاتصال أو اكتبي سؤالك تحت.",
+    "aborted":"اتوقف التسجيل — اضغطي الزرار لو عاوزة تتكلمي."};
+   stat.textContent=msgs[ev.error]||"حصلت مشكلة في الكلام — اكتبي سؤالك تحت وسمر ترد عليكِ.";};
+  rec.onend=function(){setBtn(micSVG,false);
+   var q=finalText.trim();
+   if(q){stat.textContent="تمام، سمر بترد عليكِ دلوقتي…";ask(q);}
+   else if(!gotError){stat.textContent=started?"ما سمعتش كلام واضح — اضغطي الزرار واتكلمي تاني، أو اكتبي سؤالك تحت.":"الميكروفون ما فتحش — اسمحي للموقع بالميكروفون، أو اكتبي سؤالك تحت.";}};
+  setBtn("سمر سامعاكي… اتكلمي دلوقتي، واضغطي تاني للإيقاف",true);
+  stat.textContent="بفتح الميكروفون… لو ظهر طلب سماح اضغطي «سماح».";
+  try{rec.start();}catch(e){stat.textContent="مش قادرة أبدأ التسجيل — اكتبي سؤالك تحت.";setBtn(micSVG,false);}
+ });})();
+
 document.getElementById("nightBtn").addEventListener("click",function(){document.body.classList.toggle("night");
  this.textContent=document.body.classList.contains("night")?"الوضع العادي":"وضع الليل والهمس";});
 /* memory with consent */
@@ -245,12 +331,12 @@ document.getElementById("memDel").addEventListener("click",function(){memOn=fals
 try{var saved=JSON.parse(localStorage.getItem("samar1")||"null");
  if(saved){memOn=true;sw.className="sw on";state.proc=saved.proc||"";state.day=saved.day||"";
   pc.querySelectorAll(".chip").forEach(function(c){if(c.textContent===state.proc)c.className="chip on";});
-  if(state.day){document.getElementById("dayInput").value=state.day;renderStage();}
+  if(state.day){setDay(state.day);}
   if(saved.lastQ)document.getElementById("qInput").value=saved.lastQ;}}catch(e){}
 /* deep-link + QA hooks */
 var params=new URLSearchParams(location.search);
 if(params.get("proc")){state.proc=params.get("proc");pc.querySelectorAll(".chip").forEach(function(c){if(c.textContent===state.proc)c.className="chip on";});}
-if(params.get("day")){state.day=params.get("day");document.getElementById("dayInput").value=state.day;renderStage();}
+if(params.get("day")){setDay(params.get("day"));}
 if(params.get("q")){document.getElementById("qInput").value=params.get("q");ask(params.get("q"));}
 if(params.get("qa")){window.addEventListener("load",function(){setTimeout(function(){
  document.getElementById("qa").textContent="QA scrollW="+document.documentElement.scrollWidth+" innerW="+window.innerWidth+" ans="+(document.getElementById("answer").className)+" title="+state.lastTitle;},900);});}
