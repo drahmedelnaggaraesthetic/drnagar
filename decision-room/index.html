@@ -36,15 +36,21 @@ addEventListener("pageshow",function(e){
   function go(){
     if(!isHome()) return;
     if(document.getElementById('h7-shell')) return;
-    if(/[?&]h7r=1/.test(location.search)) return;
+    if(/[?&]h7home=1/.test(location.search)) return;
     var en=document.documentElement.lang==='en'||/^\/en(\/|$)/.test(location.pathname);
-    var u=(en?'/en/':'/')+'?h7r=1'+location.hash;
-    try{ location.replace(u); }catch(e){ location.replace(en?'/en/':'/'); }
+    try{ location.replace((en?'/en/':'/')+'?h7home=1'+location.hash); }catch(e){ location.replace(en?'/en/':'/'); }
   }
+  try{
+    ['pushState','replaceState'].forEach(function(k){
+      var orig=history[k];
+      if(typeof orig!=='function') return;
+      history[k]=function(){ var r=orig.apply(this,arguments); setTimeout(go,0); return r; };
+    });
+  }catch(e){}
   if(document.readyState==='loading'){ addEventListener('DOMContentLoaded',go); } else { go(); }
   addEventListener('hashchange', go);
-  addEventListener('popstate', function(){ setTimeout(go,80); setTimeout(go,400); });
-  var iv=setInterval(function(){ if(document.getElementById('h7-shell')){ clearInterval(iv); return; } go(); }, 400);
+  addEventListener('popstate', function(){ go(); setTimeout(go,60); setTimeout(go,300); });
+  var iv=setInterval(function(){ if(document.getElementById('h7-shell')){ clearInterval(iv); return; } go(); }, 300);
   setTimeout(function(){ clearInterval(iv); }, 20000);
 })();
 </script>
