@@ -213,6 +213,37 @@ html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-
 .ans>*{transform:translateY(8px);animation-duration:.45s}
 @media (max-height:730px){.photo,.dim{height:46svh}.bottom{height:54svh;padding-top:12px}.reflect{top:26%}}
 @media (max-height:660px){.photo,.dim{height:42svh}.bottom{height:58svh}}
+
+/* 2026-12-19 doctor: restore screen motion ON the monitor itself -
+   X-ray points light one by one, curved thread, glass reflection sweep.
+   Stable: opacity/translate only, no zoom, text stays below. */
+.thread{stroke:rgba(232,205,151,.85);stroke-width:1.4;filter:drop-shadow(0 0 3px rgba(220,191,141,.8))}
+.star{filter:drop-shadow(0 0 5px rgba(255,243,214,.95))}
+.halo{stroke:rgba(220,191,141,.9);animation:halopulse 2.6s ease-in-out 1.4s infinite}
+@keyframes halopulse{0%,100%{opacity:.35}50%{opacity:.95}}
+.glass{clip-path:polygon(8% 14.5%,42.5% 12.8%,42.5% 34.5%,9% 36.5%);overflow:hidden;
+ background:linear-gradient(112deg,rgba(210,232,250,.10),rgba(210,232,250,.02) 45%,rgba(170,205,240,.07) 82%)}
+.glass:after{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:34%;
+ background:linear-gradient(100deg,transparent,rgba(225,242,255,.34) 45%,rgba(255,255,255,.5) 55%,transparent);
+ transform:translateX(-160%) skewX(-14deg);pointer-events:none}
+.glass.sweep:after{animation:glasssweep 1.7s cubic-bezier(.3,.6,.3,1) .45s forwards}
+@keyframes glasssweep{to{transform:translateX(340%) skewX(-14deg)}}
+.reflect{left:12%;top:29.5%;max-width:29%;font-size:13px;line-height:1.5;text-align:center;
+ animation:bin 1s ease .95s forwards}
+@media (max-height:730px){.reflect{top:25.5%;font-size:12px}}
+@media (max-height:660px){.reflect{top:23.5%;font-size:11.5px}}
+
+/* 2026-12-19 doctor: shorter text, image fully visible above it */
+.photo,.dim{height:56svh}
+.bottom{height:44svh;padding-top:12px}
+.q{font-size:20px;line-height:1.5}
+.ans .body{font-size:13.5px;line-height:1.72}
+.ans>p.body{margin-top:6px!important}
+.rows{margin-top:8px}.row{padding:7px 0}
+.ans .foot{margin-top:8px;padding-top:8px}
+@media (max-height:730px){.photo,.dim{height:54svh}.bottom{height:46svh}.q{font-size:19px}.ans .body{font-size:13px;line-height:1.68}}
+@media (max-height:660px){.photo,.dim{height:52svh}.bottom{height:48svh}}
+@media (min-height:731px){.glass{clip-path:polygon(8% 12%,42.5% 10.6%,42.5% 28.6%,9% 30.2%)}.reflect{top:23.5%}}
 </style></head><body>
 <div class="stage" id="stage"></div>
 <script>
@@ -220,7 +251,7 @@ const st=document.getElementById('stage');
 const qs=new URLSearchParams(location.search);
 const tParam=qs.get('t');
 const P=(x,y)=>[x*3.93,y*8.52];
-const pts=[[16,36],[30,31],[46,34],[58,28]];
+const pts=[[13,28],[19,21.5],[26,24.5],[34,18.5]];
 let d='';pts.forEach((p,i)=>{const[x,y]=P(p[0],p[1]);
  if(i===0)d=`M${x} ${y}`;else{const[px,py]=P(pts[i-1][0],pts[i-1][1]);d+=` Q${(px+x)/2} ${(py+y)/2-11} ${x} ${y}`}});
 const items=[
@@ -231,10 +262,10 @@ st.innerHTML=`
 <div class="scene" id="scene"><div class="photo" id="photo"></div><div class="dim"></div><div class="shadeR" id="shadeR"></div>
 <svg class="sky" viewBox="0 0 393 852" preserveAspectRatio="none">
 <path class="thread" id="thread" d="${d}"/>
-${pts.map((p,i)=>{const[x,y]=P(p[0],p[1]);return `<circle class="star ${i%2?'cool':''}" data-i="${i}" cx="${x}" cy="${y}" r="3"/>`}).join('')}
-<circle class="halo" id="halo" cx="${46*3.93}" cy="${34*8.52}" r="17"/>
+${pts.map((p,i)=>{const[x,y]=P(p[0],p[1]);return `<circle class="star ${i%2?'cool':''}" data-i="${i}" cx="${x}" cy="${y}" r="3.6"/>`}).join('')}
+<circle class="halo" id="halo" cx="${26*3.93}" cy="${24.5*8.52}" r="15"/>
 </svg>
-<div class="glass"></div><div class="reflect" id="reflect">التورّم ده طبيعي؟</div></div>
+<div class="glass sweep" id="glass"></div><div class="reflect" id="reflect">التورّم ده طبيعي؟</div></div>
 <div class="chrome"><b>مكتب سمر</b><span id="closeBtn" style="cursor:pointer">اسحبي ✕</span></div>
 <div class="rail" id="rail"><div class="spine"></div>
 <div class="presence"><div class="online"><span class="dotlive"></span>سمر على مكتبها</div><small>اكتبي سؤالك، وهي ترد عليكِ</small></div>
@@ -266,12 +297,12 @@ function render(t){
  const th=document.getElementById('thread');
  const L=th.getTotalLength();
  th.style.strokeDasharray=L;
- th.style.strokeDashoffset=L*(1-ease(seg(t,.40,.70)));
+ th.style.strokeDashoffset=L*(1-ease(seg(t,.22,.58)));
  document.querySelectorAll('.star').forEach(s=>{
    const i=+s.dataset.i;
-   s.style.opacity=ease(seg(t,.44+i*.07,.58+i*.07));
+   s.style.opacity=ease(seg(t,.26+i*.09,.40+i*.09));
  });
- document.getElementById('halo').style.opacity=ease(seg(t,.64,.80))*.9;
+ /* halo pulses via CSS after lighting */
  document.querySelectorAll('.fade').forEach(el=>{
    const at=+el.dataset.at, k=ease(seg(t,at,at+.09));
    el.style.opacity=k;
@@ -286,7 +317,7 @@ else{
    render(t);
    if(t<1)rafId=requestAnimationFrame(tick);
  })(t0);
- addEventListener('message',e=>{if(e.data&&e.data.type==='restart'){
+ addEventListener('message',e=>{if(e.data&&e.data.type==='restart'){const g=document.getElementById('glass');g.classList.remove('sweep');void g.offsetWidth;g.classList.add('sweep');
    cancelAnimationFrame(rafId);t0=performance.now();
    (function tick(now){const t=clamp((now-t0)/DUR);render(t);
      if(t<1)rafId=requestAnimationFrame(tick);})(t0);}});
@@ -295,7 +326,7 @@ document.getElementById('backBtn').addEventListener('click',()=>parent.postMessa
 document.getElementById('closeBtn').addEventListener('click',()=>parent.postMessage({type:'close'},'*'));
 
 </script>
-<script src="../assets/qa-data.js?v=20261219q"></script>
+<script src="../assets/qa-data.js?v=20261219r"></script>
 <script>
 (function(){
 const norm=x=>(x||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').trim();
@@ -310,7 +341,7 @@ function fit(){panel.classList.remove('fit1','fit2');box.scrollTop=0;requestAnim
 function show(html){box.innerHTML='<div class="ans" id="ans">'+html+'</div>';
  requestAnimationFrame(()=>{fit();document.getElementById('ans').classList.add('show');panel.scrollTop=0;});}
 addEventListener('resize',fit);
-function ask(q){q=(q||'').trim();if(!q)return;const n=norm(q);const rf=document.getElementById('reflect');if(rf)rf.textContent=q.length>26?q.slice(0,26)+'…':q;
+function ask(q){q=(q||'').trim();if(!q)return;const n=norm(q);const rf=document.getElementById('reflect');const gl=document.getElementById('glass');if(gl){gl.classList.remove('sweep');void gl.offsetWidth;gl.classList.add('sweep');}if(rf)rf.textContent=q.length>26?q.slice(0,26)+'…':q;
  if((window.SAMAR_DANGER||[]).some(d=>n.includes(norm(d)))){
   show('<div class="q">دي علامة ما تستناش <em>إجابة عامة</em></div><div class="rows">'
    +row('تواصلي الآن','كلمي العيادة فورًا ووصفي العرض وتوقيته وإجراءك، أو اطلبي رعاية عاجلة لو الأعراض شديدة أو بتزيد.','w')
@@ -342,4 +373,4 @@ input.addEventListener('keydown',e=>{if(e.key==='Enter')ask(input.value)});
 input.addEventListener('blur',()=>document.getElementById('stage').classList.remove('kb'));
 ask('هو التورم ده طبيعي؟');
 })();
-</script><script src="../assets/swipe.js?v=20261219q"></script></body></html>
+</script><script src="../assets/swipe.js?v=20261219r"></script></body></html>
