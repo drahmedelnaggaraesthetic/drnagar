@@ -332,4 +332,4 @@ html body .dre7-cover h1.dre7-title br{display:block}
 /* 2026-12-20 boot background: no shell markup, the page just starts on the site's dark ground */
 html,body{background-color:#0a0805}
 
-.dre-desk-fab.dre-fab-hide{opacity:0!important;pointer-events:none!important;transform:scale(.7) translateY(14px)!important}
+/* 2026-12-20: the icon no longer fades out to dodge the CAIRO line; it steps sideways. */

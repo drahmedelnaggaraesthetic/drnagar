@@ -186,10 +186,21 @@
   function start() {
     ensureCss();
     apply();
+    var inCover = function (n) {
+      if (!n) return false;
+      var el = n.nodeType === 3 ? n.parentElement : n;
+      return !!(el && el.closest && el.closest('.dre7-cover'));
+    };
     var mo = new MutationObserver(function (recs) {
       if (busy) return;
+      /* 2026-12-20: only mutations that touch the hero are work. Watching the whole page and
+         re-running on every unrelated text or child change was paying for the entire site. */
       for (var i = 0; i < recs.length; i++) {
-        if (recs[i].type === 'characterData' || recs[i].type === 'childList') { queue(); return; }
+        var r = recs[i];
+        if (inCover(r.target)) { queue(); return; }
+        var add = r.addedNodes, rem = r.removedNodes, j;
+        for (j = 0; j < add.length; j++) if (add[j].classList && add[j].classList.contains('dre7-cover')) { queue(); return; }
+        for (j = 0; j < rem.length; j++) if (rem[j].classList && rem[j].classList.contains('dre7-cover')) { queue(); return; }
       }
     });
     /* 2026-12-20: content only. Watching attributes meant every class or style change anywhere

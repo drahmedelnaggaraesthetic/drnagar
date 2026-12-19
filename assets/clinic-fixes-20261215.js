@@ -1091,19 +1091,66 @@
     document.body.appendChild(b);
     /* 2026-12-20: the button must never cover hero text (it used to sit on the
        CAIRO · EST. CLINICS line on short screens). It hides while they overlap. */
-    function fabClearOfHero() {
-      var est = null;
-      var cover = document.querySelector('.dre7-cover');
-      if (cover) {
-        var all = cover.querySelectorAll('*');
-        for (var i = 0; i < all.length; i++) {
-          if (!est && all[i].children.length === 0 && /CAIRO/.test(all[i].textContent || '')) est = all[i];
+    /* 2026-12-20: the icon stays on screen at every height and never sits on a word. It used to
+       fade out whenever the CAIRO line came near it. Now it measures the hero's text and steps
+       to the nearest spot that is clear of every glyph, shrinking only if the screen leaves no
+       room for the full size. */
+    function fabInk() {
+      var cover = document.querySelector('#root .dre7-cover') || document.querySelector('.dre7-cover');
+      if (!cover) return [];
+      var els = cover.querySelectorAll('h1, .h7-cairo, .dre7-lead, .h7-quiet span, .h7-scroll span, .dre5-btn-gold span, .dre5-btn-line span, .dre7-overline');
+      var out = [];
+      for (var i = 0; i < els.length; i++) {
+        var w = document.createTreeWalker(els[i], NodeFilter.SHOW_TEXT, null, false), n;
+        while ((n = w.nextNode())) {
+          if (!n.nodeValue || !n.nodeValue.trim()) continue;
+          var rng = document.createRange();
+          rng.selectNodeContents(n);
+          var rs = rng.getClientRects();
+          for (var j = 0; j < rs.length; j++) {
+            if (rs[j].width > 2 && rs[j].height > 2) out.push(rs[j]);
+          }
         }
       }
-      if (!est) { b.classList.remove('dre-fab-hide'); return; }
-      var a = b.getBoundingClientRect(), c = est.getBoundingClientRect();
-      var hit = !(a.right < c.left || a.left > c.right || a.bottom < c.top || a.top > c.bottom);
-      if (hit) b.classList.add('dre-fab-hide'); else b.classList.remove('dre-fab-hide');
+      return out;
+    }
+    function fabClearOfHero() {
+      b.style.left = ''; b.style.right = ''; b.style.top = ''; b.style.bottom = '';
+      b.style.width = ''; b.style.height = '';
+      var full = b.offsetWidth || 58;
+      var inks = fabInk();
+      var vh = window.innerHeight, vw = window.innerWidth, pad = 12;
+      var rtl = (document.documentElement.getAttribute('dir') || 'rtl') !== 'ltr';
+      var hits = function (x, y, s) {
+        for (var i = 0; i < inks.length; i++) {
+          var r = inks[i];
+          if (!(x + s <= r.left || x >= r.right || y + s <= r.top || y >= r.bottom)) return true;
+        }
+        return false;
+      };
+      var sizes = [full, Math.round(full * 0.86), Math.round(full * 0.76)];
+      var baseY = vh - 26 - full;
+      var ys = [baseY, baseY - 12, baseY - 24, baseY - 38];
+      for (var si = 0; si < sizes.length; si++) {
+        var s = sizes[si];
+        for (var yi = 0; yi < ys.length; yi++) {
+          var y = ys[yi];
+          if (y < pad) continue;
+          var order = [];
+          order.push(rtl ? pad + 6 : vw - pad - 6 - s);
+          for (var x = pad; x <= vw - s - pad; x += 6) order.push(x);
+          for (var oi = 0; oi < order.length; oi++) {
+            var x2 = order[oi];
+            if (x2 < pad || x2 + s > vw - pad) continue;
+            if (hits(x2, y, s)) continue;
+            b.style.width = s + 'px'; b.style.height = s + 'px';
+            b.style.left = x2 + 'px'; b.style.right = 'auto';
+            b.style.top = y + 'px'; b.style.bottom = 'auto';
+            return;
+          }
+        }
+      }
+      b.style.width = full + 'px'; b.style.height = full + 'px';
     }
     var fabQueued = false;
     function fabTick() {
