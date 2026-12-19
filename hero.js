@@ -65,6 +65,11 @@
        (no CAIRO line). Target the app cover first. */
     var cover = document.querySelector('#root .dre7-cover') || document.querySelector('.dre7-cover');
     if (!cover) return;
+    /* 2026-12-20: the app's .dre7-cover-wall still carried its Luxor wall photograph in Arabic
+       (the English page had it at opacity 0). It read as a band of carved hieroglyphs behind
+       the title, below the portrait. The picture is removed from the DOM, not covered. */
+    var wallShot = cover.querySelector('.dre7-cover-wall img');
+    if (wallShot && wallShot.parentNode) wallShot.parentNode.removeChild(wallShot);
     var t = L();
     busy = true;
     try {

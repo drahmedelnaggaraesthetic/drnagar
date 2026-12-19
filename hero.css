@@ -171,9 +171,8 @@ html[lang^="en"] body #smr-vn{left:170px;top:auto;bottom:calc(14px + env(safe-ar
 html[lang^="en"] body #smr-vn .rw{order:0}
 html[lang^="en"] body #smr-vn a.lb{position:absolute;right:12px;bottom:6px;order:0;margin:0}
 html[lang^="en"] body .dre7-cover{height:652px}
-/* the app's wall photograph reads through on this page and runs 90px below the hero photograph;
-   the wall keeps its warm radials but its picture is off, so the hero ends where the frame does */
-html[lang^="en"] body .dre7-cover-wall img{opacity:0}
+/* 2026-12-20: the wall's photograph is gone in both languages (hero.js removes the node);
+   only the wall's warm radials stay, so the hero ends where the frame does. */
 
 /* =================== ARABIC =================== */
 html[lang^="ar"] body .dre7-cover .dre7-cover-inner > div:has(> .dre7-overline){left:auto;right:20px;top:226px;width:auto;text-align:right}
@@ -278,8 +277,7 @@ html body .dre7-cover .dre7-cover-frame{width:393px;height:341px;padding:0;backg
 html body .dre7-cover .dre7-cover-frame > img{width:393px;height:341px;object-fit:fill;object-position:50% 0%;
   border-radius:0;filter:none;transform:none;
   -webkit-mask-image:none;mask-image:none}
-/* the Luxor wall texture is off: the photograph is the whole backdrop */
-html body .dre7-cover .dre7-cover-wall{display:block}
+/* 2026-12-20: the Luxor wall texture used to be switched on here. It is removed, not hidden. */
 /* the ground the frames sit on: warm dark, not flat black. The app's own wall carries the
    warmth in the top half; this keeps the lower ground at the same warm dark the frame has,
    and the photograph's fade runs into it. Behind the photograph, never over it. */
