@@ -1,0 +1,11 @@
+s=open('index.html',encoding='utf-8').read()
+def show(a,b,label):
+    print('-----',label,'@',a)
+    print(s[a:b].replace('\n',' ')[:1400])
+    print()
+show(27400,28500,'dre-hero #1')
+show(43900,47500,'dre-hero #2')
+show(59000,60500,'dre5-hero #1')
+show(117500,119000,'dre5-hero #2')
+show(241700,243200,'QFEI37A2 / hide rule area')
+show(257500,260800,'h7-shell block')

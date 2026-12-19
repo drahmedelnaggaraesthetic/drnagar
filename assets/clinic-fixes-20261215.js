@@ -788,7 +788,9 @@
   var AUTHORED_TITLE = null;
   try { AUTHORED_TITLE = sessionStorage.getItem('dreAuthoredTitle'); } catch (e) {}
   function cleanHeroTitle() {
-    var hs = document.querySelectorAll('.dre7-cover h1.dre7-title');
+    /* 2026-12-20: only the app's own cover. The permanent hero is the static shell, and the
+       authored-title belt used to write one language's title into the other language's shell. */
+    var hs = document.querySelectorAll('#root .dre7-cover h1.dre7-title');
     /* the app rebuilds the title on a back navigation and drops the <br> inside <em>, which
        turns three authored lines into two. The authored markup is remembered on first paint
        and put back whenever the line count changes. */
@@ -804,7 +806,7 @@
     }
     /* the cover photo is revealed by an animation that does not replay after a back
        navigation; without this the wall shows instead of his photo. */
-    var cover = document.querySelector('.dre7-cover');
+    var cover = document.querySelector('#root .dre7-cover');
     if (cover) {
       var imgs = cover.querySelectorAll('img');
       for (var m = 0; m < imgs.length; m++) {
@@ -1096,7 +1098,7 @@
        to the nearest spot that is clear of every glyph, shrinking only if the screen leaves no
        room for the full size. */
     function fabInk() {
-      var cover = document.querySelector('#root .dre7-cover') || document.querySelector('.dre7-cover');
+      var cover = document.querySelector('#h7-shell .dre7-cover') || document.querySelector('#root .dre7-cover');
       if (!cover) return [];
       var els = cover.querySelectorAll('h1, .h7-cairo, .dre7-lead, .h7-quiet span, .h7-scroll span, .dre5-btn-gold span, .dre5-btn-line span, .dre7-overline');
       var out = [];

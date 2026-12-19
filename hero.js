@@ -184,36 +184,10 @@
   })();
 
   function start() {
+    /* 2026-12-20: the hero is the static boot shell in the document now. hero.js no longer
+       touches, restyles, re-nodes or watches the app's cover - it only guarantees the
+       stylesheet is present. */
     ensureCss();
-    apply();
-    var inCover = function (n) {
-      if (!n) return false;
-      var el = n.nodeType === 3 ? n.parentElement : n;
-      return !!(el && el.closest && el.closest('.dre7-cover'));
-    };
-    var mo = new MutationObserver(function (recs) {
-      if (busy) return;
-      /* 2026-12-20: only mutations that touch the hero are work. Watching the whole page and
-         re-running on every unrelated text or child change was paying for the entire site. */
-      for (var i = 0; i < recs.length; i++) {
-        var r = recs[i];
-        if (inCover(r.target)) { queue(); return; }
-        var add = r.addedNodes, rem = r.removedNodes, j;
-        for (j = 0; j < add.length; j++) if (add[j].classList && add[j].classList.contains('dre7-cover')) { queue(); return; }
-        for (j = 0; j < rem.length; j++) if (rem[j].classList && rem[j].classList.contains('dre7-cover')) { queue(); return; }
-      }
-    });
-    /* 2026-12-20: content only. Watching attributes meant every class or style change anywhere
-       (scroll header, reveal animations) re-ran apply(), which writes styles and fired the
-       observer again. */
-    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
-    /* node-restoration net only, same shape as giftbox.js */
-    setInterval(function () {
-      var cover = document.querySelector('#root .dre7-cover') || document.querySelector('.dre7-cover');
-      if (!cover) return;
-      if (!cover.querySelector('.h7-quiet') || !cover.querySelector('.h7-l1') || !cover.querySelector('.h7-cairo')) apply();
-    }, 2500);
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) { ensureCss(); apply(); } });
   }
 
   /* the photograph's grade: an SVG transfer curve, not a flat brightness cut.
