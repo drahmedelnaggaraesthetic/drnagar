@@ -1157,4 +1157,21 @@ apply();new MutationObserver(apply).observe(document.documentElement,{childList:
   setTimeout(ensure,800); setTimeout(ensure,2500);
 })();
 </script>
+<script id="h7-homeguard">(function(){
+  function isHome(){ var h=(location.hash||'').replace(/^#/,'').replace(/^\/en(?=\/|$)/,'').replace(/\/+$/,'')||'/'; return h==='/'; }
+  function go(){
+    if(!isHome()) return;
+    if(document.getElementById('h7-shell')) return;
+    if(/[?&]h7r=1/.test(location.search)) return;
+    var en=document.documentElement.lang==='en'||/^\/en(\/|$)/.test(location.pathname);
+    var u=(en?'/en/':'/')+'?h7r=1'+location.hash;
+    try{ location.replace(u); }catch(e){ location.replace(en?'/en/':'/'); }
+  }
+  if(document.readyState==='loading'){ addEventListener('DOMContentLoaded',go); } else { go(); }
+  addEventListener('hashchange', go);
+  addEventListener('popstate', function(){ setTimeout(go,80); setTimeout(go,400); });
+  var iv=setInterval(function(){ if(document.getElementById('h7-shell')){ clearInterval(iv); return; } go(); }, 400);
+  setTimeout(function(){ clearInterval(iv); }, 20000);
+})();
+</script>
 </body></html>
