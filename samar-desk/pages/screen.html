@@ -59,18 +59,19 @@ svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:12;overflow:vis
 const st=document.getElementById('stage');
 const qs=new URLSearchParams(location.search);
 const tParam=qs.get('t');
-const P=(x,y)=>[x*3.93,y*8.52];
-const pts=[[15,38],[26,34],[37,37],[48,33]];
-let d='';pts.forEach((p,i)=>{const[x,y]=P(p[0],p[1]);
- if(i===0)d=`M${x} ${y}`;else{const[px,py]=P(pts[i-1][0],pts[i-1][1]);d+=` Q${(px+x)/2} ${(py+y)/2-11} ${x} ${y}`}});
+/* Points anchored to the PHOTO itself (image coords %), well inside the monitor
+   display (image x 7-44.5%, y 28.5-52.5%), so they track the screen at any
+   viewport size instead of floating outside it. */
+const pts=[[13,42],[20,36],[27,40],[34,35]];
+let d='';
 st.innerHTML=`
 <div class="scene" id="scene"><div class="photo" id="photo"></div><div class="dim"></div>
-<svg class="sky" viewBox="0 0 393 852" preserveAspectRatio="none">
-<path class="thread" id="thread" d="${d}"/>
-${pts.map((p,i)=>{const[x,y]=P(p[0],p[1]);return `<circle class="star ${i%2?'cool':''}" data-i="${i}" cx="${x}" cy="${y}" r="3"/>`}).join('')}
-<circle class="halo" id="halo" cx="${37*3.93}" cy="${37*8.52}" r="17"/>
+<svg class="sky" id="sky" preserveAspectRatio="none">
+<path class="thread" id="thread" d=""/>
+${pts.map((p,i)=>`<circle class="star ${i%2?'cool':''}" data-i="${i}" r="3"/>`).join('')}
+<circle class="halo" id="halo" r="17"/>
 </svg>
-<div class="glass"><div class="refl" id="refl">التورّم ده طبيعي؟</div></div></div>
+<div class="glass" id="glass"><div class="refl" id="refl">التورّم ده طبيعي؟</div></div></div>
 <div class="chrome"><b>مكتب سمر</b><span id="closeBtn">اسحبي ✕</span></div>
 <div class="bottom">
   <div class="q fade" data-at=".68" id="qTitle">التورّم ده <em>طبيعي؟</em></div>
@@ -81,6 +82,29 @@ ${pts.map((p,i)=>{const[x,y]=P(p[0],p[1]);return `<circle class="star ${i%2?'coo
   <div class="askrow fade" data-at=".88"><input id="qInput" type="text" aria-label="سؤالك" autocomplete="off"><button id="askBtn" type="button">اسألي</button></div>
   <div class="foot fade" data-at=".92"><span id="backBtn">ارجعي لمكتب سمر</span><span class="src" id="srcLine">المصدر ظاهر · المكتبة الطبية</span></div>
 </div>`;
+function layout(){
+ /* replicate background: url 18% 20%/cover on the 900x1125 hero photo */
+ const W=st.clientWidth,H=st.clientHeight;
+ const sc=Math.max(W/900,H/1125),dw=900*sc,dh=1125*sc;
+ const ox=(W-dw)*.18,oy=(H-dh)*.20;
+ const M=(x,y)=>[ox+x/100*dw,oy+y/100*dh];
+ const sky=document.getElementById('sky');
+ sky.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ let dd='';pts.forEach((p,i)=>{const[x,y]=M(p[0],p[1]);
+  if(i===0)dd=`M${x} ${y}`;else{const[px,py]=M(pts[i-1][0],pts[i-1][1]);dd+=` Q${(px+x)/2} ${(py+y)/2-11} ${x} ${y}`}});
+ document.getElementById('thread').setAttribute('d',dd);
+ document.querySelectorAll('.star').forEach(el=>{const p=pts[+el.dataset.i];const[x,y]=M(p[0],p[1]);
+  el.setAttribute('cx',x);el.setAttribute('cy',y);});
+ const[hx,hy]=M(27,40),halo=document.getElementById('halo');
+ halo.setAttribute('cx',hx);halo.setAttribute('cy',hy);
+ /* glass + reflection clipped to the monitor display quad in the photo */
+ const quad=[[7.5,29.5],[44,27.8],[44,50.8],[7.5,53.5]].map(q=>M(q[0],q[1]));
+ document.getElementById('glass').style.clipPath=
+  'polygon('+quad.map(q=>`${q[0]/W*100}% ${q[1]/H*100}%`).join(',')+')';
+ const[rx,ry]=M(9,41),[rx2]=M(43,41),refl=document.getElementById('refl');
+ refl.style.left=rx+'px';refl.style.width=(rx2-rx)+'px';refl.style.top=ry+'px';
+}
+layout();addEventListener('resize',layout);
 const clamp=x=>Math.max(0,Math.min(1,x));
 const seg=(t,a,b)=>clamp((t-a)/(b-a));
 const ease=x=>1-Math.pow(1-x,3);
@@ -113,7 +137,7 @@ addEventListener('message',e=>{if(e.data&&e.data.type==='restart')play();});
 document.getElementById('backBtn').addEventListener('click',()=>parent.postMessage({type:'back'},'*'));
 document.getElementById('closeBtn').addEventListener('click',()=>parent.postMessage({type:'close'},'*'));
 </script>
-<script src="../assets/qa-data.js?v=20261219u"></script>
+<script src="../assets/qa-data.js?v=20261219v"></script>
 <script>
 (function(){
 const norm=x=>(x||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').trim();
@@ -152,4 +176,4 @@ input.addEventListener('keydown',e=>{if(e.key==='Enter')ask(input.value)});
    if(!direct&&Date.now()<suppressUntil)input.blur();});
 })();
 })();
-</script><script src="../assets/swipe.js?v=20261219u"></script></body></html>
+</script><script src="../assets/swipe.js?v=20261219v"></script></body></html>

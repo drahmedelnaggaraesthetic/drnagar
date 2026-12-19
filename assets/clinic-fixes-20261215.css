@@ -285,8 +285,9 @@ html body .dre-wafab[class], html body #smr-vn#smr-vn, html body #h7-dock#h7-doc
  transition:transform .45s cubic-bezier(.22,.8,.24,1),opacity .35s ease}
 .dre-desk-fab:active{transform:scale(.94)}
 html.dre-typing .dre-desk-fab, html.dre-desk-open .dre-desk-fab{opacity:0;pointer-events:none;transform:scale(.7) translateY(14px)}
-.dre-desk-overlay{position:fixed;inset:0;z-index:2147483001;background:rgba(5,3,1,.72);
+html.dre-desk-open,html.dre-desk-open body{overflow:hidden!important;overscroll-behavior:none;touch-action:none}
+.dre-desk-overlay{position:fixed;inset:0;z-index:2147483001;background:rgba(5,3,1,.72);touch-action:none;
  opacity:0;pointer-events:none;transition:opacity .32s ease;will-change:opacity}
 .dre-desk-overlay.on{opacity:1;pointer-events:auto}
-.dre-desk-overlay iframe{width:100%;height:100%;border:0;display:block}
+.dre-desk-overlay iframe{width:100%;height:100%;border:0;display:block;touch-action:none}
 @media(prefers-reduced-motion:reduce){.dre-desk-fab,.dre-desk-overlay{transition:none}}

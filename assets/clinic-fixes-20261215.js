@@ -753,9 +753,25 @@
   var path = location.pathname.replace(/^\/en(?=\/|$)/, '');
   if (/^\/(samar|samar-voice|samar-desk)(\/|$)/.test(path)) return;
   window.__samarDesk = 1;
-  var overlay = null, frame = null, seq = 0;
+  var overlay = null, frame = null, seq = 0, savedViewport = null;
+  function viewportMeta() {
+    var m = document.querySelector('meta[name="viewport"]');
+    if (!m) { m = document.createElement('meta'); m.name = 'viewport'; document.head.appendChild(m); }
+    return m;
+  }
+  function lockZoom() {
+    var m = viewportMeta();
+    if (savedViewport === null) savedViewport = m.getAttribute('content') || '';
+    /* Safari pinch-zooms the TOP page (this one), not the iframe: lock its viewport while desk is open */
+    m.setAttribute('content', 'width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover');
+  }
+  function unlockZoom() {
+    if (savedViewport !== null) viewportMeta().setAttribute('content', savedViewport);
+    savedViewport = null;
+  }
   function close() {
     document.documentElement.classList.remove('dre-desk-open');
+    unlockZoom();
     if (overlay) overlay.classList.remove('on');
     /* keep the desk alive in memory: reopening is instant, no reload */
   }
@@ -769,11 +785,12 @@
       frame.title = 'مكتب سمر';
       overlay.appendChild(frame);
       document.body.appendChild(overlay);
-      frame.src = '/samar-desk/index.html?v=20261219u';
+      frame.src = '/samar-desk/index.html?v=20261219v';
     }
   }
   function open() {
     ensure();
+    lockZoom();
     document.documentElement.classList.add('dre-desk-open');
     requestAnimationFrame(function () { overlay.classList.add('on'); });
   }
@@ -801,7 +818,17 @@
   addEventListener('touchmove', function (e) {
     if (deskOpen() && e.touches.length > 1) e.preventDefault();
   }, { passive: false });
+  addEventListener('touchstart', function (e) {
+    if (deskOpen() && e.touches.length > 1) e.preventDefault();
+  }, { passive: false });
   addEventListener('dblclick', function (e) { if (deskOpen()) e.preventDefault(); }, { passive: false });
+  var lastTouchEnd = 0;
+  addEventListener('touchend', function (e) {
+    if (!deskOpen()) return;
+    var now = Date.now();
+    if (now - lastTouchEnd <= 320) e.preventDefault(); /* double-tap zoom */
+    lastTouchEnd = now;
+  }, { passive: false });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
 })();
