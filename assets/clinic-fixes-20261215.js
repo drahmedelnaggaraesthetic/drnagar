@@ -834,6 +834,51 @@
       if (em) em.style.setProperty('color', '#e9cd8f', 'important');
     }
   }
+  /* 2026-12-20: a back navigation inside the app is not a new document, so the boot shell does
+     not come back. If the app repaints the home with an incomplete hero, the page reloads once
+     for that path so the visitor always lands on a complete page. */
+  function heroOk() {
+    var c = document.querySelector('#root .dre7-cover');
+    if (!c) return false;
+    var h = document.querySelector('#root .dre7-title');
+    if (!h) return false;
+    var cs = getComputedStyle(h);
+    if (cs.color === 'rgba(0, 0, 0, 0)' || cs.color === 'transparent') return false;
+    if (cs.webkitTextFillColor === 'rgba(0, 0, 0, 0)' || cs.webkitTextFillColor === 'transparent') return false;
+    var im = c.querySelector('.dre7-cover-figure img') || c.querySelector('img');
+    if (!im || !im.complete || !(im.naturalWidth > 0)) return false;
+    return c.getBoundingClientRect().height >= 200;
+  }
+  function reloadOnceForHero() {
+    var key = 'dreHeroFix:' + location.pathname;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+    } catch (e) { return; }
+    location.reload();
+  }
+  function guardHome() {
+    var p = location.pathname;
+    if (!(p === '/' || p === '/en/' || p === '/en')) return;
+    var deadline = Date.now() + 3000;
+    (function check() {
+      if (heroOk()) return;
+      if (Date.now() > deadline) { reloadOnceForHero(); return; }
+      requestAnimationFrame(check);
+    })();
+    /* bounded: watch #root for three seconds after the back, then stop */
+    var root = document.getElementById('root');
+    if (root && window.MutationObserver) {
+      var mo = new MutationObserver(function () {
+        if (heroOk()) { mo.disconnect(); return; }
+        if (Date.now() > deadline) { mo.disconnect(); reloadOnceForHero(); }
+      });
+      mo.observe(root, { childList: true, subtree: true });
+      setTimeout(function () { mo.disconnect(); if (!heroOk()) reloadOnceForHero(); }, 3000);
+    }
+  }
+  addEventListener('popstate', function () { setTimeout(guardHome, 0); });
+
   try {
     cleanHeroTitle();
     document.addEventListener('DOMContentLoaded', cleanHeroTitle);
