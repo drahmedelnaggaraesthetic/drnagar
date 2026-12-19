@@ -11,7 +11,11 @@
  .k{color:#a99a80}
  #frame{position:fixed;left:0;top:0;width:100vw;height:100vh;border:0;opacity:0;pointer-events:none;z-index:-1}
  #note{font-size:13px;color:#8d8271;margin-top:14px}
-</style></head>
+</style><script>/* back-forward cache: a page Safari restores from its cache is reloaded once, so the visitor never gets an old DOM with the new assets. */
+(function(){try{addEventListener("pageshow",function(e){
+if(!e.persisted){try{sessionStorage.removeItem("dreBf")}catch(x){}return}
+try{if(sessionStorage.getItem("dreBf"))return;sessionStorage.setItem("dreBf","1")}catch(x){return}
+location.reload()})}catch(x){}})();</script></head>
 <body>
 <div id="out"><div class="k">قياس سكرول الصفحة الرئيسية</div><div class="big" id="state">جاري القياس…</div><div id="rows"></div><div id="note">سيب الصفحة مفتوحة لحد ما الأرقام تظهر. القياس بيشتغل مرتين وبعرض المتوسط.</div></div>
 <iframe id="frame" src="/?perf=1" scrolling="no"></iframe>

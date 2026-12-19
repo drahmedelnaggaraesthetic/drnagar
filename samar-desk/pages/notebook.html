@@ -125,7 +125,11 @@ html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-
 .back,#backBtn,.foot .go{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:#f7f0e1!important;display:inline-flex!important;align-items:center;gap:10px;font-size:16.5px;line-height:1;padding:14px 4px;min-height:50px;cursor:pointer;white-space:nowrap;text-shadow:0 1px 10px rgba(0,0,0,.9)}
 .back:before,#backBtn:before{content:none!important}
 .bk-arrow{flex:none;color:#dcbf8d;filter:drop-shadow(0 1px 6px rgba(0,0,0,.8))}
-</style></head><body>
+</style><script>/* back-forward cache: a page Safari restores from its cache is reloaded once, so the visitor never gets an old DOM with the new assets. */
+(function(){try{addEventListener("pageshow",function(e){
+if(!e.persisted){try{sessionStorage.removeItem("dreBf")}catch(x){}return}
+try{if(sessionStorage.getItem("dreBf"))return;sessionStorage.setItem("dreBf","1")}catch(x){return}
+location.reload()})}catch(x){}})();</script></head><body>
 <div class="stage" id="stage">
  <div class="photo"></div><div class="dim"></div><div class="shadeR"></div>
  <div class="chrome"><b style="visibility:hidden">مكتب سمر</b><span id="closeBtn" style="cursor:pointer;pointer-events:auto">اسحبي ✕</span></div>
