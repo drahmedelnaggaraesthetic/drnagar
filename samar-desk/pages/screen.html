@@ -162,6 +162,40 @@ html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-
 .panel>.foot{align-items:center}
 @media (max-height:730px){.bottom{height:74svh}}
 @media (max-height:660px){.bottom{height:78svh}#backBtn{font-size:14.5px;padding:12px 13px;min-height:44px}}
+
+/* 2026-12-19 doctor correction: original motion + swipe-up editorial text.
+   Only part of the answer shows under the screen; swipe up and it rises
+   gradually line by line. No shrink-to-fit. */
+.bottom{height:57svh;padding:30px 26px calc(12px + env(safe-area-inset-bottom));
+ transform:translateY(26px);animation:brise 1s cubic-bezier(.22,.8,.24,1) 1.25s forwards}
+@keyframes brise{to{opacity:1;transform:none}}
+.stage.kb .bottom{height:88svh}
+#ansBox{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+ scroll-snap-type:y proximity;touch-action:pan-y;scrollbar-width:none;padding-bottom:6px;
+ -webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 99%);
+ mask-image:linear-gradient(180deg,#000 82%,transparent 99%)}
+#ansBox.atend{-webkit-mask-image:linear-gradient(180deg,transparent,#000 9%);mask-image:linear-gradient(180deg,transparent,#000 9%)}
+#ansBox.scrolled:not(.atend){-webkit-mask-image:linear-gradient(180deg,transparent,#000 9%,#000 82%,transparent 99%);mask-image:linear-gradient(180deg,transparent,#000 9%,#000 82%,transparent 99%)}
+.q{font-size:23px;line-height:1.6;scroll-snap-align:start}
+.ans .body{font-size:15px;line-height:1.95}
+.ans>p.body{margin-top:10px!important;scroll-snap-align:start}
+.rows{margin-top:14px}
+.row{padding:11px 0;gap:16px;scroll-snap-align:start}
+.row .lbl{width:62px}
+.ans .foot{margin-top:14px;padding-top:12px;scroll-snap-align:start}
+.ans>*{opacity:0;transform:translateY(16px);animation:linein .7s cubic-bezier(.22,.8,.24,1) forwards}
+.ans>*:nth-child(1){animation-delay:.05s}.ans>*:nth-child(2){animation-delay:.18s}
+.ans>*:nth-child(3){animation-delay:.31s}.ans>*:nth-child(4){animation-delay:.44s}
+@keyframes linein{to{opacity:1;transform:none}}
+.swipehint{display:flex;justify-content:center;align-items:center;gap:7px;height:22px;
+ font-size:11px;color:rgba(220,191,141,.9);letter-spacing:.4px;transition:opacity .35s}
+.swipehint i{font-style:normal;display:inline-block;animation:hintup 1.8s ease-in-out infinite}
+@keyframes hintup{0%,100%{transform:translateY(2px)}50%{transform:translateY(-3px)}}
+.swipehint.off{opacity:0}
+.askrow{margin-top:2px}
+@media (max-height:730px){.bottom{height:61svh;padding-top:22px}.q{font-size:22px}
+ .ans .body{font-size:14.5px;line-height:1.9}.row{padding:9px 0}}
+@media (max-height:660px){.bottom{height:65svh}.reflect{display:block;top:24%;font-size:13.5px}}
 </style></head><body>
 <div class="stage" id="stage"></div>
 <script>
@@ -193,6 +227,7 @@ ${items.map(i=>`<div class="item"><span class="n">${i.n}</span><b>${i.t}</b><spa
 <div class="lower" id="lower"><div class="hello">أهلاً بيكِ،<br><em>أنا سمر.</em></div><p class="voice">أنا اللي بردّ عليكِ من العيادة. دوسي على الحاجة اللي محتاجاها على مكتبي نفسه.</p></div>
 <div class="bottom"><div class="panel" id="panel">
   <div id="ansBox"></div>
+  <div class="swipehint" id="swipeHint">اسحبي لفوق <i>↑</i></div>
   <div class="askrow fade" data-at=".82"><input id="qInput" type="text" aria-label="سؤالك" autocomplete="off"><button id="askBtn" type="button">اسألي</button></div>
   <div class="foot"><span class="go" id="backBtn">ارجعي لمكتب سمر</span><span class="src">المصدر ظاهر · المكتبة الطبية</span></div>
 </div></div>`;
@@ -244,17 +279,18 @@ document.getElementById('backBtn').addEventListener('click',()=>parent.postMessa
 document.getElementById('closeBtn').addEventListener('click',()=>parent.postMessage({type:'close'},'*'));
 
 </script>
-<script src="../assets/qa-data.js?v=20261219o"></script>
+<script src="../assets/qa-data.js?v=20261219p"></script>
 <script>
 (function(){
 const norm=x=>(x||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').trim();
 const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const box=document.getElementById('ansBox'),input=document.getElementById('qInput'),panel=document.getElementById('panel');
 function row(lbl,txt,cls){return '<div class="row"><span class="lbl '+(cls||'')+'">'+lbl+'</span><span class="body">'+txt+'</span></div>'}
-function fit(){panel.classList.remove('fit1','fit2');
- if(box.scrollHeight>box.clientHeight+2)panel.classList.add('fit1');
- if(box.scrollHeight>box.clientHeight+2){panel.classList.remove('fit1');panel.classList.add('fit2');}
- box.scrollTop=0;}
+const hint=document.getElementById('swipeHint');
+function hintState(){const end=box.scrollTop+box.clientHeight>=box.scrollHeight-8;
+ box.classList.toggle('atend',end);box.classList.toggle('scrolled',box.scrollTop>6);if(hint)hint.classList.toggle('off',end);}
+box.addEventListener('scroll',hintState,{passive:true});
+function fit(){panel.classList.remove('fit1','fit2');box.scrollTop=0;requestAnimationFrame(hintState);}
 function show(html){box.innerHTML='<div class="ans" id="ans">'+html+'</div>';
  requestAnimationFrame(()=>{fit();document.getElementById('ans').classList.add('show');panel.scrollTop=0;});}
 addEventListener('resize',fit);
@@ -282,4 +318,4 @@ input.addEventListener('focus',()=>document.getElementById('stage').classList.ad
 input.addEventListener('blur',()=>document.getElementById('stage').classList.remove('kb'));
 ask('هو التورم ده طبيعي؟');
 })();
-</script><script src="../assets/swipe.js?v=20261219o"></script></body></html>
+</script><script src="../assets/swipe.js?v=20261219p"></script></body></html>
