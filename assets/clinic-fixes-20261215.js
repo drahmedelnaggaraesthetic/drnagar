@@ -650,8 +650,18 @@
         }, true);
         el.addEventListener('pointerup', function (e) { dragging = false; e.stopPropagation(); }, true);
         el.addEventListener('pointercancel', function () { dragging = false; }, true);
+        /* 2026-12-20: only claim the gesture when it is mostly horizontal, so a
+           vertical swipe that starts on the slider still scrolls the page. */
+        var t0x = 0, t0y = 0, axis = '';
+        el.addEventListener('touchstart', function (e) {
+          if (!e.touches || !e.touches[0]) return;
+          t0x = e.touches[0].clientX; t0y = e.touches[0].clientY; axis = '';
+        }, { passive: true });
         el.addEventListener('touchmove', function (e) {
           if (!e.touches || !e.touches[0]) return;
+          var dx = Math.abs(e.touches[0].clientX - t0x), dy = Math.abs(e.touches[0].clientY - t0y);
+          if (!axis) { if (dx < 5 && dy < 5) return; axis = dx >= dy ? 'x' : 'y'; }
+          if (axis === 'y') return;
           e.preventDefault();
           move(e.touches[0].clientX);
         }, { passive: false });
@@ -798,7 +808,9 @@
     if (savedViewport !== null) viewportMeta().setAttribute('content', savedViewport);
     savedViewport = null;
   }
+  var deskReady = false, guard = 0;
   function close() {
+    clearTimeout(guard);
     document.documentElement.classList.remove('dre-desk-open');
     unlockZoom();
     if (overlay) overlay.classList.remove('on');
@@ -814,6 +826,7 @@
       frame.title = 'مكتب سمر';
       overlay.appendChild(frame);
       document.body.appendChild(overlay);
+      frame.addEventListener('load', function () { deskReady = true; clearTimeout(guard); });
       frame.src = '/samar-desk/index.html?v=20261220a';
     }
   }
@@ -821,6 +834,9 @@
     ensure();
     lockZoom();
     document.documentElement.classList.add('dre-desk-open');
+    /* 2026-12-20: never leave the page scroll-locked behind a desk that failed to load */
+    clearTimeout(guard);
+    guard = setTimeout(function () { if (!deskReady) close(); }, 8000);
     requestAnimationFrame(function () { overlay.classList.add('on'); });
   }
   function mount() {
@@ -832,9 +848,10 @@
     b.addEventListener('click', open);
     b.addEventListener('pointerdown', ensure, { passive: true });
     document.body.appendChild(b);
-    /* preload the whole desk once the page is idle, so the first tap is instant */
-    var idle = window.requestIdleCallback || function (f) { setTimeout(f, 1200); };
-    idle(function () { setTimeout(ensure, 4000); });
+    /* 2026-12-20 scroll-stop fix: the hidden 4s preload of the desk iframe froze the
+       main thread for ~2.7s about six seconds after load on the real device, while the
+       visitor was only scrolling. The iframe now starts loading on pointerdown of the
+       button (see ensure below), which is still before the tap completes. */
   }
   addEventListener('message', function (e) {
     if (e.data && e.data.type === 'samar-desk-close') close();
