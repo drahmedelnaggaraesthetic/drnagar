@@ -34,13 +34,19 @@ body{background:#04060a;font-family:KufiLight,sans-serif;color:var(--ivory);over
 .book.on{pointer-events:auto}
 .back{position:absolute;top:14px;right:20px;z-index:65;font-size:13px;color:#e3cda0;cursor:pointer;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .paper{position:absolute;left:16px;right:16px;top:47%;aspect-ratio:1478/2109;border-radius:6px;overflow:hidden;
- transform:translateY(-50%) translateY(calc((1 - var(--open))*34px)) scale(calc(.97 + var(--open)*.03));
+ transform:translateY(-50%) translateY(calc((1 - var(--open))*34px)) rotate(-.4deg) scale(calc(.97 + var(--open)*.03));
  box-shadow:0 24px 54px rgba(0,0,0,.6),0 0 0 1px rgba(220,191,141,.25)}
 .paper>img.sheet{position:absolute;inset:0;width:100%;height:100%;display:block}
+.paper:after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.5;
+ background:radial-gradient(90% 60% at 50% 38%,transparent 55%,rgba(120,85,40,.18)),repeating-linear-gradient(0deg,rgba(120,90,50,.025) 0 2px,transparent 2px 4px)}
+.dateline{position:absolute;top:34.5%;left:9%;font-family:Ruqaa;font-size:15px;color:#24386a;transform:rotate(-.8deg);opacity:var(--writein)}
+.starters{position:absolute;left:10%;right:10%;top:66%;display:flex;gap:14px;flex-wrap:wrap;opacity:var(--writein);z-index:5}
+.starters span{font-family:Ruqaa;font-size:16px;color:rgba(36,56,106,.55);border-bottom:1px dotted rgba(36,56,106,.4);cursor:pointer;padding-bottom:1px}
+.book{background:radial-gradient(120% 75% at 50% 0%,#54381f 0%,#2e1f10 48%,#150d05 100%)}
 .title{position:absolute;top:40.5%;right:9%;left:16%;text-align:right;
  font-family:Ruqaa;font-size:clamp(24px,7.4vw,31px);line-height:1.9;color:#1c3263;
  transform:rotate(-.6deg);transform-origin:right center;
- clip-path:inset(-35% -4% -35% calc(100% - var(--title)*66%))}
+ clip-path:inset(-35% -4% -35% calc((1 - var(--title))*104%))}
 .title .red{color:#b3231b}
 .writewrap{position:absolute;left:10%;right:10%;top:52.5%;opacity:var(--writein)}
 textarea{width:100%;border:0;outline:0;resize:none;background:transparent;
@@ -49,7 +55,7 @@ textarea{width:100%;border:0;outline:0;resize:none;background:transparent;
  background-image:repeating-linear-gradient(180deg,transparent 0 36px,rgba(110,95,75,.26) 36px 37px)}
 textarea::placeholder{color:rgba(90,70,50,.48)}
 .sigrow{position:absolute;left:6%;right:6%;bottom:13.5%;pointer-events:none;direction:ltr;display:flex;align-items:flex-end;gap:8px}
-.stamp{width:72px;height:72px;flex:none;transform:rotate(-9deg) scale(calc(1.65 - var(--stamp)*.65));opacity:var(--stamp)}
+.stamp{width:72px;height:72px;flex:none;transform:rotate(-9deg) scale(calc(1.65 - var(--stamp)*.65));opacity:var(--stamp);filter:contrast(1.05)}
 .sigdraw{width:108px;opacity:.94;margin-bottom:6px;
  clip-path:inset(-30% calc((1 - var(--sig))*100%) -30% 0)}
 .send{position:absolute;left:0;right:0;bottom:30px;text-align:center;z-index:66}
@@ -75,10 +81,12 @@ textarea::placeholder{color:rgba(90,70,50,.48)}
  <div class="book" id="book">
   <div class="paper" id="paper">
    <img class="sheet" src="../assets/rx-sheet.webp" alt="">
+   <div class="dateline" id="dateline"></div>
    <div class="title">اكتبي قلقكِ <span class="red">بهدوء…</span></div>
    <div class="writewrap">
     <textarea id="msg" rows="3" placeholder="أنا قلقانة من…"></textarea>
    </div>
+   <div class="starters" id="starters"><span>أنا قلقانة من…</span><span>عاوزة أعرف…</span><span>إمتى أقدر…</span></div>
    <div class="sigrow">
     <svg class="stamp" viewBox="0 0 120 120">
      <circle cx="60" cy="60" r="56" fill="none" stroke="#1d4e9e" stroke-width="2.4" opacity=".85"/>
@@ -140,7 +148,7 @@ function playTimeline(from,to,dur,done){
 }
 document.getElementById('noteItem').onclick=()=>{
  if(opened)return;opened=true;window.__demo=false;msg.value='';
- playTimeline(1.2,6.4,3400,()=>{setVar('--title',1);setVar('--writein',1);});
+ playTimeline(1.2,6.4,3400,()=>{setVar('--title',1);setVar('--writein',1);typeDemo();});
 };
 document.getElementById('closeBtn').onclick=()=>parent.postMessage({type:'close'},'*');
 document.getElementById('back').onclick=()=>parent.postMessage({type:'back'},'*');
@@ -150,6 +158,13 @@ sendBtn.onclick=()=>{
   const text=encodeURIComponent('أهلاً، أنا كتبت رسالتي على روشتة الدكتور:\n'+(msg.value||''));
   location.href='https://wa.me/201210304060?text='+text;
  }};
+try{document.getElementById('dateline').textContent=new Date().toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});}catch(e){}
+document.querySelectorAll('#starters span').forEach(el=>el.onclick=()=>{msg.value=el.textContent.replace('…',' ');msg.focus();});
+let typeTimer=null;
+function typeDemo(){clearInterval(typeTimer);let i=0;msg.value='';
+ typeTimer=setInterval(()=>{i++;msg.value=demoText.slice(0,i);
+  if(i>=demoText.length)clearInterval(typeTimer);},34);}
+msg.addEventListener('input',()=>clearInterval(typeTimer));
 window.__demo=true;
 window.__setT(0);
 if(q.get('state')==='final')window.__setT(11);
@@ -159,6 +174,6 @@ addEventListener('message',e=>{if(e.data&&e.data.type==='restart'){
   opened=true;stamped=false;window.__demo=false;
   if(document.activeElement!==msg)msg.value='';
   sendBtn.textContent='اختمي وابعتّي واتساب';
-  playTimeline(1.2,6.4,3400,()=>{setVar('--title',1);setVar('--writein',1);});
+  playTimeline(1.2,6.4,3400,()=>{setVar('--title',1);setVar('--writein',1);typeDemo();});
 }});
-</script><script src="../assets/swipe.js?v=20261219f"></script></body></html>
+</script><script src="../assets/swipe.js?v=20261219g"></script></body></html>

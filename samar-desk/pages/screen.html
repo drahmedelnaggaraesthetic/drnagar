@@ -19,7 +19,6 @@ svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:12;overflow:vis
 .star.cool{fill:#e8f4ff}
 .halo{fill:none;stroke:rgba(220,191,141,.65);stroke-width:1}
 .glass{position:absolute;inset:0;z-index:14;clip-path:polygon(1.3% 28.6%,60.8% 26.9%,60.8% 50.4%,1.3% 52.6%);background:linear-gradient(112deg,rgba(210,232,250,.05),rgba(210,232,250,.01) 45%,rgba(170,205,240,.04) 82%)}
-.refl{position:absolute;left:2%;width:57%;top:39%;text-align:center;font-family:AmiriB;font-size:24px;line-height:1.5;color:rgba(240,248,255,.62);transform:rotate(-1.4deg);text-shadow:0 0 18px rgba(200,228,255,.55);opacity:0}
 .chrome{position:absolute;top:0;left:0;right:0;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;z-index:40;font-weight:300;font-size:13px}
 .chrome b{font-family:AmiriB;font-size:19px;font-weight:400}
 .chrome span{opacity:.92;border-bottom:1px solid rgba(220,191,141,.55);padding-bottom:3px}
@@ -41,7 +40,14 @@ svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:12;overflow:vis
 .hello{font-family:KufiLight;font-weight:300;font-size:28px;line-height:1.5;text-shadow:0 2px 18px #000;white-space:nowrap}
 .hello em{font-style:normal;color:#e8cd97}
 .voice{font-size:11.5px;font-weight:300;line-height:1.95;color:#e9dcbf;max-width:212px;text-shadow:0 1px 10px #000}
-.bottom{position:absolute;right:0;left:0;bottom:0;z-index:30;padding:0 28px calc(22px + env(safe-area-inset-bottom))}
+.bottom{position:absolute;right:0;left:0;bottom:0;z-index:30;height:68dvh;background:linear-gradient(180deg,rgba(10,12,18,.96),#05070c 18%);border-top:1px solid rgba(220,191,141,.35);padding:20px 24px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;transition:height .35s cubic-bezier(.22,.8,.24,1)}
+.stage.kb .bottom{height:82dvh}
+.q{font-size:22px!important;line-height:1.5!important}
+.ans .body{font-size:15px;line-height:1.85}
+.row{padding:12px 0}
+.askrow button{padding:11px 22px;min-height:44px;font-size:14.5px}
+.askrow input{padding:11px 16px;font-size:14.5px;min-height:44px}
+.foot{margin-top:12px;padding-top:12px}
 .q{font-family:KufiLight;font-weight:300;font-size:31px;line-height:1.45;color:var(--ivory)}
 .q em{font-style:normal;color:var(--gold)}
 .lbl{font-size:11.5px;font-weight:300;letter-spacing:.5px;color:var(--gold);white-space:nowrap}
@@ -55,6 +61,7 @@ svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:12;overflow:vis
 .row+.row{border-top:1px solid rgba(247,240,225,.13)}
 .row .lbl{width:64px;flex:none;padding-top:3px}
 @media (max-height:730px){
+ .bottom{height:72dvh}
  .rail{top:84px;bottom:118px}.presence{padding-bottom:8px}.presence small{display:none}
  .item{padding:6px 0 5px}.item:before{top:24px}.item b{font-size:21px;margin-top:3px}
  .item .n{font-size:20px}.item .s{font-size:10.5px}.tapring{top:196px}
@@ -63,7 +70,7 @@ svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:12;overflow:vis
  .row{padding:8px 0}.foot{margin-top:14px;padding-top:11px}.bottom{padding-bottom:16px}
 }
 
-.panel{max-height:67dvh;display:flex;flex-direction:column}
+.panel{flex:1;display:flex;flex-direction:column;min-height:0}
 #ansBox{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none;min-height:0}
 #ansBox::-webkit-scrollbar{display:none}
 .panel::-webkit-scrollbar{display:none}
@@ -73,10 +80,6 @@ svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:12;overflow:vis
 .askrow input::placeholder{color:rgba(247,240,225,.45)}
 .askrow button{flex:none;background:linear-gradient(180deg,#e6c98c,#c39a55);color:#241a0c;border:0;border-radius:999px;
  font-family:KufiLight,sans-serif;font-size:15px;padding:12px 20px;cursor:pointer;min-height:46px}
-.chips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin-top:12px;scrollbar-width:none;padding-bottom:2px}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none}
-.chip{background:rgba(247,240,225,.05);border:1px solid rgba(220,191,141,.35);color:#e9dcbf;border-radius:999px;
  font-family:KufiLight,sans-serif;font-size:13px;padding:7px 14px;cursor:pointer;min-height:36px}
 .ans{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s cubic-bezier(.22,.8,.24,1)}
 .ans.show{opacity:1;transform:none}
@@ -103,7 +106,7 @@ st.innerHTML=`
 ${pts.map((p,i)=>{const[x,y]=P(p[0],p[1]);return `<circle class="star ${i%2?'cool':''}" data-i="${i}" cx="${x}" cy="${y}" r="3"/>`}).join('')}
 <circle class="halo" id="halo" cx="${46*3.93}" cy="${34*8.52}" r="17"/>
 </svg>
-<div class="glass"><div class="refl" id="refl">التورّم ده طبيعي؟</div></div></div>
+<div class="glass"></div></div>
 <div class="chrome"><b>مكتب سمر</b><span id="closeBtn" style="cursor:pointer">اسحبي ✕</span></div>
 <div class="rail" id="rail"><div class="spine"></div>
 <div class="presence"><div class="online"><span class="dotlive"></span>سمر على مكتبها</div><small>اكتبي سؤالك، وهي ترد عليكِ</small></div>
@@ -113,8 +116,7 @@ ${items.map(i=>`<div class="item"><span class="n">${i.n}</span><b>${i.t}</b><spa
 <div class="lower" id="lower"><div class="hello">أهلاً بيكِ،<br><em>أنا سمر.</em></div><p class="voice">أنا اللي بردّ عليكِ من العيادة. دوسي على الحاجة اللي محتاجاها على مكتبي نفسه.</p></div>
 <div class="bottom"><div class="panel" id="panel">
   <div id="ansBox"></div>
-  <div class="askrow fade" data-at=".90"><input id="qInput" type="text" placeholder="اكتبي قلقِك هنا…" autocomplete="off"><button id="askBtn" type="button">اسألي</button></div>
-  <div class="chips fade" data-at=".94" id="chips"></div>
+  <div class="askrow fade" data-at=".82"><input id="qInput" type="text" placeholder="اكتبي قلقِك هنا…" autocomplete="off"><button id="askBtn" type="button">اسألي</button></div>
   <div class="foot"><span class="go" id="backBtn">ارجعي لمكتب سمر</span><span class="src">المصدر ظاهر · المكتبة الطبية</span></div>
 </div></div>`;
 const clamp=x=>Math.max(0,Math.min(1,x));
@@ -142,7 +144,6 @@ function render(t){
    s.style.opacity=ease(seg(t,.44+i*.07,.58+i*.07));
  });
  document.getElementById('halo').style.opacity=ease(seg(t,.64,.80))*.9;
- document.getElementById('refl').style.opacity=ease(seg(t,.56,.76));
  document.querySelectorAll('.fade').forEach(el=>{
    const at=+el.dataset.at, k=ease(seg(t,at,at+.09));
    el.style.opacity=k;
@@ -166,7 +167,7 @@ document.getElementById('backBtn').addEventListener('click',()=>parent.postMessa
 document.getElementById('closeBtn').addEventListener('click',()=>parent.postMessage({type:'close'},'*'));
 
 </script>
-<script src="../assets/qa-data.js?v=20261219f"></script>
+<script src="../assets/qa-data.js?v=20261219g"></script>
 <script>
 (function(){
 const norm=x=>(x||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').trim();
@@ -186,19 +187,17 @@ function ask(q){q=(q||'').trim();if(!q)return;const n=norm(q);
   show('<div class="q">'+esc(best.t)+'</div><p class="body" style="margin-top:10px">'+best.b+'</p><div class="rows">'
    +row('الطبيعي',best.n)+row('انتبهي',best.w,'w')+row('تواصلي',best.c)
    +'</div><div class="foot"><span class="src">المصدر: مكتبة د. أحمد النجار · <a target="_top" href="'+best.s[1]+'">'+best.s[0]+' ↗</a></span></div>'
-   +'<div class="chips">'+best.f.map(f=>'<button type="button" class="chip" data-q="'+esc(f)+'">'+esc(f)+'</button>').join('')+'</div>');
+   );
  }else{
   show('<div class="q">السؤال ده محتاج <em>العيادة</em></div><div class="rows">'
    +row('بصدق','سمر ما لقيتش إجابة موثوقة من المكتبة لسؤالك، ومش هتخمّن.')
    +'</div><div class="foot"><a class="go" target="_top" href="https://wa.me/201210304060?text='+encodeURIComponent('أهلًا، سؤالي: '+q)+'">ابعتِي سؤالك للعيادة على واتساب ↗</a></div>');
  }
- box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{input.value=b.dataset.q;ask(b.dataset.q)});
 }
 document.getElementById('askBtn').onclick=()=>ask(input.value);
 input.addEventListener('keydown',e=>{if(e.key==='Enter')ask(input.value)});
-const chips=document.getElementById('chips');
-(window.SAMAR_SUGG||[]).forEach(q=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=q;
- b.onclick=()=>{input.value=q;ask(q)};chips.appendChild(b)});
+input.addEventListener('focus',()=>document.getElementById('stage').classList.add('kb'));
+input.addEventListener('blur',()=>document.getElementById('stage').classList.remove('kb'));
 ask('هو التورم ده طبيعي؟');
 })();
-</script><script src="../assets/swipe.js?v=20261219f"></script></body></html>
+</script><script src="../assets/swipe.js?v=20261219g"></script></body></html>
