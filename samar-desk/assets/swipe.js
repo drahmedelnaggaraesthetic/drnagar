@@ -33,6 +33,13 @@
   }
   addEventListener('pointerup', end, { passive: true });
   addEventListener('pointercancel', end, { passive: true });
+  /* lock pinch / double-tap zoom inside the desk: finger moves must never zoom the scene */
+  ['gesturestart','gesturechange','gestureend'].forEach(function (t) {
+    addEventListener(t, function (e) { e.preventDefault(); }, { passive: false });
+  });
+  addEventListener('touchmove', function (e) {
+    if (e.touches.length > 1) e.preventDefault();
+  }, { passive: false });
   /* stop the page rubber-banding while the swipe is active */
   addEventListener('touchmove', function (e) { if (active) e.preventDefault(); }, { passive: false });
 })();

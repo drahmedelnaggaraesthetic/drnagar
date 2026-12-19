@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>شاشتها — فونت البنود المصحح</title>
 <style>
 @font-face{font-family:AmiriB;src:url(../assets/amiri-bold.woff2) format("woff2");font-display:swap}
@@ -8,7 +8,7 @@
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--gold:#dcbf8d;--ivory:#f7f0e1;--warm:#eebd9f}
 body{background:#04060a;font-family:KufiLight,sans-serif;color:var(--ivory);overflow:hidden}
-.stage{position:relative;width:min(100vw,430px);height:100dvh;margin:auto;overflow:hidden;background:#000}
+.stage{position:relative;width:min(100vw,430px);height:100svh;margin:auto;overflow:hidden;background:#000}
 .scene{position:absolute;inset:0;transform-origin:32% 40%}
 .photo{position:absolute;inset:0;background:url(../assets/samar-hero.webp) 18% 20%/cover}
 .dim{position:absolute;inset:0;background:radial-gradient(90% 62% at 32% 40%,transparent 30%,rgba(3,5,9,.5) 78%),linear-gradient(180deg,rgba(4,6,10,.6),transparent 24%,transparent 46%,rgba(3,5,8,.72) 68%,rgba(2,4,7,.97) 88%)}
@@ -108,6 +108,60 @@ svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:12;overflow:vis
  .reflect{font-size:14.5px}
  .row{padding:8px 0}
 }
+
+/* 2026-12-19 fit + stability: whole answer visible, no zoom/rubber-band */
+html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
+.stage{touch-action:manipulation}
+.bottom{height:68svh;padding:26px 26px calc(12px + env(safe-area-inset-bottom))}
+.stage.kb .bottom{height:92svh}
+#ansBox{overflow:hidden;touch-action:pan-y}
+.q{font-size:22px;line-height:1.5}
+.ans .body{font-size:14px;line-height:1.78}
+.ans>p.body{margin-top:7px!important}
+.rows{margin-top:10px}
+.row{padding:7px 0;gap:14px}
+.row .lbl{width:58px}
+.ans .foot{margin-top:9px;padding-top:8px}
+.askrow{margin-top:7px;padding-top:7px;gap:16px}
+.askrow input{font-size:16px;padding:8px 2px}
+.askrow button{font-size:15px;padding:8px 4px;min-height:44px;min-width:56px}
+.panel>.foot{margin-top:8px;padding-top:9px}
+.go{display:inline-block;padding:10px 2px;margin:-10px 0}
+.panel.fit1 .q{font-size:20px;line-height:1.45}
+.panel.fit1 .ans .body{font-size:13.2px;line-height:1.66}
+.panel.fit1 .row{padding:5px 0}
+.panel.fit2 .q{font-size:18.5px;line-height:1.4}
+.panel.fit2 .ans .body{font-size:12.6px;line-height:1.58}
+.panel.fit2 .row{padding:4px 0}
+.panel.fit2 .rows{margin-top:7px}
+@media (max-height:730px){
+ .bottom{height:72svh;padding:20px 24px calc(10px + env(safe-area-inset-bottom))}
+ .chrome{padding:14px 22px}
+ .reflect{top:27%}
+ .q{font-size:20px;line-height:1.48}
+ .ans .body{font-size:13.4px;line-height:1.68}
+ .row{padding:6px 0}
+ .panel.fit1 .q{font-size:18.5px}
+ .panel.fit1 .ans .body{font-size:12.8px;line-height:1.6}
+ .panel.fit2 .q{font-size:17.5px}
+ .panel.fit2 .ans .body{font-size:12.2px;line-height:1.52}
+}
+@media (max-height:660px){
+ .bottom{height:76svh;padding-top:16px}
+ .reflect{display:none}
+ .q{font-size:19px}
+ .ans .body{font-size:13px;line-height:1.62}
+}
+
+/* prominent back slab in the foot */
+.bottom{height:70svh}
+#backBtn{display:inline-block;background:rgba(10,6,2,.9);color:#f7f0e1;border:1px solid rgba(220,191,141,.95);
+ border-radius:3px;font-size:15.5px;line-height:1;padding:14px 16px;margin:0;min-height:48px;
+ box-shadow:0 10px 24px rgba(0,0,0,.5)}
+#backBtn:before{content:"→ ";color:var(--gold)}
+.panel>.foot{align-items:center}
+@media (max-height:730px){.bottom{height:74svh}}
+@media (max-height:660px){.bottom{height:78svh}#backBtn{font-size:14.5px;padding:12px 13px;min-height:44px}}
 </style></head><body>
 <div class="stage" id="stage"></div>
 <script>
@@ -190,15 +244,20 @@ document.getElementById('backBtn').addEventListener('click',()=>parent.postMessa
 document.getElementById('closeBtn').addEventListener('click',()=>parent.postMessage({type:'close'},'*'));
 
 </script>
-<script src="../assets/qa-data.js?v=20261219n"></script>
+<script src="../assets/qa-data.js?v=20261219o"></script>
 <script>
 (function(){
 const norm=x=>(x||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').trim();
 const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const box=document.getElementById('ansBox'),input=document.getElementById('qInput'),panel=document.getElementById('panel');
 function row(lbl,txt,cls){return '<div class="row"><span class="lbl '+(cls||'')+'">'+lbl+'</span><span class="body">'+txt+'</span></div>'}
+function fit(){panel.classList.remove('fit1','fit2');
+ if(box.scrollHeight>box.clientHeight+2)panel.classList.add('fit1');
+ if(box.scrollHeight>box.clientHeight+2){panel.classList.remove('fit1');panel.classList.add('fit2');}
+ box.scrollTop=0;}
 function show(html){box.innerHTML='<div class="ans" id="ans">'+html+'</div>';
- requestAnimationFrame(()=>{document.getElementById('ans').classList.add('show');panel.scrollTop=0;});}
+ requestAnimationFrame(()=>{fit();document.getElementById('ans').classList.add('show');panel.scrollTop=0;});}
+addEventListener('resize',fit);
 function ask(q){q=(q||'').trim();if(!q)return;const n=norm(q);const rf=document.getElementById('reflect');if(rf)rf.textContent=q.length>26?q.slice(0,26)+'…':q;
  if((window.SAMAR_DANGER||[]).some(d=>n.includes(norm(d)))){
   show('<div class="q">دي علامة ما تستناش <em>إجابة عامة</em></div><div class="rows">'
@@ -223,4 +282,4 @@ input.addEventListener('focus',()=>document.getElementById('stage').classList.ad
 input.addEventListener('blur',()=>document.getElementById('stage').classList.remove('kb'));
 ask('هو التورم ده طبيعي؟');
 })();
-</script><script src="../assets/swipe.js?v=20261219n"></script></body></html>
+</script><script src="../assets/swipe.js?v=20261219o"></script></body></html>

@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>دفترها — عشر روشتات من الدكتور</title>
 <style>
 @font-face{font-family:KufiLight;src:url(../assets/NotoKufiArabic-Light.woff2) format("woff2");font-display:swap;font-weight:300}
@@ -9,7 +9,7 @@
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--gold:#dcbf8d;--ivory:#f7f0e1;--ink:#1d3a8f;--red:#c0272d;--rail:1;--open:0}
 body{background:#04060a;font-family:KufiLight,sans-serif;color:var(--ivory);overflow:hidden}
-.stage{position:relative;width:min(100vw,430px);height:100dvh;margin:auto;overflow:hidden;background:#17100a}
+.stage{position:relative;width:min(100vw,430px);height:100svh;margin:auto;overflow:hidden;background:#17100a}
 .photo{position:absolute;inset:0;background:url(../assets/samar-hero.webp) 18% 20%/cover}
 .dim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,10,.60),transparent 18%,transparent 34%,rgba(3,5,8,.88) 68%,rgba(2,4,7,.99) 92%)}
 .shadeR{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,4,2,.05) 22%,rgba(7,5,2,.86) 64%,rgba(7,5,2,.97));opacity:var(--rail)}
@@ -66,6 +66,52 @@ body{background:#04060a;font-family:KufiLight,sans-serif;color:var(--ivory);over
 .act{position:absolute;left:0;right:0;bottom:16px;z-index:40;text-align:center}
 .act button{background:none;border:0;border-bottom:1px solid rgba(220,191,141,.8);color:var(--ivory);font-family:KufiLight;font-size:16px;padding:6px 4px;cursor:pointer;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 @media (max-height:740px){.stack{width:min(74vw,284px);top:112px}.head{top:38px}.head h1{font-size:18px}.dots{top:86px}.rail{top:78px}.back{top:10px}.hint{bottom:46px}.act{bottom:10px}}
+
+/* 2026-12-19 fit + stability */
+html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
+.stage{touch-action:manipulation}
+.back{top:6px;right:14px;z-index:80;font-size:14px;padding:14px 8px;min-height:48px;border-bottom:1px solid rgba(220,191,141,.65);text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.head{top:54px;right:22px;left:22px;justify-content:flex-start}
+.head .num{font-size:24px}
+.dots{top:64px;left:22px}
+.stack{top:96px;width:min(79vw,312px);touch-action:pan-y}
+.zone{left:10%;right:12%;top:35%;height:44%}
+.title{font-size:20px;line-height:1.6;min-height:34px;opacity:0;transition:opacity .45s ease}
+.title.on{opacity:1}
+.body{font-size:17px;line-height:2.12;margin-top:10px}
+.word{filter:none;transition:opacity .35s ease,transform .35s ease;max-width:100%}
+.endRow{left:9%;right:14%;bottom:15.8%;height:70px}
+.endRow img.sig{left:20%;bottom:10px;width:132px}
+.stamp{width:64px;height:64px;font-size:10px}
+.mark{right:-36px;top:50%;width:42px;height:112px}
+.hint{bottom:54px;padding:0 18px}
+.act{bottom:12px}.act button{min-height:44px;padding:10px 6px}
+@media (max-height:740px){
+ .stack{width:min(75vw,292px);top:90px}
+ .head{top:50px}.dots{top:60px}
+ .body{font-size:16.2px;line-height:2.02}
+ .title{font-size:19px}
+ .hint{bottom:50px}.act{bottom:8px}
+}
+@media (max-height:660px){
+ .stack{width:min(70vw,268px);top:84px}
+ .body{font-size:15.4px;line-height:1.95}
+ .title{font-size:18px;min-height:30px}
+ .endRow{bottom:15.2%;height:60px}.stamp{width:56px;height:56px}
+ .endRow img.sig{width:112px}
+}
+
+/* prominent back: clear slab, obvious tap, always visible incl. last */
+.back{top:10px;right:16px;left:auto;width:auto;background:rgba(10,6,2,.88);color:#f7f0e1;
+ border:1px solid rgba(220,191,141,.95);border-radius:3px;font-size:16px;line-height:1;
+ padding:15px 18px;min-height:50px;box-shadow:0 10px 26px rgba(0,0,0,.55);text-shadow:none}
+.back:before{content:"→ ";color:var(--gold);font-size:17px}
+.head{top:72px}.dots{top:82px}
+.stack{top:108px;width:min(81vw,318px)}
+.stamp{width:70px;height:70px;font-size:9.3px;padding:6px}
+@media (max-height:740px){.stack{top:104px;width:min(78vw,300px)}.head{top:70px}.dots{top:80px}}
+@media (max-height:660px){.stack{top:100px;width:min(74vw,278px)}.back{font-size:15px;padding:13px 15px;min-height:46px}}
+.mark{animation:none}
 </style></head><body>
 <div class="stage" id="stage">
  <div class="photo"></div><div class="dim"></div><div class="shadeR"></div>
@@ -79,7 +125,7 @@ body{background:#04060a;font-family:KufiLight,sans-serif;color:var(--ivory);over
  <div class="lower"><div class="hello">أهلاً بيكِ، أنا <em>سمر</em></div></div>
  <div class="book" id="book">
   <div class="back" id="back">ارجعي لمكتب سمر</div>
-  <div class="head"><span class="num" id="num"></span><div><h1 id="h1"></h1><p id="sub"></p></div></div>
+  <div class="head"><span class="num" id="num"></span></div>
   <div class="dots" id="dots"></div>
   <div class="stack" id="stack"></div>
   <div class="hint" id="hint">شدّي الشريط الذهبي… الروشتة تنسحب بميل وتظهر اللي بعدها</div>
@@ -119,18 +165,22 @@ function layout(e=0){
   el.style.opacity=String(e>.92?Math.max(0,(1-e)/.08):1-.25*e);}
  const d=C[cur];
  document.getElementById('num').textContent=String(cur+1).padStart(2,'0')+'/10';
- document.getElementById('h1').textContent=d.h;document.getElementById('sub').textContent=d.s;
  document.getElementById('cta').textContent=d.c;
  [...dots.children].forEach((x,i)=>x.classList.toggle('on',i<=cur));
- document.getElementById('hint').textContent=cur===9?'دي آخر روشتة…':'شدّي الشريط الذهبي… الروشتة تنسحب بميل وتظهر اللي بعدها';}
+ document.getElementById('hint').textContent=cur===9?'دي آخر روشتة':'شدّي الشريط الذهبي… الروشتة تنسحب بميل وتظهر اللي بعدها';}
+function resetPaper(i){const el=papers[i];if(!el)return;
+ el.querySelectorAll('.word').forEach(w=>w.classList.remove('on'));
+ el.querySelector('.title').classList.remove('on');
+ el.querySelector('.endRow').classList.remove('show');}
 function writeIn(i,fast){writeTimers.forEach(clearTimeout);writeTimers=[];
  const el=papers[i],words=[...el.querySelectorAll('.word')];
- words.forEach(w=>w.classList.remove('on'));el.querySelector('.endRow').classList.remove('show');
- if(fast==='instant'){words.forEach(w=>w.classList.add('on'));el.querySelector('.endRow').classList.add('show');return;}
+ resetPaper(i);
+ if(fast==='instant'){el.querySelector('.title').classList.add('on');words.forEach(w=>w.classList.add('on'));el.querySelector('.endRow').classList.add('show');return;}
+ writeTimers.push(setTimeout(()=>el.querySelector('.title').classList.add('on'),120));
  let k=0;const step=()=>{if(k<words.length){words[k++].classList.add('on');writeTimers.push(setTimeout(step,fast?55:95+Math.random()*70));}
   else writeTimers.push(setTimeout(()=>el.querySelector('.endRow').classList.add('show'),350));};
- writeTimers.push(setTimeout(step,250));}
-function next(fast){if(flipping||cur>=9)return;flipping=true;
+ writeTimers.push(setTimeout(step,420));}
+function next(fast){if(flipping||cur>=9)return;flipping=true;writeTimers.forEach(clearTimeout);writeTimers=[];resetPaper(cur+1);
  const t0=performance.now(),dur=fast?620:980;
  const tick=t=>{let f=Math.min(1,(t-t0)/dur),e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;layout(e);
   if(f<1)requestAnimationFrame(tick);else{cur++;flipping=false;layout(0);writeIn(cur,fast);}};
@@ -154,7 +204,7 @@ let raf=null;
 function playOpen(){const t0=performance.now();cancelAnimationFrame(raf);
  (function step(now){const p=clamp((now-t0)/950,0,1);window.__setT(1.2+p*.95);
   if(p<1)raf=requestAnimationFrame(step);})(t0);}
-function restart(){cur=0;flipping=false;opened=true;layout(0);playOpen();writeIn(0);}
+function restart(){cur=0;flipping=false;opened=true;papers.forEach((_,i)=>resetPaper(i));layout(0);playOpen();writeIn(0);}
 document.getElementById('noteItem').onclick=()=>{if(!opened)restart();};
 document.getElementById('closeBtn').onclick=()=>parent.postMessage({type:'close'},'*');
 document.getElementById('back').onclick=()=>parent.postMessage({type:'back'},'*');
@@ -163,4 +213,4 @@ layout(0);window.__setT(0);
 if(q.get('state')==='final'){window.__setT(2.15);writeIn(0,'instant');}
 if(q.has('slide')){cur=Math.min(9,Math.max(0,parseInt(q.get('slide'))-1));window.__setT(2.15);layout(0);writeIn(cur,'instant');}
 addEventListener('message',e=>{if(e.data&&e.data.type==='restart')restart();});
-</script><script src="../assets/swipe.js?v=20261219n"></script></body></html>
+</script><script src="../assets/swipe.js?v=20261219o"></script></body></html>

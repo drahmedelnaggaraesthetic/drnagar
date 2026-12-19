@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>تقويمها — قوس يفتح عجلة</title>
 <style>
 @font-face{font-family:AmiriB;src:url(../assets/amiri-bold.woff2) format("woff2");font-display:swap}
@@ -8,7 +8,7 @@
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--gold:#dcbf8d;--ivory:#f7f0e1;--rail:1;--p:0}
 body{background:#04060a;font-family:KufiLight,sans-serif;color:var(--ivory);overflow:hidden}
-.stage{position:relative;width:min(100vw,430px);height:100dvh;margin:auto;overflow:hidden;background:#000}
+.stage{position:relative;width:min(100vw,430px);height:100svh;margin:auto;overflow:hidden;background:#000}
 .photo{position:absolute;inset:0;background:url(../assets/samar-hero.webp) 18% 20%/cover;transform:scale(calc(1 + .05*var(--p)));transform-origin:60% 48%}
 .dim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,10,.60),transparent 18%,transparent 34%,rgba(3,5,8,.88) 68%,rgba(2,4,7,.99) 92%)}
 .shadeR{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,4,2,.05) 22%,rgba(7,5,2,.86) 64%,rgba(7,5,2,.97));opacity:var(--rail)}
@@ -73,6 +73,15 @@ body{background:#04060a;font-family:KufiLight,sans-serif;color:var(--ivory);over
  .times.compact{gap:6px 16px}.times.compact span{font-size:15.5px}
  .summary{bottom:96px}.confirm{bottom:56px}.back{bottom:16px}
 }
+html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
+
+/* prominent back slab, clear of confirm */
+.back{right:16px;bottom:12px;background:rgba(10,6,2,.9);color:#f7f0e1;border:1px solid rgba(220,191,141,.95);
+ border-radius:3px;font-size:15.5px;line-height:1;padding:15px 16px;min-height:50px;z-index:60;
+ box-shadow:0 10px 24px rgba(0,0,0,.55)}
+.back:before{content:"→ ";color:var(--gold)}
+.summary{bottom:134px}.confirm{bottom:88px}
+@media (max-height:760px){.summary{bottom:98px}.confirm{bottom:64px}.back{bottom:10px;font-size:14.5px;padding:13px 14px;min-height:46px}}
 </style></head><body>
 <div class="stage" id="stage">
  <div class="photo"></div><div class="dim"></div><div class="shadeR" id="shadeR"></div>
@@ -332,4 +341,4 @@ else if(q.get('state')==='wheel'){
  $('cal').classList.add('on');$('cal').style.opacity=1;
  buildWheel();renderMeta();
 }
-</script><script src="../assets/swipe.js?v=20261219n"></script></body></html>
+</script><script src="../assets/swipe.js?v=20261219o"></script></body></html>
