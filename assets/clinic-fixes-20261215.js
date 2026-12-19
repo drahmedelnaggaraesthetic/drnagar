@@ -832,6 +832,7 @@
   }
   function routeNow() { return location.pathname + location.search + location.hash; }
   function syncLock() {
+    if (!overlay) { dropLock(); return; }
     var shown = !!(overlay && overlay.classList.contains('on'));
     /* any navigation - router, back button, hash change - closes the desk and frees the page */
     if (shown && openRoute && routeNow() !== openRoute) { close(); return; }
@@ -849,16 +850,22 @@
     clearTimeout(guard); clearTimeout(errGuard);
     lockReleased = false;
     openRoute = '';
+    /* 2026-12-20: a fixed full-screen iframe keeps taking taps on iOS even at opacity 0,
+       so the whole layer is removed from the document when the desk closes. Nothing is left
+       above the page and nothing is left to forget. */
     if (overlay) {
       overlay.classList.remove('on');
-      /* a desk that never loaded gets a fresh attempt next time */
-      if (!deskReady && frame) { try { frame.src = '/samar-desk/index.html?v=20261220a'; } catch (e) {} }
+      overlay.style.display = 'none';
+      overlay.style.pointerEvents = 'none';
+      try { if (overlay.parentNode) overlay.parentNode.removeChild(overlay); } catch (e) {}
     }
-    resetLoadUI();
+    overlay = null; frame = null; loadBox = null; loadMsg = null; loadSpin = null; loadEsc = null;
+    deskReady = false;
     dropLock();
   }
 
   function markReady() {
+    if (!overlay) return;
     if (deskReady) return;
     deskReady = true;
     clearTimeout(guard); clearTimeout(errGuard);
@@ -869,6 +876,7 @@
   }
 
   function markError() {
+    if (!overlay) return;
     if (deskReady) return;
     clearTimeout(guard); clearTimeout(errGuard);
     overlay.classList.add('err');
@@ -944,6 +952,7 @@
 
   function open() {
     ensure();
+    if (overlay) { overlay.style.display = ''; overlay.style.visibility = ''; overlay.style.pointerEvents = ''; }
     openRoute = routeNow();
     lockReleased = false;
     clearTimeout(guard); clearTimeout(errGuard);
