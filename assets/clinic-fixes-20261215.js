@@ -815,23 +815,26 @@
      the parent releases the lock on close, on Esc, on a tap outside the desk, on history
      back, on page restore, and on any load failure. */
   var deskReady = false, guard = 0, errGuard = 0, lockHeld = false, lockReleased = false;
+  var openRoute = '';
   var loadBox = null, loadMsg = null, loadSpin = null, loadEsc = null;
 
-  function holdLock() {
-    if (lockHeld) return;
-    lockHeld = true;
-    document.documentElement.classList.add('dre-desk-open');
-    lockZoom();
-  }
+  /* 2026-12-20 (final): the page is never scroll-locked. No overflow:hidden and no
+     touch-action on html/body in any path - there is no lock left to forget to release.
+     The overlay is a fixed layer with its own scroll, and the page under it stays live. */
+  function holdLock() { lockHeld = true; lockZoom(); }
   function dropLock() {
     lockHeld = false;
     if (document.documentElement.classList.contains('dre-desk-open')) {
       document.documentElement.classList.remove('dre-desk-open');
     }
+    try { document.documentElement.style.touchAction = ''; } catch (e) {}
     unlockZoom();
   }
+  function routeNow() { return location.pathname + location.search + location.hash; }
   function syncLock() {
     var shown = !!(overlay && overlay.classList.contains('on'));
+    /* any navigation - router, back button, hash change - closes the desk and frees the page */
+    if (shown && openRoute && routeNow() !== openRoute) { close(); return; }
     if (shown && !lockReleased && !overlay.classList.contains('err')) holdLock();
     else dropLock();
   }
@@ -845,6 +848,7 @@
   function close() {
     clearTimeout(guard); clearTimeout(errGuard);
     lockReleased = false;
+    openRoute = '';
     if (overlay) {
       overlay.classList.remove('on');
       /* a desk that never loaded gets a fresh attempt next time */
@@ -940,6 +944,7 @@
 
   function open() {
     ensure();
+    openRoute = routeNow();
     lockReleased = false;
     clearTimeout(guard); clearTimeout(errGuard);
     holdLock();                          /* held from the tap, but only while the overlay is on */
@@ -979,10 +984,11 @@
     if ((e.key === 'Escape' || e.key === 'Esc') && overlay && overlay.classList.contains('on')) close();
   });
   addEventListener('popstate', close);
+  addEventListener('hashchange', close);
   addEventListener('pagehide', dropLock);
   addEventListener('pageshow', syncLock);
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') syncLock(); });
-  setInterval(syncLock, 1000);
+  document.addEventListener('visibilitychange', function () { syncLock(); });
+  setInterval(syncLock, 500);
 
   /* while the desk is open, finger moves must never pinch/double-tap zoom the page */
   function deskOpen() { return document.documentElement.classList.contains('dre-desk-open'); }
