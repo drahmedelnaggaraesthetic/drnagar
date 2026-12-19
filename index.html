@@ -915,4 +915,123 @@
   </span>
 </a>
 </nav>
+
+<!-- Interactive branch map v3 (approved) -->
+<style>
+.bm-wrap{max-width:720px;margin:26px auto 8px;padding:0 12px;box-sizing:border-box;font-family:inherit}
+.bm-hint{padding:6px 10px 10px;font-size:14px;color:#e8cf9a;text-align:center}.bm-hint b{color:#fff}
+.bm-stage{position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:#0a1830;border-radius:24px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.bm-stage>img{width:100%;height:100%;display:block;object-fit:cover}
+.bm-cover{position:absolute;pointer-events:none;transition:opacity 1.2s ease,transform 1.2s ease;will-change:opacity,transform;background:radial-gradient(ellipse at center,rgba(4,13,32,.92) 0 34%,rgba(4,13,32,.62) 55%,rgba(4,13,32,0) 76%)}
+.bm-cover.pyramids{left:-4%;top:29%;width:48%;height:24%}.bm-cover.newcairo{right:-8%;top:25%;width:52%;height:24%}.bm-cover.heliopolis{right:-10%;top:35%;width:48%;height:24%}
+.bm-stage.reveal-pyramids .bm-cover.pyramids,.bm-stage.reveal-newcairo .bm-cover.newcairo,.bm-stage.reveal-heliopolis .bm-cover.heliopolis{opacity:0;transform:scale(1.25)}
+.bm-route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1s;z-index:2}
+.bm-stage.routed .bm-route{opacity:1}
+.bm-route path{fill:none;stroke:#f3d58a;stroke-width:.55;stroke-linecap:round;stroke-dasharray:2.2 2.2}
+.bm-route .glow{fill:none;stroke:#fff3cf;stroke-width:1.15;stroke-linecap:round;stroke-dasharray:7 93;animation:bmTravel 3.6s linear infinite}
+@keyframes bmTravel{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.bm-pin{position:absolute;width:66px;height:66px;margin:-33px;border:0;background:transparent;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(14px) scale(.7);transition:.7s cubic-bezier(.2,1.4,.3,1);z-index:3;-webkit-tap-highlight-color:transparent}
+.bm-pin:before{content:"";position:absolute;inset:10px;border:2px solid #f3d58a;border-radius:50%;animation:bmPulse 2.2s infinite}
+.bm-pin:after{content:"";position:absolute;inset:28px;background:#ffe9ad;border-radius:50%;box-shadow:0 0 18px #f3d58a}
+@keyframes bmPulse{0%{transform:scale(.55);opacity:.9}70%{transform:scale(1.25);opacity:0}100%{opacity:0}}
+.bm-pin.pyramids{left:15.5%;top:40.5%}.bm-pin.newcairo{left:69.5%;top:36.5%}.bm-pin.heliopolis{left:82.5%;top:46.5%}
+.bm-stage.reveal-pyramids .bm-pin.pyramids,.bm-stage.reveal-newcairo .bm-pin.newcairo,.bm-stage.reveal-heliopolis .bm-pin.heliopolis{opacity:1;pointer-events:auto;transform:none}
+.bm-pin.active:before{border-color:#fff;background:rgba(243,213,138,.25)}
+.bm-glass{will-change:transform,opacity;position:absolute;left:12px;right:12px;bottom:12px;z-index:5;border-radius:26px;overflow:hidden;border:1px solid rgba(243,213,138,.45);box-shadow:0 26px 60px rgba(0,0,0,.8);transform:translateY(112%);opacity:0;transition:transform .65s cubic-bezier(.2,.95,.25,1),opacity .45s;pointer-events:none}
+.bm-glass.open{transform:none;opacity:1;pointer-events:auto}
+.bm-glass .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bm-glass .shade{position:absolute;inset:0;background:linear-gradient(200deg,rgba(5,14,32,.08),rgba(5,14,32,.72) 58%,rgba(4,10,24,.94))}
+.bm-glass .in{position:relative;padding:46px 18px 14px;text-align:right}
+.bm-close{position:absolute;top:10px;inset-inline-end:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.33);background:rgba(5,14,32,.65);color:#fff;font-size:18px;cursor:pointer}
+.bm-kicker{color:#f3d58a;font-size:12px;letter-spacing:.14em;font-weight:700}
+.bm-glass h3{margin:1px 0 0;font-size:25px;font-weight:900;line-height:1.15;text-shadow:0 2px 14px #000;color:#fff}
+.bm-goldline{width:54px;height:3px;border-radius:3px;background:linear-gradient(90deg,#f3d58a,#c9a24d);margin:9px 0}
+.bm-addr{color:#e6eefb;line-height:1.75;font-size:15.5px;margin:0}
+.bm-dist{display:none;margin-top:7px;color:#ffe9ad;font-size:14px;font-weight:700}.bm-dist.show{display:block}
+.bm-actions{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;margin-top:15px}
+.bm-actions a{text-align:center;text-decoration:none;padding:13px 8px;border-radius:16px;font-weight:800;font-size:15.5px}
+.bm-actions a:active{transform:scale(.97)}
+.bm-dir{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.44)}
+.bm-wa{background:linear-gradient(135deg,#f6dd9b,#c9a24d);color:#231806;box-shadow:0 10px 26px rgba(201,162,77,.33)}
+.bm-nearest{display:block;margin:12px auto 2px;border:1px solid rgba(243,213,138,.5);background:linear-gradient(160deg,#122a52,#081730);color:#ffe9ad;border-radius:999px;padding:9px 20px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.53)}
+.bm-nearmsg{min-height:20px;font-size:13px;color:#c8d6ee;padding:6px 16px 0;text-align:center}
+.bm-portals{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px;padding:5px;border-radius:20px;background:linear-gradient(180deg,rgba(18,41,78,.93),rgba(8,23,48,.95));border:1px solid rgba(217,185,108,.27);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 18px 38px rgba(0,0,0,.6)}
+.bm-portal{position:relative;border:0;cursor:pointer;font:inherit;color:#eaf1fd;background:transparent;padding:9px 4px 8px;border-radius:15px;transition:background .3s,color .3s,transform .25s;display:flex;flex-direction:column;align-items:center;gap:1px;-webkit-tap-highlight-color:transparent}
+.bm-portal+.bm-portal:before{content:"";position:absolute;inset-inline-start:-1px;top:18%;height:64%;width:1px;background:linear-gradient(180deg,transparent,rgba(217,185,108,.33),transparent)}
+.bm-portal .top{display:flex;align-items:center;gap:5px;color:#c9a24d}
+.bm-portal .num{font-size:10px;letter-spacing:.22em;font-weight:800}
+.bm-portal .ppin{width:14px;height:14px}
+.bm-portal .ar{font-size:16.5px;font-weight:900;line-height:1.25;white-space:nowrap}
+.bm-portal .en{font-size:8.5px;letter-spacing:.24em;color:#93a9c9;text-transform:uppercase;font-weight:700}
+.bm-portal .badge{display:none;position:absolute;top:-9px;inset-inline-end:6px;font-size:10px;font-weight:900;color:#231806;background:linear-gradient(135deg,#f6dd9b,#c9a24d);padding:2px 8px;border-radius:999px;box-shadow:0 6px 14px rgba(0,0,0,.47)}
+.bm-portal.nearest-branch .badge{display:block}
+.bm-portal:active{transform:scale(.97)}
+.bm-portal.active{background:linear-gradient(160deg,#f6dd9b,#d9b96c);color:#231806;box-shadow:0 10px 24px rgba(201,162,77,.25)}
+.bm-portal.active:before{opacity:0}
+.bm-portal.active .top{color:#7a5c14}.bm-portal.active .en{color:#6b5212}
+@media(prefers-reduced-motion:reduce){.bm-wrap *{animation:none!important;transition:none!important}}
+</style>
+<div class="bm-wrap" id="bmWrap" dir="rtl">
+<div class="bm-hint">ثلاث وجهات… <b>اضغط على أي فرع</b> لعرض بياناته</div>
+<div class="bm-stage" id="bmStage">
+<img src="/branches-map/design.jpg" alt="PYRAMIDA Wellness Clinic — ثلاث وجهات ومستوى واحد من الرعاية" loading="lazy" decoding="async">
+<svg class="bm-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M15.5,40.5 Q42,31 69.5,36.5 Q78,41 82.5,46.5"/><path class="glow" pathLength="100" d="M15.5,40.5 Q42,31 69.5,36.5 Q78,41 82.5,46.5"/></svg>
+<div class="bm-cover pyramids"></div><div class="bm-cover newcairo"></div><div class="bm-cover heliopolis"></div>
+<button class="bm-pin pyramids" data-bm="pyramids" aria-label="فرع الهرم"></button>
+<button class="bm-pin newcairo" data-bm="newcairo" aria-label="فرع التجمع الخامس"></button>
+<button class="bm-pin heliopolis" data-bm="heliopolis" aria-label="فرع مصر الجديدة"></button>
+<section class="bm-glass" id="bmGlass" aria-live="polite">
+<img class="bg" id="bmBg" alt="" loading="lazy" decoding="async"><div class="shade"></div>
+<button class="bm-close" id="bmClose" aria-label="إغلاق">×</button>
+<div class="in"><div class="bm-kicker" id="bmKicker"></div>
+<h3 id="bmName"></h3><div class="bm-goldline"></div>
+<p class="bm-addr" id="bmAddr"></p><div class="bm-dist" id="bmDist"></div>
+<div class="bm-actions"><a class="bm-dir" id="bmDir" target="_blank" rel="noopener">الاتجاهات ↗</a><a class="bm-wa" id="bmWa" target="_blank" rel="noopener">احجز على واتساب</a></div>
+</div></section></div>
+<button class="bm-nearest" id="bmNearest">◎ أقرب فرع ليّ</button>
+<div class="bm-nearmsg" id="bmNearmsg"></div>
+<nav class="bm-portals" aria-label="الفروع">
+<button class="bm-portal" data-bm="pyramids"><span class="badge"></span><span class="top"><span class="num">01</span><svg class="ppin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.6" r="2.3"/></svg></span><span class="ar">الهرم</span><span class="en">Pyramids</span></button>
+<button class="bm-portal" data-bm="newcairo"><span class="badge"></span><span class="top"><span class="num">02</span><svg class="ppin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.6" r="2.3"/></svg></span><span class="ar">التجمع الخامس</span><span class="en">New Cairo</span></button>
+<button class="bm-portal" data-bm="heliopolis"><span class="badge"></span><span class="top"><span class="num">03</span><svg class="ppin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.6" r="2.3"/></svg></span><span class="ar">مصر الجديدة</span><span class="en">Heliopolis</span></button>
+</nav></div>
+<script>
+(function(){
+var branches={
+pyramids:{name:'الهرم',full:'فرع الهرم',en:'Pyramids',img:'/branches-map/clinic-pyramids.jpg',lat:29.987,lon:31.133,addr:'شارع المنصورية، بجوار Superior Pyramids Inn، الهرم، الجيزة'},
+newcairo:{name:'التجمع الخامس',full:'فرع التجمع الخامس',en:'New Cairo',img:'/branches-map/clinic-newcairo.jpg',lat:30.028,lon:31.475,addr:'مركز UMC، شارع التسعين الشمالي، التجمع الخامس، القاهرة'},
+heliopolis:{name:'مصر الجديدة',full:'فرع مصر الجديدة',en:'Heliopolis',img:'/branches-map/clinic-heliopolis.jpg',lat:30.091,lon:31.329,addr:'83 شارع الميرغني، مصر الجديدة، القاهرة'}};
+var wrap=document.getElementById('bmWrap'),stage=document.getElementById('bmStage'),glass=document.getElementById('bmGlass'),distances={},started=false;
+function place(){var sec=document.querySelector('section.dre7-branches-sec');if(sec&&sec.parentNode){sec.parentNode.insertBefore(wrap,sec.nextSibling);return true}return false}
+if(!place()){var tries=0,iv=setInterval(function(){if(place()||++tries>40)clearInterval(iv)},250)}
+function openBranch(key){var b=branches[key];
+document.getElementById('bmBg').src=b.img;
+document.getElementById('bmName').textContent=b.name;
+document.getElementById('bmKicker').textContent=b.en.toUpperCase()+' · PYRAMIDA WELLNESS CLINIC';
+document.getElementById('bmAddr').textContent=b.addr;
+var d=document.getElementById('bmDist');
+if(distances[key]){d.textContent='◎ على بُعد '+distances[key]+' كم تقريبًا منك';d.classList.add('show')}else d.classList.remove('show');
+document.getElementById('bmDir').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(b.addr+' عيادات د. أحمد النجار');
+document.getElementById('bmWa').href='https://wa.me/201210304060?text='+encodeURIComponent('أهلًا، عاوز أحجز استشارة في '+b.full+' ('+b.addr+').');
+wrap.querySelectorAll('[data-bm]').forEach(function(el){el.classList.toggle('active',el.dataset.bm===key)});
+glass.classList.remove('open');requestAnimationFrame(function(){requestAnimationFrame(function(){glass.classList.add('open')})});}
+wrap.querySelectorAll('[data-bm]').forEach(function(el){el.addEventListener('click',function(){openBranch(el.dataset.bm)})});
+document.getElementById('bmClose').addEventListener('click',function(){glass.classList.remove('open')});
+function start(){if(started)return;started=true;
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+['pyramids','newcairo','heliopolis'].forEach(function(key,i){setTimeout(function(){stage.classList.add('reveal-'+key)},reduced?0:650+i*950)});
+setTimeout(function(){stage.classList.add('routed')},reduced?0:2650);}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){start();io.disconnect()}})},{threshold:.25});io.observe(wrap)}else start();
+function hav(a,b,c,d){var R=6371,t=function(x){return x*Math.PI/180};var h=Math.sin(t(c-a)/2)*Math.sin(t(c-a)/2)+Math.cos(t(a))*Math.cos(t(c))*Math.sin(t(d-b)/2)*Math.sin(t(d-b)/2);return 2*R*Math.asin(Math.sqrt(h))}
+document.getElementById('bmNearest').addEventListener('click',function(){
+var msg=document.getElementById('bmNearmsg');msg.textContent='بنحدد أقرب فرع… اسمحي بالموقع.';
+if(!navigator.geolocation){msg.textContent='المتصفح مش داعم تحديد الموقع، اختاري فرعك من تحت.';return}
+navigator.geolocation.getCurrentPosition(function(pos){
+var best=null,bd=1e9;for(var k in branches){var dd=hav(pos.coords.latitude,pos.coords.longitude,branches[k].lat,branches[k].lon);distances[k]=Math.max(1,Math.round(dd));if(dd<bd){bd=dd;best=k}}
+wrap.querySelectorAll('.bm-portal').forEach(function(el){var on=el.dataset.bm===best;el.classList.toggle('nearest-branch',on);if(on)el.querySelector('.badge').textContent='الأقرب: '+distances[best]+' كم'});
+msg.textContent='أقرب فرع ليك: '+branches[best].full+' ('+distances[best]+' كم تقريبًا).';
+openBranch(best);
+},function(){msg.textContent='من غير إذن الموقع مش هنعرف الأقرب، اختاري فرعك من تحت.';},{timeout:8000});});
+})();
+</script>
 </body></html>
