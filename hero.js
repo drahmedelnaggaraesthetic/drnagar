@@ -71,11 +71,11 @@
            visible copy through the aria-hidden layer; give the source a normal box and
            keep it invisible so the layer is the only ink. */
         if (h1.style.left || h1.style.width || h1.style.position) { h1.style.left = ''; h1.style.width = ''; h1.style.position = ''; }
-        if (h1.style.color !== 'transparent') h1.style.color = 'transparent';
+        if (h1.style.color) h1.style.color = '';
       }
       var em = cover.querySelector('h1 > em');
       if (em && em.innerHTML !== t.h1) em.innerHTML = t.h1;
-      if (em && em.style.color !== 'transparent') em.style.color = 'transparent';
+      if (em && em.style.color) em.style.color = '';
 
       var dup = cover.querySelector('h1 .dre-mo-title');
       if (dup) {

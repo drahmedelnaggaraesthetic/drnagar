@@ -739,7 +739,8 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     lastY = window.scrollY || 0;
     var root = document.getElementById('root') || document.body;
-    new MutationObserver(function () { mount(); navLink(); bookCta(); standaloneCta(); realLinks(); crumbs(); libraryAllTopics(); serviceBooking(); pricingNote(); procWa(); fixCompare(); arabicEyebrows(); linkNumbers(); latinDigits(); isolateLatin(); }).observe(root, { childList: true, subtree: true });
+    var moQueued=false;
+    new MutationObserver(function () { if(moQueued)return; moQueued=true; requestAnimationFrame(function(){ moQueued=false; mount(); navLink(); bookCta(); standaloneCta(); realLinks(); crumbs(); libraryAllTopics(); serviceBooking(); pricingNote(); procWa(); fixCompare(); arabicEyebrows(); linkNumbers(); latinDigits(); isolateLatin(); }); }).observe(root, { childList: true, subtree: true });
     new MutationObserver(function () { mount(); navLink(); bookCta(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
 
@@ -805,7 +806,7 @@
     document.body.appendChild(b);
     /* preload the whole desk once the page is idle, so the first tap is instant */
     var idle = window.requestIdleCallback || function (f) { setTimeout(f, 1200); };
-    idle(function () { setTimeout(ensure, 120); });
+    idle(function () { setTimeout(ensure, 4000); });
   }
   addEventListener('message', function (e) {
     if (e.data && e.data.type === 'samar-desk-close') close();

@@ -278,13 +278,13 @@ html[dir="ltr"] .dre5-ba-top{clip-path:inset(0 calc(100% - var(--ba-p,50%)) 0 0)
 /* [class] lifts specificity above main.css .dre-wafab.reading-icon{display:flex!important},
    which resurrected the old booking pill as a black oval behind the icon on scroll. */
 html body .dre-wafab[class], html body #smr-vn#smr-vn, html body #h7-dock#h7-dock { display: none !important; }
-.dre-desk-fab{position:fixed;right:18px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:2147483000;
+.dre-desk-fab{position:fixed;right:18px;bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:2147483000;
  width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(232,205,151,.9);cursor:pointer;padding:0;
  background:url(/samar-desk/assets/samar-icon.jpg) center/cover #14100a;
  box-shadow:0 4px 14px rgba(0,0,0,.35),0 0 0 4px rgba(220,191,141,.14);
  transition:transform .45s cubic-bezier(.22,.8,.24,1),opacity .35s ease}
 .dre-desk-fab:active{transform:scale(.94)}
-html.dre-typing .dre-desk-fab, html.dre-desk-open .dre-desk-fab{opacity:0;pointer-events:none;transform:scale(.7) translateY(14px)}
+html.dre-typing .dre-desk-fab, html.dre-desk-open .dre-desk-fab, html.cfx-scroll-down .dre-desk-fab{opacity:0;pointer-events:none;transform:scale(.7) translateY(14px)}
 html.dre-desk-open,html.dre-desk-open body{overflow:hidden!important;overscroll-behavior:none;touch-action:none}
 .dre-desk-overlay{position:fixed;inset:0;z-index:2147483001;background:rgba(5,3,1,.72);touch-action:none;
  opacity:0;pointer-events:none;transition:opacity .32s ease;will-change:opacity}
