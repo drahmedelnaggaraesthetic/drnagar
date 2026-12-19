@@ -273,3 +273,18 @@ html.dre-typing .cfx-fab-book { opacity: 0; pointer-events: none; }
 .dre5-ba-top{width:100%!important;clip-path:inset(0 0 0 calc(100% - var(--ba-p,50%)));-webkit-clip-path:inset(0 0 0 calc(100% - var(--ba-p,50%)))}
 html[dir="ltr"] .dre5-ba-top{clip-path:inset(0 calc(100% - var(--ba-p,50%)) 0 0);-webkit-clip-path:inset(0 calc(100% - var(--ba-p,50%)) 0 0)}
 .dre5-ba-top .dre5-ba-img{width:100%;height:100%;inset:0;object-fit:cover}
+
+/* ── Samar desk (2026-12-19): one floating icon replaces the two old bars ── */
+html body .dre-wafab, html body #smr-vn, html body #h7-dock { display: none !important; }
+.dre-desk-fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:2147483000;
+ width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(232,205,151,.9);cursor:pointer;padding:0;
+ background:url(/samar-desk/assets/samar-icon.jpg) center/cover #14100a;
+ box-shadow:0 12px 32px rgba(0,0,0,.65),0 0 0 5px rgba(220,191,141,.12);
+ transition:transform .45s cubic-bezier(.22,.8,.24,1),opacity .35s ease}
+.dre-desk-fab:active{transform:scale(.94)}
+html.dre-typing .dre-desk-fab, html.dre-desk-open .dre-desk-fab{opacity:0;pointer-events:none;transform:scale(.7) translateY(14px)}
+.dre-desk-overlay{position:fixed;inset:0;z-index:2147483001;background:rgba(5,3,1,.72);
+ opacity:0;pointer-events:none;transition:opacity .5s ease}
+.dre-desk-overlay.on{opacity:1;pointer-events:auto}
+.dre-desk-overlay iframe{width:100%;height:100%;border:0;display:block}
+@media(prefers-reduced-motion:reduce){.dre-desk-fab,.dre-desk-overlay{transition:none}}

@@ -1,0 +1,146 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>شاشتها — فونت البنود المصحح</title>
+<style>
+@font-face{font-family:AmiriB;src:url(../assets/amiri-bold.ttf)}
+@font-face{font-family:KufiLight;src:url(../assets/NotoKufiArabic-Light.ttf);font-weight:300}
+@font-face{font-family:KufiXLight;src:url(../assets/NotoKufiArabic-ExtraLight.ttf);font-weight:200}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#dcbf8d;--ivory:#f7f0e1;--warm:#eebd9f}
+body{background:#04060a;font-family:KufiLight,sans-serif;color:var(--ivory);overflow:hidden}
+.stage{position:relative;width:min(100vw,430px);height:100dvh;margin:auto;overflow:hidden;background:#000}
+.scene{position:absolute;inset:0;transform-origin:32% 40%}
+.photo{position:absolute;inset:0;background:url(../assets/samar-hero.jpg) 18% 20%/cover}
+.dim{position:absolute;inset:0;background:radial-gradient(90% 62% at 32% 40%,transparent 30%,rgba(3,5,9,.5) 78%),linear-gradient(180deg,rgba(4,6,10,.6),transparent 24%,transparent 46%,rgba(3,5,8,.72) 68%,rgba(2,4,7,.97) 88%)}
+.shadeR{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,4,2,.10) 26%,rgba(7,5,2,.86) 66%,rgba(7,5,2,.97)),linear-gradient(180deg,rgba(5,3,1,.66),transparent 17%,transparent 62%,rgba(6,4,2,.96) 94%)}
+svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:12;overflow:visible}
+.thread{fill:none;stroke:rgba(207,230,247,.4);stroke-width:1}
+.star{fill:#fff3d6;filter:drop-shadow(0 0 6px rgba(255,224,160,.95))}
+.star.cool{fill:#e8f4ff;filter:drop-shadow(0 0 6px rgba(160,205,245,.9))}
+.halo{fill:none;stroke:rgba(220,191,141,.65);stroke-width:1}
+.glass{position:absolute;inset:0;z-index:14;clip-path:polygon(1.3% 28.6%,60.8% 26.9%,60.8% 50.4%,1.3% 52.6%);background:linear-gradient(112deg,rgba(210,232,250,.05),rgba(210,232,250,.01) 45%,rgba(170,205,240,.04) 82%)}
+.refl{position:absolute;left:2%;width:57%;top:39%;text-align:center;font-family:AmiriB;font-size:24px;line-height:1.5;color:rgba(240,248,255,.62);transform:rotate(-1.4deg);filter:blur(.45px);text-shadow:0 0 18px rgba(200,228,255,.55);opacity:0}
+.chrome{position:absolute;top:0;left:0;right:0;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;z-index:40;font-weight:300;font-size:13px}
+.chrome b{font-family:AmiriB;font-size:19px;font-weight:400}
+.chrome span{opacity:.92;border-bottom:1px solid rgba(220,191,141,.55);padding-bottom:3px}
+.rail{position:absolute;top:104px;bottom:158px;right:0;width:196px;z-index:20;padding:0 38px 0 14px;display:flex;flex-direction:column}
+.spine{position:absolute;top:8px;bottom:8px;right:25px;width:1px;background:linear-gradient(180deg,transparent,rgba(216,189,138,.34) 8%,rgba(216,189,138,.34) 92%,transparent)}
+.presence{padding-bottom:14px;border-bottom:1px solid rgba(216,189,138,.22);margin-bottom:4px}
+.online{display:flex;align-items:center;gap:8px;font-size:13px;color:#e9f6ec}
+.dotlive{width:8px;height:8px;border-radius:50%;background:#4ade80;flex:none;position:relative}
+.dotlive:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid rgba(74,222,128,.6);animation:pulse 2.3s infinite}
+@keyframes pulse{0%{transform:scale(.55);opacity:1}70%{transform:scale(1.3);opacity:0}100%{opacity:0}}
+.presence small{display:block;font-size:10.5px;color:#c2ab80;margin-top:5px;line-height:1.7}
+.item{padding:13px 0 11px;cursor:pointer;position:relative;flex:none}
+.item:before{content:"";position:absolute;right:-17px;top:31px;width:7px;height:7px;border-radius:50%;background:#0d0905;border:1.5px solid #77643f;z-index:2}
+.item .n{font-family:KufiXLight;font-weight:200;font-size:27px;color:#97835e;direction:ltr;display:block;line-height:1}
+.item b{font-family:KufiLight;font-weight:300;font-size:26px;display:block;margin-top:5px;line-height:1.35;color:#f4ecdb}
+.item .s{font-size:11.5px;font-weight:300;color:#d3bf98;line-height:1.7;display:block;margin-top:2px}
+.tapring{position:absolute;right:108px;top:240px;width:54px;height:54px;margin:-27px;border:1.5px solid rgba(232,205,151,.9);border-radius:50%;z-index:26;opacity:0;pointer-events:none}
+.lower{position:absolute;left:26px;right:26px;bottom:34px;z-index:20;display:flex;justify-content:space-between;align-items:flex-end;gap:18px}
+.hello{font-family:KufiLight;font-weight:300;font-size:28px;line-height:1.5;text-shadow:0 2px 18px #000;white-space:nowrap}
+.hello em{font-style:normal;color:#e8cd97}
+.voice{font-size:11.5px;font-weight:300;line-height:1.95;color:#e9dcbf;max-width:212px;text-shadow:0 1px 10px #000}
+.bottom{position:absolute;right:0;left:0;bottom:0;z-index:30;padding:0 28px calc(22px + env(safe-area-inset-bottom))}
+.q{font-family:KufiLight;font-weight:300;font-size:31px;line-height:1.45;color:var(--ivory)}
+.q em{font-style:normal;color:var(--gold)}
+.lbl{font-size:11.5px;font-weight:300;letter-spacing:.5px;color:var(--gold);white-space:nowrap}
+.lbl.w{color:var(--warm)}
+.body{font-family:"Noto Naskh Arabic",serif;font-size:16.5px;line-height:1.85;color:rgba(247,240,225,.94)}
+.foot{margin-top:20px;padding-top:14px;border-top:1px solid rgba(220,191,141,.22);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.go{color:var(--gold);font-size:13.5px;font-weight:300;border-bottom:1px solid rgba(220,191,141,.7);padding-bottom:3px;white-space:nowrap;cursor:pointer}
+.src{font-size:10px;font-weight:300;color:rgba(247,240,225,.55);line-height:1.7;text-align:left}
+.rows{margin-top:16px}
+.row{display:flex;gap:18px;align-items:baseline;padding:11px 0}
+.row+.row{border-top:1px solid rgba(247,240,225,.13)}
+.row .lbl{width:52px;flex:none;padding-top:3px}
+@media (max-height:730px){
+ .rail{top:84px;bottom:118px}.presence{padding-bottom:8px}.presence small{display:none}
+ .item{padding:6px 0 5px}.item:before{top:24px}.item b{font-size:21px;margin-top:3px}
+ .item .n{font-size:20px}.item .s{font-size:10.5px}.tapring{top:196px}
+ .lower{bottom:24px}.hello{font-size:22px}.voice{font-size:10px;max-width:172px}
+ .q{font-size:26px}.body{font-size:14.5px;line-height:1.75}
+ .row{padding:8px 0}.foot{margin-top:14px;padding-top:11px}.bottom{padding-bottom:16px}
+}
+</style></head><body>
+<div class="stage" id="stage"></div>
+<script>
+const st=document.getElementById('stage');
+const qs=new URLSearchParams(location.search);
+const tParam=qs.get('t');
+const P=(x,y)=>[x*3.93,y*8.52];
+const pts=[[16,36],[30,31],[46,34],[58,28]];
+let d='';pts.forEach((p,i)=>{const[x,y]=P(p[0],p[1]);
+ if(i===0)d=`M${x} ${y}`;else{const[px,py]=P(pts[i-1][0],pts[i-1][1]);d+=` Q${(px+x)/2} ${(py+y)/2-11} ${x} ${y}`}});
+const items=[
+ {n:'01',t:'شاشتها',s:'اسأليها، وترد عليكِ بمصدرها'},
+ {n:'02',t:'تقويمها',s:'احجزي في وقت يناسبك'},
+ {n:'03',t:'دفترها',s:'قولي سؤالك بصوتك'}];
+st.innerHTML=`
+<div class="scene" id="scene"><div class="photo" id="photo"></div><div class="dim"></div><div class="shadeR" id="shadeR"></div>
+<svg class="sky" viewBox="0 0 393 852" preserveAspectRatio="none">
+<path class="thread" id="thread" d="${d}"/>
+${pts.map((p,i)=>{const[x,y]=P(p[0],p[1]);return `<circle class="star ${i%2?'cool':''}" data-i="${i}" cx="${x}" cy="${y}" r="3"/>`}).join('')}
+<circle class="halo" id="halo" cx="${46*3.93}" cy="${34*8.52}" r="17"/>
+</svg>
+<div class="glass"><div class="refl" id="refl">التورّم ده طبيعي؟</div></div></div>
+<div class="chrome"><b>مكتب سمر</b><span id="closeBtn" style="cursor:pointer">كمّلي تصفحك ✕</span></div>
+<div class="rail" id="rail"><div class="spine"></div>
+<div class="presence"><div class="online"><span class="dotlive"></span>سمر على مكتبها</div><small>اكتبي سؤالك، وهي ترد عليكِ</small></div>
+${items.map(i=>`<div class="item"><span class="n">${i.n}</span><b>${i.t}</b><span class="s">${i.s}</span></div>`).join('')}
+</div>
+<div class="tapring" id="tapring"></div>
+<div class="lower" id="lower"><div class="hello">أهلاً بيكِ،<br><em>أنا سمر.</em></div><p class="voice">أنا اللي بردّ عليكِ من العيادة. دوسي على الحاجة اللي محتاجاها على مكتبي نفسه.</p></div>
+<div class="bottom">
+  <div class="q fade" data-at=".68">التورّم ده <em>طبيعي؟</em></div>
+  <div class="rows">
+    <div class="row fade" data-at=".76"><span class="lbl">الطبيعي</span><span class="body">تورّم يزيد أول ٣ أيام، ويهدى من الخامس.</span></div>
+    <div class="row fade" data-at=".83"><span class="lbl w">انتبهي</span><span class="body">حرارة، أو ألم بيزيد مش بيقلّ.</span></div>
+  </div>
+  <div class="foot fade" data-at=".90"><span class="go" id="backBtn">ارجعي لمكتب سمر</span><span class="src">المصدر ظاهر · المكتبة الطبية<br><a href="/samar-voice/" target="_top" style="color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(220,191,141,.7)">اسألي سؤالك بنفسك ↗</a></span></div>
+</div>`;
+const clamp=x=>Math.max(0,Math.min(1,x));
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const ease=x=>1-Math.pow(1-x,3);
+function render(t){
+ const tap=ease(seg(t,.13,.20))*(1-ease(seg(t,.20,.27)));
+ const tr=document.getElementById('tapring');
+ tr.style.opacity=tap*.95;
+ tr.style.transform=`scale(${.55+ease(seg(t,.13,.27))*.75})`;
+ const out=ease(seg(t,.21,.35));
+ ['rail','lower'].forEach(id=>{const el=document.getElementById(id);
+   el.style.opacity=1-out;
+   el.style.transform=`translateX(${out*26}px)`;});
+ document.getElementById('shadeR').style.opacity=1-out;
+ const push=ease(seg(t,.21,.58));
+ document.getElementById('scene').style.transform=`scale(${1+push*.09})`;
+ const ph=document.getElementById('photo');
+ ph.style.filter=`brightness(${.94-push*.44}) saturate(${.96-push*.31})`;
+ const th=document.getElementById('thread');
+ const L=th.getTotalLength();
+ th.style.strokeDasharray=L;
+ th.style.strokeDashoffset=L*(1-ease(seg(t,.40,.70)));
+ document.querySelectorAll('.star').forEach(s=>{
+   const i=+s.dataset.i;
+   s.style.opacity=ease(seg(t,.44+i*.07,.58+i*.07));
+ });
+ document.getElementById('halo').style.opacity=ease(seg(t,.64,.80))*.9;
+ document.getElementById('refl').style.opacity=ease(seg(t,.56,.76));
+ document.querySelectorAll('.fade').forEach(el=>{
+   const at=+el.dataset.at, k=ease(seg(t,at,at+.09));
+   el.style.opacity=k;
+   el.style.transform=`translateY(${(1-k)*18}px)`;
+ });
+}
+if(tParam!==null){render(parseFloat(tParam));}
+else{
+ const t0=performance.now(),DUR=8000;
+ (function tick(now){
+   const t=clamp((now-t0)/DUR);
+   render(t);
+   if(t<1)requestAnimationFrame(tick);
+ })(t0);
+}
+document.getElementById('backBtn').addEventListener('click',()=>parent.postMessage({type:'back'},'*'));
+document.getElementById('closeBtn').addEventListener('click',()=>parent.postMessage({type:'close'},'*'));
+</script></body></html>

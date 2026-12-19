@@ -746,3 +746,46 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
+
+/* Samar desk loader (2026-12-19): single floating icon; desk assets load lazily on first tap. */
+(function () {
+  if (window.__samarDesk) return;
+  var path = location.pathname.replace(/^\/en(?=\/|$)/, '');
+  if (/^\/(samar|samar-voice|samar-desk)(\/|$)/.test(path)) return;
+  window.__samarDesk = 1;
+  var overlay = null, frame = null, seq = 0;
+  function close() {
+    document.documentElement.classList.remove('dre-desk-open');
+    if (overlay) overlay.classList.remove('on');
+    setTimeout(function () { if (frame) frame.removeAttribute('src'); }, 550);
+  }
+  function open() {
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.className = 'dre-desk-overlay';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-label', 'مكتب سمر');
+      frame = document.createElement('iframe');
+      frame.title = 'مكتب سمر';
+      overlay.appendChild(frame);
+      document.body.appendChild(overlay);
+    }
+    frame.src = '/samar-desk/index.html?v=20261219d.' + (++seq);
+    document.documentElement.classList.add('dre-desk-open');
+    requestAnimationFrame(function () { overlay.classList.add('on'); });
+  }
+  function mount() {
+    if (document.querySelector('.dre-desk-fab')) return;
+    var b = document.createElement('button');
+    b.className = 'dre-desk-fab';
+    b.type = 'button';
+    b.setAttribute('aria-label', 'افتحي مكتب سمر');
+    b.addEventListener('click', open);
+    document.body.appendChild(b);
+  }
+  addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'samar-desk-close') close();
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+})();
