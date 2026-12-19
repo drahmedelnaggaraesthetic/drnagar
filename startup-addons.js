@@ -2112,7 +2112,7 @@ react-router/dist/development/index.mjs:
  const originals=new WeakMap();let pending=false;
  const localize=s=>s.replace(/[A-Za-z]+[A-Za-z0-9+_.:/-]*|\b\d+[A-Za-z][A-Za-z0-9+_.:/-]*/g,m=>m.replace(/[0-9]/g,d=>String.fromCharCode(0xE000+Number(d)))).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace(/[\uE000-\uE009]/g,d=>String(d.charCodeAt(0)-0xE000));
  const scan=()=>{pending=false;const ar=document.documentElement.lang!=='en';document.querySelectorAll('.dre-instrument').forEach(root=>{const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode()){if(n.parentElement.closest('script,style,textarea,a[href^="tel:"],.cfx-num,[data-latin]'))continue;let r=originals.get(n);if(!r||n.data!==r.last)r={original:n.data,last:n.data};const next=ar?localize(r.original):r.original;if(n.data!==next)n.data=next;r.last=next;originals.set(n,r);}});};
- new MutationObserver(()=>{if(!pending){pending=true;requestAnimationFrame(scan);}}).observe(document.getElementById('root')||document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['dir','lang']});scan();
+ new MutationObserver(()=>{if(!pending){pending=true;setTimeout(scan,300);}}).observe(document.getElementById('root')||document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['dir','lang']});scan();
 })();
 /* Quiet content indicators, not claims of staff presence or medical readiness. */
 (() => {
@@ -2128,7 +2128,7 @@ react-router/dist/development/index.mjs:
   const cta=document.querySelector('.dre-brandcta');
   if(cta&&new URL(cta.href,location.href).pathname==='/consultation'&&cta.dataset.contentIndicator!=='true')cta.dataset.contentIndicator='true';
  };
- new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(mark);}}).observe(document.getElementById('root')||document.body,{childList:true,subtree:true});mark();
+ new MutationObserver(()=>{if(!queued){queued=true;setTimeout(mark,300);}}).observe(document.getElementById('root')||document.body,{childList:true,subtree:true});mark();
 })();
 /* Reading-state contact control: compact until the reader returns to the top. */
 (() => {

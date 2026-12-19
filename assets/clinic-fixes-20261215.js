@@ -215,22 +215,6 @@
     });
   }
 
-  // Floating layer steps aside while the patient scrolls down, comes back on the way up.
-  var lastY = 0, ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () {
-      var y = window.scrollY || 0;
-      var down = y > lastY + 6 && y > 120;
-      var up = y < lastY - 6;
-      if (down) document.documentElement.classList.add('cfx-scroll-down');
-      else if (up || y <= 80) document.documentElement.classList.remove('cfx-scroll-down');
-      lastY = y;
-      ticking = false;
-    });
-  }
-
   function cardLink() {
     var path = location.pathname.replace(/\/en(?=\/|$)/, '');
     if (path.indexOf('/symbols') !== 0) return;
@@ -736,11 +720,9 @@
     arabicEyebrows();
     latinDigits();
     isolateLatin();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    lastY = window.scrollY || 0;
     var root = document.getElementById('root') || document.body;
     var moQueued=false;
-    new MutationObserver(function () { if(moQueued)return; moQueued=true; requestAnimationFrame(function(){ moQueued=false; mount(); navLink(); bookCta(); standaloneCta(); realLinks(); crumbs(); libraryAllTopics(); serviceBooking(); pricingNote(); procWa(); fixCompare(); arabicEyebrows(); linkNumbers(); latinDigits(); isolateLatin(); }); }).observe(root, { childList: true, subtree: true });
+    new MutationObserver(function () { if(moQueued)return; moQueued=true; setTimeout(function(){ moQueued=false; mount(); navLink(); bookCta(); standaloneCta(); realLinks(); crumbs(); libraryAllTopics(); serviceBooking(); pricingNote(); procWa(); fixCompare(); arabicEyebrows(); linkNumbers(); latinDigits(); isolateLatin(); },250); }).observe(root, { childList: true, subtree: true });
     new MutationObserver(function () { mount(); navLink(); bookCta(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
 

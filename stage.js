@@ -95,8 +95,10 @@
     if (!glow.isConnected) document.body.appendChild(glow);
   };
 
-  const upd = () => {
-    if (!glow.isConnected) return;
+  let updQueued = false;
+  const updNow = () => {
+    updQueued = false;
+    if (!glow.isConnected || getComputedStyle(glow).display === 'none') return;
     const sheet = document.querySelector('.dre7-sheet');
     const vh = innerHeight, vw = innerWidth;
     let x = 0.5, y = 0.45, o = 0.8;
@@ -115,6 +117,7 @@
     glow.style.opacity = o;
     glow.style.transform = 'translate(' + Math.round(x * vw) + 'px,' + Math.round(y * vh) + 'px)';
   };
+  const upd = () => { if (!updQueued) { updQueued = true; requestAnimationFrame(updNow); } };
 
   const start = () => {
     place(); upd();

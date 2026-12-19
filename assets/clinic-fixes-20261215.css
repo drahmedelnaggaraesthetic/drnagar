@@ -160,7 +160,6 @@ a.cfx-tel { color: inherit; text-decoration: underline; text-decoration-thicknes
 .cfx-consent { margin: 2px 0 0; font-size: 11.5px; line-height: 1.7; color: #6f6450; }
 /* the mini strip steps out of the way while scrolling down; the WhatsApp
    bubble stays visible at all times (doctor asked for it back, 2026-12-19) */
-html.cfx-scroll-down .smr-ln { transform: translateY(120%); opacity: 0; }
 .dre-wafab, .smr-ln { transition: opacity .22s ease, transform .26s ease; }
 /* link to the 2027 card from the symbols page, which has no site navigation */
 .cfx-card-link {
@@ -284,10 +283,15 @@ html body .dre-wafab[class], html body #smr-vn#smr-vn, html body #h7-dock#h7-doc
  box-shadow:0 4px 14px rgba(0,0,0,.35),0 0 0 4px rgba(220,191,141,.14);
  transition:transform .45s cubic-bezier(.22,.8,.24,1),opacity .35s ease}
 .dre-desk-fab:active{transform:scale(.94)}
-html.dre-typing .dre-desk-fab, html.dre-desk-open .dre-desk-fab, html.cfx-scroll-down .dre-desk-fab{opacity:0;pointer-events:none;transform:scale(.7) translateY(14px)}
+html.dre-typing .dre-desk-fab, html.dre-desk-open .dre-desk-fab{opacity:0;pointer-events:none;transform:scale(.7) translateY(14px)}
 html.dre-desk-open,html.dre-desk-open body{overflow:hidden!important;overscroll-behavior:none;touch-action:none}
 .dre-desk-overlay{position:fixed;inset:0;z-index:2147483001;background:rgba(5,3,1,.72);touch-action:none;
  opacity:0;pointer-events:none;transition:opacity .32s ease;will-change:opacity}
 .dre-desk-overlay.on{opacity:1;pointer-events:auto}
 .dre-desk-overlay iframe{width:100%;height:100%;border:0;display:block;touch-action:none}
 @media(prefers-reduced-motion:reduce){.dre-desk-fab,.dre-desk-overlay{transition:none}}
+/* Scroll smoothness: skip painting heavy below-fold sections until near viewport (mobile). */
+@media (max-width:767px){
+  .dre7-doctor-sec{content-visibility:auto;contain-intrinsic-size:auto 2541px}
+  .dre7-cases-sec{content-visibility:auto;contain-intrinsic-size:auto 1344px}
+}
