@@ -3,7 +3,7 @@
 <title>مكتب سمر</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;background:#070503;overflow:hidden;position:fixed;inset:0;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
+html,body{height:100%;background:#070503;overflow:hidden;position:fixed;inset:0;overscroll-behavior:none;touch-action:none;-webkit-text-size-adjust:100%}
 .stage{position:relative;will-change:transform,opacity;width:min(100vw,430px);height:100svh;margin:auto;overflow:hidden;background:#070503}
 .layer{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .3s ease;will-change:opacity}
 .layer.on{opacity:1;pointer-events:auto}
@@ -11,10 +11,10 @@ html,body{height:100%;background:#070503;overflow:hidden;position:fixed;inset:0;
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div class="stage" id="stage">
- <div class="layer on" id="layer-desk"><iframe id="fr-desk" title="مكتب سمر" src="pages/desk.html?v=20261219t"></iframe></div>
- <div class="layer" id="layer-screen"><iframe id="fr-screen" title="شاشتها" src="pages/screen.html?v=20261219t"></iframe></div>
- <div class="layer" id="layer-calendar"><iframe id="fr-calendar" title="تقويمها" src="pages/calendar.html?v=20261219t"></iframe></div>
- <div class="layer" id="layer-notebook"><iframe id="fr-notebook" title="دفترها" src="pages/notebook.html?v=20261219t"></iframe></div>
+ <div class="layer on" id="layer-desk"><iframe id="fr-desk" title="مكتب سمر" src="pages/desk.html?v=20261219u"></iframe></div>
+ <div class="layer" id="layer-screen"><iframe id="fr-screen" title="شاشتها" src="pages/screen.html?v=20261219u"></iframe></div>
+ <div class="layer" id="layer-calendar"><iframe id="fr-calendar" title="تقويمها" src="pages/calendar.html?v=20261219u"></iframe></div>
+ <div class="layer" id="layer-notebook"><iframe id="fr-notebook" title="دفترها" src="pages/notebook.html?v=20261219u"></iframe></div>
 </div>
 <script>
 const layers={desk:'layer-desk',screen:'layer-screen',calendar:'layer-calendar',notebook:'layer-notebook'};

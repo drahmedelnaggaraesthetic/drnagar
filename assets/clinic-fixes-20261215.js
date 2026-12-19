@@ -769,7 +769,7 @@
       frame.title = 'مكتب سمر';
       overlay.appendChild(frame);
       document.body.appendChild(overlay);
-      frame.src = '/samar-desk/index.html?v=20261219t';
+      frame.src = '/samar-desk/index.html?v=20261219u';
     }
   }
   function open() {
@@ -793,6 +793,15 @@
   addEventListener('message', function (e) {
     if (e.data && e.data.type === 'samar-desk-close') close();
   });
+  /* while the desk is open, finger moves must never pinch/double-tap zoom the page */
+  function deskOpen() { return document.documentElement.classList.contains('dre-desk-open'); }
+  ['gesturestart','gesturechange','gestureend'].forEach(function (t) {
+    addEventListener(t, function (e) { if (deskOpen()) e.preventDefault(); }, { passive: false });
+  });
+  addEventListener('touchmove', function (e) {
+    if (deskOpen() && e.touches.length > 1) e.preventDefault();
+  }, { passive: false });
+  addEventListener('dblclick', function (e) { if (deskOpen()) e.preventDefault(); }, { passive: false });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
 })();

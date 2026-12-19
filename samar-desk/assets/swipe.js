@@ -40,6 +40,17 @@
   addEventListener('touchmove', function (e) {
     if (e.touches.length > 1) e.preventDefault();
   }, { passive: false });
+  addEventListener('touchstart', function (e) {
+    if (e.touches.length > 1) e.preventDefault();
+  }, { passive: false });
+  addEventListener('dblclick', function (e) { e.preventDefault(); }, { passive: false });
+  /* double-tap zoom guard (iOS ignores user-scalable=no) */
+  var lastTouchEnd = 0;
+  addEventListener('touchend', function (e) {
+    var now = Date.now();
+    if (now - lastTouchEnd <= 320 && !e.target.closest('input,textarea,button,a')) e.preventDefault();
+    lastTouchEnd = now;
+  }, { passive: false });
   /* stop the page rubber-banding while the swipe is active */
   addEventListener('touchmove', function (e) { if (active) e.preventDefault(); }, { passive: false });
 })();

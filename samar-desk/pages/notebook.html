@@ -68,13 +68,13 @@ body{background:#04060a;font-family:KufiLight,sans-serif;color:var(--ivory);over
 @media (max-height:740px){.stack{width:min(74vw,284px);top:112px}.head{top:38px}.head h1{font-size:18px}.dots{top:86px}.rail{top:78px}.back{top:10px}.hint{bottom:46px}.act{bottom:10px}}
 
 /* 2026-12-19 fit + stability */
-html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
-.stage{touch-action:manipulation}
+html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-text-size-adjust:100%}
+.stage{touch-action:none}
 .back{top:6px;right:14px;z-index:80;font-size:14px;padding:14px 8px;min-height:48px;border-bottom:1px solid rgba(220,191,141,.65);text-shadow:0 1px 10px rgba(0,0,0,.9)}
 .head{top:54px;right:22px;left:22px;justify-content:flex-start}
 .head .num{font-size:24px}
 .dots{top:64px;left:22px}
-.stack{top:96px;width:min(79vw,312px);touch-action:pan-y}
+.stack{top:96px;width:min(79vw,312px);touch-action:none}
 .zone{left:10%;right:12%;top:35%;height:44%}
 .title{font-size:20px;line-height:1.6;min-height:34px;opacity:0;transition:opacity .45s ease}
 .title.on{opacity:1}
@@ -223,4 +223,4 @@ layout(0);window.__setT(0);
 if(q.get('state')==='final'){window.__setT(2.15);writeIn(0,'instant');}
 if(q.has('slide')){cur=Math.min(9,Math.max(0,parseInt(q.get('slide'))-1));window.__setT(2.15);layout(0);writeIn(cur,'instant');}
 addEventListener('message',e=>{if(e.data&&e.data.type==='restart')restart();});
-</script><script src="../assets/swipe.js?v=20261219t"></script></body></html>
+</script><script src="../assets/swipe.js?v=20261219u"></script></body></html>
