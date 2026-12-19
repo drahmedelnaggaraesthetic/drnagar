@@ -546,7 +546,12 @@ html[lang^="en"] #h7-shell .dre7-title{color:#f8f2e6!important}
 #h7-shell .dre5-btn-gold{background:#171410!important;background-image:none!important;color:#F6F1E7!important;border:1px solid #171410!important;border-radius:0!important;box-shadow:none!important}
 #h7-shell .dre5-btn-gold *{color:#F6F1E7!important}
 /* 2026-12-20: one hero. The boot shell is it, permanently: it is static markup, so a back gesture or an SPA re-render cannot produce an older version of it. The app keeps running underneath; its own cover is simply not painted. */
-html body #root .dre7-cover{display:none!important}
+/* the app cover keeps its place in the flow so the page below it does not slide up under
+   the hero; only its own hero parts are not painted. The journey cards live outside it. */
+html body #root .dre7-cover > .dre7-cover-inner,
+html body #root .dre7-cover > .dre7-cover-figure,
+html body #root .dre7-cover > .dre7-cover-wall{display:none!important}
+html body #root .dre7-cover{background:transparent!important}
 html body #h7-shell{display:block!important;visibility:visible!important;opacity:1!important;padding-top:160px;height:calc(100% + 160px)}
 /* 2026-12-20: the app cover was 393px wide on a 390px phone; the 2027 card is positioned
    from the cover width, so the shell keeps the same width at phone sizes. */
