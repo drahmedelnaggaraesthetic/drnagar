@@ -264,9 +264,20 @@
 
   // Standalone pages (/card/, /symbols/, /samar/, /christmas/) have no site footer:
   // give them the same booking route instead of leaving a page with no way to book.
+  /* 2026-12-20: this fallback belongs to pages that have no site footer. On the app routes it
+     used to appear for the first second of every load, before the footer existed, and sat over
+     the hero's own buttons. Route first, footer second. */
+  var STANDALONE = ['/card', '/symbols', '/samar', '/christmas'];
+  function isStandalone() {
+    var p = (location.hash.slice(1) || location.pathname).replace(/^\/en(?=\/|$)/, '').replace(/\/+$/, '') || '/';
+    for (var i = 0; i < STANDALONE.length; i++) {
+      if (p === STANDALONE[i] || p.indexOf(STANDALONE[i] + '/') === 0) return true;
+    }
+    return false;
+  }
   function standaloneCta() {
     var existing = document.querySelector('[data-cfx="fab-book"]');
-    if (document.querySelector('[data-cfx="foot"]')) { if (existing) existing.remove(); return; }
+    if (!isStandalone() || document.querySelector('[data-cfx="foot"]')) { if (existing) existing.remove(); return; }
     var l = lang();
     var label = l === 'ar' ? 'احجز استشارة' : 'Book a consultation';
     if (existing) { if (existing.textContent.indexOf(label) < 0) existing.innerHTML = ICON.cal + '<span>' + label + '</span>'; return; }
