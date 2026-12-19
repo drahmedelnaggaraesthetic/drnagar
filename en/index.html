@@ -572,6 +572,11 @@ html body #h7-shell{z-index:auto!important}html body #h7-shell{display:block!imp
    title is one continuous gradient from the photo's fade into the page colour. */
 html body #h7-shell{background:linear-gradient(180deg,rgba(20,13,8,0) 0%,#140d08 22%,#140d08 100%)!important}
 html body #h7-shell .dre7-cover{background:transparent!important}
+#root .dre7-cover{z-index:0!important}
+html body #h7-shell .dre7-cover-frame img{display:none!important}
+html body #h7-shell .dre7-cover-figure,html body #h7-shell .dre7-cover-frame{background:none!important;background-image:none!important;box-shadow:none!important}
+html body #h7-shell .dre7-cover-figure::before,html body #h7-shell .dre7-cover-figure::after,html body #h7-shell .dre7-cover-frame::before,html body #h7-shell .dre7-cover-frame::after{display:none!important;content:none!important}
+
 html body #h7-shell .dre7-cover-frame{padding:0!important;background:none!important;box-shadow:none!important;outline:0!important}
 html body #h7-shell .dre7-cover-frame img{
  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 8%,#000 70%,transparent 90%)!important;
