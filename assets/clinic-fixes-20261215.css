@@ -301,3 +301,19 @@ html.dre-desk-open,html.dre-desk-open body{overflow:hidden!important;overscroll-
   .dre7-doctor-sec{content-visibility:auto;contain-intrinsic-size:auto 2541px}
   .dre7-cases-sec{content-visibility:auto;contain-intrinsic-size:auto 1344px}
 }
+
+/* 2026-12-20: the desk is loaded on demand, so the overlay shows a themed loading state,
+   hides the frame until it is really ready, and shows a clear failure with a close button. */
+.dre-desk-frame{opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+.dre-desk-overlay.ready .dre-desk-frame{opacity:1;visibility:visible}
+.dre-desk-load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  color:#e6c98c;font:600 15px/1.7 -apple-system,system-ui,"Noto Kufi Arabic",sans-serif;text-align:center;padding:0 24px;
+  background:rgba(5,3,1,.55);transition:opacity .25s ease;z-index:2}
+.dre-desk-overlay.ready .dre-desk-load{opacity:0;pointer-events:none}
+.dre-desk-spin{width:26px;height:26px;border-radius:50%;border:2px solid rgba(230,201,140,.22);border-top-color:#e6c98c;
+  animation:dre-desk-spin .9s linear infinite}
+@keyframes dre-desk-spin{to{transform:rotate(360deg)}}
+.dre-desk-esc{display:none;margin-top:6px;padding:9px 22px;border-radius:999px;border:1px solid rgba(230,201,140,.5);
+  background:transparent;color:#e6c98c;font:600 14px/1 inherit;cursor:pointer}
+.dre-desk-overlay.err .dre-desk-esc,.dre-desk-overlay.slow .dre-desk-esc{display:inline-block}
+@media(prefers-reduced-motion:reduce){.dre-desk-spin{animation:none}.dre-desk-frame,.dre-desk-load{transition:none}}

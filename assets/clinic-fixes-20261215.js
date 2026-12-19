@@ -808,37 +808,155 @@
     if (savedViewport !== null) viewportMeta().setAttribute('content', savedViewport);
     savedViewport = null;
   }
-  var deskReady = false, guard = 0;
-  function close() {
-    clearTimeout(guard);
-    document.documentElement.classList.remove('dre-desk-open');
-    unlockZoom();
-    if (overlay) overlay.classList.remove('on');
-    /* keep the desk alive in memory: reopening is instant, no reload */
+  /* ---- scroll lock, owned by this page (2026-12-20) ---------------------------------
+     The lock is derived, never toggled ad hoc: every path calls syncLock(), which is also
+     re-run on a timer and on page lifecycle events. The desk inside the iframe can ask to
+     close (its own X posts a message), but nothing here depends on that message to unlock:
+     the parent releases the lock on close, on Esc, on a tap outside the desk, on history
+     back, on page restore, and on any load failure. */
+  var deskReady = false, guard = 0, errGuard = 0, lockHeld = false, lockReleased = false;
+  var loadBox = null, loadMsg = null, loadSpin = null, loadEsc = null;
+
+  function holdLock() {
+    if (lockHeld) return;
+    lockHeld = true;
+    document.documentElement.classList.add('dre-desk-open');
+    lockZoom();
   }
-  function ensure() {
-    if (!overlay) {
-      overlay = document.createElement('div');
-      overlay.className = 'dre-desk-overlay';
-      overlay.setAttribute('role', 'dialog');
-      overlay.setAttribute('aria-label', 'مكتب سمر');
-      frame = document.createElement('iframe');
-      frame.title = 'مكتب سمر';
-      overlay.appendChild(frame);
-      document.body.appendChild(overlay);
-      frame.addEventListener('load', function () { deskReady = true; clearTimeout(guard); });
-      frame.src = '/samar-desk/index.html?v=20261220a';
+  function dropLock() {
+    lockHeld = false;
+    if (document.documentElement.classList.contains('dre-desk-open')) {
+      document.documentElement.classList.remove('dre-desk-open');
     }
+    unlockZoom();
   }
+  function syncLock() {
+    var shown = !!(overlay && overlay.classList.contains('on'));
+    if (shown && !lockReleased && !overlay.classList.contains('err')) holdLock();
+    else dropLock();
+  }
+
+  function resetLoadUI() {
+    if (loadSpin) loadSpin.style.display = '';
+    if (loadMsg) loadMsg.textContent = 'بيفتح مكتب سمر…';
+    if (overlay) overlay.classList.remove('err', 'slow');
+  }
+
+  function close() {
+    clearTimeout(guard); clearTimeout(errGuard);
+    lockReleased = false;
+    if (overlay) {
+      overlay.classList.remove('on');
+      /* a desk that never loaded gets a fresh attempt next time */
+      if (!deskReady && frame) { try { frame.src = '/samar-desk/index.html?v=20261220a'; } catch (e) {} }
+    }
+    resetLoadUI();
+    dropLock();
+  }
+
+  function markReady() {
+    if (deskReady) return;
+    deskReady = true;
+    clearTimeout(guard); clearTimeout(errGuard);
+    overlay.classList.remove('err', 'slow');
+    overlay.classList.add('ready');
+    lockReleased = false;
+    syncLock();
+  }
+
+  function markError() {
+    if (deskReady) return;
+    clearTimeout(guard); clearTimeout(errGuard);
+    overlay.classList.add('err');
+    overlay.classList.remove('ready');
+    if (loadSpin) loadSpin.style.display = 'none';
+    if (loadMsg) loadMsg.textContent = 'مكتب سمر ما اتحمّلش. جرّب تاني.';
+    lockReleased = true;              /* a failed desk never holds the page */
+    syncLock();
+  }
+
+  function showEscape() {
+    if (!overlay) return;
+    overlay.classList.add('slow');
+  }
+
+  function ensure() {
+    if (overlay) return;
+    overlay = document.createElement('div');
+    overlay.className = 'dre-desk-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-label', 'مكتب سمر');
+    /* 2026-12-20: the desk is loaded on demand, so the overlay carries its own loading and
+       failure states instead of showing an empty frame. */
+    loadBox = document.createElement('div');
+    loadBox.className = 'dre-desk-load';
+    loadSpin = document.createElement('span');
+    loadSpin.className = 'dre-desk-spin';
+    loadSpin.setAttribute('aria-hidden', 'true');
+    loadMsg = document.createElement('b');
+    loadMsg.textContent = 'بيفتح مكتب سمر…';
+    loadEsc = document.createElement('button');
+    loadEsc.type = 'button';
+    loadEsc.className = 'dre-desk-esc';
+    loadEsc.textContent = 'إغلاق';
+    loadEsc.addEventListener('click', function (e) { e.stopPropagation(); close(); });
+    loadBox.appendChild(loadSpin);
+    loadBox.appendChild(loadMsg);
+    loadBox.appendChild(loadEsc);
+    frame = document.createElement('iframe');
+    frame.title = 'مكتب سمر';
+    frame.className = 'dre-desk-frame';
+    overlay.appendChild(frame);
+    overlay.appendChild(loadBox);
+    /* a tap on the veil itself is a parent-owned way out */
+    /* a tap anywhere on the veil (never inside the desk itself) is a parent-owned way out.
+       It runs on click, not pointerdown, so the tap cannot fall through to the page below. */
+    overlay.addEventListener('click', function (e) { if (e.target !== frame) close(); });
+    document.body.appendChild(overlay);
+    frame.addEventListener('load', function () {
+      /* the first load can be about:blank; only trust a real desk document */
+      var tries = 0;
+      (function check() {
+        var verdict = 'wait';
+        var href = '';
+        try { href = frame.contentWindow.location.href; } catch (e) { href = 'cross'; }
+        if (href === 'cross') {
+          verdict = 'ready';                 /* another origin: the load event is all we get */
+        } else if (!href || href === 'about:blank') {
+          verdict = 'wait';                  /* the blank document every iframe starts with */
+        } else {
+          try {
+            var d = frame.contentDocument;
+            if (d && d.readyState === 'complete' && d.body && d.body.children.length > 0) verdict = 'ready';
+          } catch (e) { verdict = 'ready'; }
+        }
+        if (verdict === 'ready') { markReady(); return; }
+        if (++tries > 80) { markError(); return; }
+        setTimeout(check, 150);
+      })();
+    });
+    frame.src = '/samar-desk/index.html?v=20261220a';
+  }
+
   function open() {
     ensure();
-    lockZoom();
-    document.documentElement.classList.add('dre-desk-open');
-    /* 2026-12-20: never leave the page scroll-locked behind a desk that failed to load */
-    clearTimeout(guard);
-    guard = setTimeout(function () { if (!deskReady) close(); }, 8000);
-    requestAnimationFrame(function () { overlay.classList.add('on'); });
+    lockReleased = false;
+    clearTimeout(guard); clearTimeout(errGuard);
+    holdLock();                          /* held from the tap, but only while the overlay is on */
+    requestAnimationFrame(function () {
+      overlay.classList.add('on');
+      syncLock();
+      /* the desk gets 3s to appear; after that the page is released and an exit is offered */
+      guard = setTimeout(function () {
+        if (deskReady) return;
+        lockReleased = true;
+        showEscape();
+        syncLock();
+      }, 3000);
+      errGuard = setTimeout(function () { if (!deskReady) markError(); }, 12000);
+    });
   }
+
   function mount() {
     if (document.querySelector('.dre-desk-fab')) return;
     var b = document.createElement('button');
@@ -848,14 +966,24 @@
     b.addEventListener('click', open);
     b.addEventListener('pointerdown', ensure, { passive: true });
     document.body.appendChild(b);
-    /* 2026-12-20 scroll-stop fix: the hidden 4s preload of the desk iframe froze the
-       main thread for ~2.7s about six seconds after load on the real device, while the
-       visitor was only scrolling. The iframe now starts loading on pointerdown of the
-       button (see ensure below), which is still before the tap completes. */
+    /* 2026-12-20 scroll-stop fix: the hidden 4s preload of the desk iframe froze the main
+       thread for ~2.7s about six seconds after load, while the visitor was only scrolling.
+       The iframe now starts loading on pointerdown of the button, before the tap completes. */
   }
+
+  /* the desk's own X posts this; it is a convenience, never the only way out */
   addEventListener('message', function (e) {
     if (e.data && e.data.type === 'samar-desk-close') close();
   });
+  addEventListener('keydown', function (e) {
+    if ((e.key === 'Escape' || e.key === 'Esc') && overlay && overlay.classList.contains('on')) close();
+  });
+  addEventListener('popstate', close);
+  addEventListener('pagehide', dropLock);
+  addEventListener('pageshow', syncLock);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') syncLock(); });
+  setInterval(syncLock, 1000);
+
   /* while the desk is open, finger moves must never pinch/double-tap zoom the page */
   function deskOpen() { return document.documentElement.classList.contains('dre-desk-open'); }
   ['gesturestart','gesturechange','gestureend'].forEach(function (t) {
