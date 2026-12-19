@@ -919,8 +919,8 @@
 <!-- Interactive branch map v3 (approved) -->
 <style>
 .bm-wrap{max-width:720px;margin:26px auto 8px;padding:0 12px;box-sizing:border-box;font-family:inherit}
-.bm-hint{padding:6px 10px 10px;font-size:14px;color:#e8cf9a;text-align:center}.bm-hint b{color:#fff}
-.bm-stage{position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:#0a1830;border-radius:24px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.bm-hint{padding:10px 10px 12px;font-family:Cairo,system-ui,sans-serif;font-size:16px;font-weight:700;color:#7a5c14;text-align:center;line-height:1.7}.bm-hint b{color:#3d2c05;font-weight:900}
+.bm-stage{cursor:pointer;position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:#0a1830;border-radius:24px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
 .bm-stage>img{width:100%;height:100%;display:block;object-fit:cover}
 .bm-cover{position:absolute;pointer-events:none;transition:opacity 1.2s ease,transform 1.2s ease;will-change:opacity,transform;background:radial-gradient(ellipse at center,rgba(4,13,32,.92) 0 34%,rgba(4,13,32,.62) 55%,rgba(4,13,32,0) 76%)}
 .bm-cover.pyramids{left:-4%;top:29%;width:48%;height:24%}.bm-cover.newcairo{right:-8%;top:25%;width:52%;height:24%}.bm-cover.heliopolis{right:-10%;top:35%;width:48%;height:24%}
@@ -954,7 +954,7 @@
 .bm-dir{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.44)}
 .bm-wa{background:linear-gradient(135deg,#f6dd9b,#c9a24d);color:#231806;box-shadow:0 10px 26px rgba(201,162,77,.33)}
 .bm-nearest{display:block;margin:12px auto 2px;border:1px solid rgba(243,213,138,.5);background:linear-gradient(160deg,#122a52,#081730);color:#ffe9ad;border-radius:999px;padding:9px 20px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.53)}
-.bm-nearmsg{min-height:20px;font-size:13px;color:#c8d6ee;padding:6px 16px 0;text-align:center}
+.bm-nearmsg{min-height:22px;font-family:Cairo,system-ui,sans-serif;font-size:14.5px;font-weight:700;color:#7a5c14;padding:8px 16px 0;text-align:center;line-height:1.7}
 .bm-portals{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px;padding:5px;border-radius:20px;background:linear-gradient(180deg,rgba(18,41,78,.93),rgba(8,23,48,.95));border:1px solid rgba(217,185,108,.27);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 18px 38px rgba(0,0,0,.6)}
 .bm-portal{position:relative;border:0;cursor:pointer;font:inherit;color:#eaf1fd;background:transparent;padding:9px 4px 8px;border-radius:15px;transition:background .3s,color .3s,transform .25s;display:flex;flex-direction:column;align-items:center;gap:1px;-webkit-tap-highlight-color:transparent}
 .bm-portal+.bm-portal:before{content:"";position:absolute;inset-inline-start:-1px;top:18%;height:64%;width:1px;background:linear-gradient(180deg,transparent,rgba(217,185,108,.33),transparent)}
@@ -1001,10 +1001,10 @@ var branches={
 pyramids:{name:'الهرم',full:'فرع الهرم',en:'Pyramids',img:'/branches-map/clinic-pyramids.jpg',lat:29.987,lon:31.133,addr:'شارع المنصورية، بجوار Superior Pyramids Inn، الهرم، الجيزة'},
 newcairo:{name:'التجمع الخامس',full:'فرع التجمع الخامس',en:'New Cairo',img:'/branches-map/clinic-newcairo.jpg',lat:30.028,lon:31.475,addr:'مركز UMC، شارع التسعين الشمالي، التجمع الخامس، القاهرة'},
 heliopolis:{name:'مصر الجديدة',full:'فرع مصر الجديدة',en:'Heliopolis',img:'/branches-map/clinic-heliopolis.jpg',lat:30.091,lon:31.329,addr:'83 شارع الميرغني، مصر الجديدة، القاهرة'}};
-var wrap=document.getElementById('bmWrap'),stage=document.getElementById('bmStage'),glass=document.getElementById('bmGlass'),distances={},started=false;
-function place(){var sec=document.querySelector('section.dre7-branches-sec');if(sec&&sec.parentNode){sec.parentNode.insertBefore(wrap,sec.nextSibling);return true}return false}
+var wrap=document.getElementById('bmWrap'),stage=document.getElementById('bmStage'),glass=document.getElementById('bmGlass'),distances={},started=false,current=null;
+function place(){var sec=document.querySelector('section.dre7-branches-sec');if(sec&&sec.parentNode){sec.parentNode.insertBefore(wrap,sec);sec.remove();var n=0,guard=setInterval(function(){var s2=document.querySelector('section.dre7-branches-sec');if(s2)s2.remove();if(++n>20)clearInterval(guard)},500);return true}return false}
 if(!place()){var tries=0,iv=setInterval(function(){if(place()||++tries>40)clearInterval(iv)},250)}
-function openBranch(key){var b=branches[key];
+function openBranch(key){current=key;var b=branches[key];
 document.getElementById('bmBg').src=b.img;
 document.getElementById('bmName').textContent=b.name;
 document.getElementById('bmKicker').textContent=b.en.toUpperCase()+' · PYRAMIDA WELLNESS CLINIC';
@@ -1016,7 +1016,8 @@ document.getElementById('bmWa').href='https://wa.me/201210304060?text='+encodeUR
 wrap.querySelectorAll('[data-bm]').forEach(function(el){el.classList.toggle('active',el.dataset.bm===key)});
 glass.classList.remove('open');requestAnimationFrame(function(){requestAnimationFrame(function(){glass.classList.add('open')})});}
 wrap.querySelectorAll('[data-bm]').forEach(function(el){el.addEventListener('click',function(){openBranch(el.dataset.bm)})});
-document.getElementById('bmClose').addEventListener('click',function(){glass.classList.remove('open')});
+document.getElementById('bmClose').addEventListener('click',function(e){e.stopPropagation();glass.classList.remove('open')});
+stage.addEventListener('click',function(e){if(e.target.closest('.bm-pin')||e.target.closest('.bm-glass'))return;if(glass.classList.contains('open'))glass.classList.remove('open');else if(current)openBranch(current)});
 function start(){if(started)return;started=true;
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 ['pyramids','newcairo','heliopolis'].forEach(function(key,i){setTimeout(function(){stage.classList.add('reveal-'+key)},reduced?0:650+i*950)});
