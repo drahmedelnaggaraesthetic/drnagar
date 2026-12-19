@@ -9,6 +9,9 @@
      React keeps its own h1 children untouched (its flip re-render stays safe);
      we append one absolutely-positioned clone overlay and rebuild it on language flip. */
   const buildMask = (h) => {
+    /* 2026-12-19: headline clone disabled — its reveal stuck on the doctor's
+       iPhone (only «ع» showed). The real h1 paints directly. */
+    return;
     if (h.closest('.dre-mo-title')) return;
     const existing = h.querySelector(':scope > .dre-mo-title');
     /* Real title text, excluding any overlay clone (the clone doubles textContent). */

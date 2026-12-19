@@ -382,3 +382,9 @@ html body .dre7-cover .dre-mo-title .dre-mo-in{opacity:1;visibility:visible;tran
 /* 2026-12-19 stability audit: headline must paint even if motion/reveal
    layer never runs (opacity was 0 with motion.js blocked). */
 html body .dre7-cover .dre7-title{opacity:1!important;visibility:visible!important}
+
+/* 2026-12-19: real h1 paints, motion clone off (also inline in index.html). */
+html body .dre7-cover h1.dre7-title{opacity:1!important;visibility:visible!important;animation:none!important;color:#f7efe0!important}
+html body .dre7-cover h1.dre7-title>:not(.dre-mo-title){color:inherit!important;opacity:1!important;visibility:visible!important;animation:none!important;transform:none!important}
+html body .dre7-cover h1.dre7-title>em:not(.dre-mo-title){color:#e9cd8f!important}
+html body .dre7-cover .dre-mo-title{display:none!important}

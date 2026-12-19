@@ -17,7 +17,7 @@
     comp: 'Your smart companion · 0:20'
   };
   var AR = {
-    h1: 'يبدأ من فهم<br>الإجراء.',
+    h1: 'يبدأ من فهم الإجراء.',
     l1: 'قرار تجميلي واعٍ،', l2: 'يبدأ من فهم', l3: 'الإجراء.',
     lead: 'قارن التقنيات وافهم البدائل وحدودها، وحضّر أسئلتك قبل أن تقابل الطبيب.',
     ov: ['عيادات القاهرة', 'جراحة التجميل والإصلاح وتنسيق القوام'],
@@ -67,15 +67,16 @@
     try {
       var h1 = cover.querySelector('h1');
       if (h1) {
-        /* the app sets inline left/width on the source h1 to measure it, and paints the
-           visible copy through the aria-hidden layer; give the source a normal box and
-           keep it invisible so the layer is the only ink. */
+        /* the app sets inline left/width on the source h1 to measure it; give it a
+           normal box. The real h1 IS the visible headline (2026-12-19: the motion
+           clone stuck on the doctor's iPhone, only «ع» showed) — never paint it
+           transparent again. */
         if (h1.style.left || h1.style.width || h1.style.position) { h1.style.left = ''; h1.style.width = ''; h1.style.position = ''; }
-        if (h1.style.color !== 'transparent') h1.style.color = 'transparent';
+        if (h1.style.color === 'transparent') h1.style.color = '';
       }
       var em = cover.querySelector('h1 > em');
       if (em && em.innerHTML !== t.h1) em.innerHTML = t.h1;
-      if (em && em.style.color !== 'transparent') em.style.color = 'transparent';
+      if (em && em.style.color === 'transparent') em.style.color = '';
 
       var dup = cover.querySelector('h1 .dre-mo-title');
       if (dup) {
