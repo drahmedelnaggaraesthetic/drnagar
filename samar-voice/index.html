@@ -107,11 +107,19 @@ h1 b{color:#e9d5a8;font-weight:600}
 .sw{width:60px;height:36px}.sw i{width:26px;height:26px}.sw.on i{transform:translateX(-24px)}
 @media(prefers-reduced-motion:reduce){.talk.listening{animation:none}}
 #qa{display:none}
-</style><script>/* back-forward cache: a page Safari restores from its cache is reloaded once, so the visitor never gets an old DOM with the new assets. */
-(function(){try{addEventListener("pageshow",function(e){
-if(!e.persisted){try{sessionStorage.removeItem("dreBf")}catch(x){}return}
-try{if(sessionStorage.getItem("dreBf"))return;sessionStorage.setItem("dreBf","1")}catch(x){return}
-location.reload()})}catch(x){}})();</script></head><body>
+</style><script>/* back-forward cache: a page Safari restores from its cache is reloaded once, so
+   the visitor never gets an old DOM with the new assets. Covers both signals: the pageshow
+   persisted flag and a navigation entry of type back_forward. After the reload the type is
+   "reload", so this can never loop. */
+(function(){try{
+function navType(){try{var n=performance.getEntriesByType("navigation")[0];return n?n.type:""}catch(x){return""}}
+function once(){
+  try{if(sessionStorage.getItem("dreBf"))return;sessionStorage.setItem("dreBf","1")}catch(x){return}
+  location.reload()}
+addEventListener("pageshow",function(e){
+  if(e.persisted){once();return}
+  try{sessionStorage.removeItem("dreBf")}catch(x){}
+  if(navType()==="back_forward")once()})}catch(x){}})();</script></head><body>
 <div class="wrap">
   <div class="top"><a href="/">الرئيسية</a><button class="nightbtn" id="nightBtn" type="button">وضع الليل والهمس</button></div>
   <header class="hero">

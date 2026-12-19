@@ -19,11 +19,19 @@ h1{font-family:"Noto Naskh Arabic",serif;font-size:42px;line-height:1.2}
 .choices button.on{background:#c9a86a;color:#171208;border-color:#c9a86a;font-weight:700}
 .path{margin-top:18px;border-top:1px solid #2c2619}.row{display:flex;gap:14px;padding:14px 2px;border-bottom:1px solid #2c2619}
 .row b{color:#c9a86a;font-size:12px;font-weight:400;padding-top:4px}.row h3{font-size:16px;min-width:72px}.row p{color:#b8ab93;font-size:14px;line-height:1.9}
-</style><script>/* back-forward cache: a page Safari restores from its cache is reloaded once, so the visitor never gets an old DOM with the new assets. */
-(function(){try{addEventListener("pageshow",function(e){
-if(!e.persisted){try{sessionStorage.removeItem("dreBf")}catch(x){}return}
-try{if(sessionStorage.getItem("dreBf"))return;sessionStorage.setItem("dreBf","1")}catch(x){return}
-location.reload()})}catch(x){}})();</script></head><body>
+</style><script>/* back-forward cache: a page Safari restores from its cache is reloaded once, so
+   the visitor never gets an old DOM with the new assets. Covers both signals: the pageshow
+   persisted flag and a navigation entry of type back_forward. After the reload the type is
+   "reload", so this can never loop. */
+(function(){try{
+function navType(){try{var n=performance.getEntriesByType("navigation")[0];return n?n.type:""}catch(x){return""}}
+function once(){
+  try{if(sessionStorage.getItem("dreBf"))return;sessionStorage.setItem("dreBf","1")}catch(x){return}
+  location.reload()}
+addEventListener("pageshow",function(e){
+  if(e.persisted){once();return}
+  try{sessionStorage.removeItem("dreBf")}catch(x){}
+  if(navType()==="back_forward")once()})}catch(x){}})();</script></head><body>
 <div class="photo"><img src="team.webp" alt="الفريق الجراحي"></div>
 <main class="wrap"><div class="kicker">قرار واعٍ · حدود واضحة</div><h1>غرفة القرار</h1>
 <p class="sub">قرارك يُدرس مع فريقك الطبي، بهدوء، قبل أي خطوة. اختر ما يشغلك، وسنراجع معاً البدائل وحدودها.</p>

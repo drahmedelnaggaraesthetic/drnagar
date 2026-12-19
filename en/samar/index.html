@@ -6,8 +6,16 @@
 <meta http-equiv="refresh" content="0; url=/samar/">
 <script>location.replace('/samar/');</script>
 <style>html,body{background:#0a0805;color:#f5f1ea;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;display:grid;place-items:center;min-height:100vh}a{color:#d3af6d}</style>
-<script>/* back-forward cache: a page Safari restores from its cache is reloaded once, so the visitor never gets an old DOM with the new assets. */
-(function(){try{addEventListener("pageshow",function(e){
-if(!e.persisted){try{sessionStorage.removeItem("dreBf")}catch(x){}return}
-try{if(sessionStorage.getItem("dreBf"))return;sessionStorage.setItem("dreBf","1")}catch(x){return}
-location.reload()})}catch(x){}})();</script></head><body><p>Samar is available in Arabic. <a href="/samar/">Open Samar</a>.</p></body></html>
+<script>/* back-forward cache: a page Safari restores from its cache is reloaded once, so
+   the visitor never gets an old DOM with the new assets. Covers both signals: the pageshow
+   persisted flag and a navigation entry of type back_forward. After the reload the type is
+   "reload", so this can never loop. */
+(function(){try{
+function navType(){try{var n=performance.getEntriesByType("navigation")[0];return n?n.type:""}catch(x){return""}}
+function once(){
+  try{if(sessionStorage.getItem("dreBf"))return;sessionStorage.setItem("dreBf","1")}catch(x){return}
+  location.reload()}
+addEventListener("pageshow",function(e){
+  if(e.persisted){once();return}
+  try{sessionStorage.removeItem("dreBf")}catch(x){}
+  if(navType()==="back_forward")once()})}catch(x){}})();</script></head><body><p>Samar is available in Arabic. <a href="/samar/">Open Samar</a>.</p></body></html>

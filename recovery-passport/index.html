@@ -82,11 +82,19 @@ input[type=date]:focus{outline:none;border-color:#c9a86a;box-shadow:0 0 0 4px rg
 .pdot{width:8px;height:8px;flex:0 0 auto;border-radius:50%;background:#2ee06f;box-shadow:0 0 10px #2ee06f}
 .note{text-align:center;color:#7d7260;font-size:12px;line-height:1.95;margin-top:14px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style><script>/* back-forward cache: a page Safari restores from its cache is reloaded once, so the visitor never gets an old DOM with the new assets. */
-(function(){try{addEventListener("pageshow",function(e){
-if(!e.persisted){try{sessionStorage.removeItem("dreBf")}catch(x){}return}
-try{if(sessionStorage.getItem("dreBf"))return;sessionStorage.setItem("dreBf","1")}catch(x){return}
-location.reload()})}catch(x){}})();</script></head><body>
+</style><script>/* back-forward cache: a page Safari restores from its cache is reloaded once, so
+   the visitor never gets an old DOM with the new assets. Covers both signals: the pageshow
+   persisted flag and a navigation entry of type back_forward. After the reload the type is
+   "reload", so this can never loop. */
+(function(){try{
+function navType(){try{var n=performance.getEntriesByType("navigation")[0];return n?n.type:""}catch(x){return""}}
+function once(){
+  try{if(sessionStorage.getItem("dreBf"))return;sessionStorage.setItem("dreBf","1")}catch(x){return}
+  location.reload()}
+addEventListener("pageshow",function(e){
+  if(e.persisted){once();return}
+  try{sessionStorage.removeItem("dreBf")}catch(x){}
+  if(navType()==="back_forward")once()})}catch(x){}})();</script></head><body>
 <header class="hero"><div class="hero-in">
 <div class="top"><a href="/recovery/">صفحة التعافي</a><span class="sig">Ahmed Elnajar</span></div>
 <div class="sp"></div>
