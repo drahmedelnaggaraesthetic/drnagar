@@ -82,6 +82,11 @@ html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-
 .back:before{content:"→ ";color:var(--gold)}
 .summary{bottom:134px}.confirm{bottom:88px}
 @media (max-height:760px){.summary{bottom:98px}.confirm{bottom:64px}.back{bottom:10px;font-size:14.5px;padding:13px 14px;min-height:46px}}
+
+/* back control: من هنا مكتب سمر, integrated chic arrow, non-boxed */
+.back,#backBtn,.foot .go{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:#f7f0e1!important;display:inline-flex!important;align-items:center;gap:10px;font-size:16.5px;line-height:1;padding:14px 4px;min-height:50px;cursor:pointer;white-space:nowrap;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.back:before,#backBtn:before{content:none!important}
+.bk-arrow{flex:none;color:#dcbf8d;filter:drop-shadow(0 1px 6px rgba(0,0,0,.8))}
 </style></head><body>
 <div class="stage" id="stage">
  <div class="photo"></div><div class="dim"></div><div class="shadeR" id="shadeR"></div>
@@ -102,7 +107,7 @@ html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-
   <div class="times" id="times"></div>
   <div class="summary" id="summary"></div>
   <div class="confirm"><a id="wa" target="_blank" rel="noopener">تأكيد الحجز على واتساب</a></div>
-  <div class="back" id="backBtn">ارجعي لمكتب سمر</div>
+  <div class="back" id="backBtn"><svg class="bk-arrow" width="48" height="12" viewBox="0 0 48 12" aria-hidden="true"><path d="M1 6h44M39 1.5 45.5 6 39 10.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>من هنا مكتب سمر</span></div>
  </div>
  <div class="tapring" id="tapring"></div>
 </div>
@@ -341,4 +346,4 @@ else if(q.get('state')==='wheel'){
  $('cal').classList.add('on');$('cal').style.opacity=1;
  buildWheel();renderMeta();
 }
-</script><script src="../assets/swipe.js?v=20261219v"></script></body></html>
+</script><script src="../assets/swipe.js?v=20261219x"></script></body></html>

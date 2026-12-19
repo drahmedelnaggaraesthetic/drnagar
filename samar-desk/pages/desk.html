@@ -63,6 +63,11 @@ svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:12;overflow:vis
  .row{padding:8px 0}.foot{margin-top:14px;padding-top:11px}.bottom{padding-bottom:16px}
 }
 html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-text-size-adjust:100%}
+
+/* back control: من هنا مكتب سمر, integrated chic arrow, non-boxed */
+.back,#backBtn,.foot .go{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:#f7f0e1!important;display:inline-flex!important;align-items:center;gap:10px;font-size:16.5px;line-height:1;padding:14px 4px;min-height:50px;cursor:pointer;white-space:nowrap;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.back:before,#backBtn:before{content:none!important}
+.bk-arrow{flex:none;color:#dcbf8d;filter:drop-shadow(0 1px 6px rgba(0,0,0,.8))}
 </style></head><body>
 <div class="stage" id="stage"></div>
 <script>
@@ -98,7 +103,7 @@ ${items.map(i=>`<div class="item"><span class="n">${i.n}</span><b>${i.t}</b><spa
     <div class="row fade" data-at=".76"><span class="lbl">الطبيعي</span><span class="body">تورّم يزيد أول ٣ أيام، ويهدى من الخامس.</span></div>
     <div class="row fade" data-at=".83"><span class="lbl w">انتبهي</span><span class="body">حرارة، أو ألم بيزيد مش بيقلّ.</span></div>
   </div>
-  <div class="foot fade" data-at=".90"><span class="go">ارجعي لمكتب سمر</span><span class="src">المصدر ظاهر · المكتبة الطبية<br>فصل التعافي</span></div>
+  <div class="foot fade" data-at=".90"><span class="go"><svg class="bk-arrow" width="48" height="12" viewBox="0 0 48 12" aria-hidden="true"><path d="M1 6h44M39 1.5 45.5 6 39 10.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>من هنا مكتب سمر</span></span><span class="src">المصدر ظاهر · المكتبة الطبية<br>فصل التعافي</span></div>
 </div>`;
 const clamp=x=>Math.max(0,Math.min(1,x));
 const seg=(t,a,b)=>clamp((t-a)/(b-a));
@@ -137,4 +142,4 @@ render(0);
 const pages=['screen','calendar','notebook'];
 document.querySelectorAll('.item').forEach((el,i)=>{el.style.cursor='pointer';el.addEventListener('click',()=>parent.postMessage({type:'open',page:pages[i]},'*'))});
 document.getElementById('closeBtn').addEventListener('click',()=>parent.postMessage({type:'close'},'*'));
-</script><script src="../assets/swipe.js?v=20261219v"></script></body></html>
+</script><script src="../assets/swipe.js?v=20261219x"></script></body></html>
