@@ -74,6 +74,8 @@
   }
   function boot() { try { init(); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
-  new MutationObserver(function () { if (!document.querySelector('.dre7-msgrail')) boot(); })
+  /* 2026-12-20: debounce; this ran a document query on every mutation. */
+  var mq = 0;
+  new MutationObserver(function () { clearTimeout(mq); mq = setTimeout(function () { if (!document.querySelector('.dre7-msgrail')) boot(); }, 250); })
     .observe(document.documentElement, { childList: true, subtree: true });
 })();

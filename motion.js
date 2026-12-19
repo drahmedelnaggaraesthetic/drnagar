@@ -412,8 +412,8 @@
        same frame so nothing visibly pops; otherwise keep the debounce. */
     if (document.querySelector('.dre5') && (!document.querySelector('.dre-mo-mq') || !document.querySelector('.dre-mo-explore') || !document.querySelector('.drex-stats'))) { window.clearTimeout(t); boot(); return; }
     window.clearTimeout(t);
-    t = window.setTimeout(boot, 80);
-  }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+    t = window.setTimeout(boot, 240);
+  }).observe(document.getElementById('root') || document.documentElement, { childList: true, subtree: true });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

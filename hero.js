@@ -184,13 +184,16 @@
         if (recs[i].type === 'characterData' || recs[i].type === 'childList') { queue(); return; }
       }
     });
-    mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['data-sig', 'style', 'class', 'lang'] });
+    /* 2026-12-20: content only. Watching attributes meant every class or style change anywhere
+       (scroll header, reveal animations) re-ran apply(), which writes styles and fired the
+       observer again. */
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
     /* node-restoration net only, same shape as giftbox.js */
     setInterval(function () {
       var cover = document.querySelector('.dre7-cover');
       if (!cover) return;
       if (!cover.querySelector('.h7-quiet') || !cover.querySelector('.h7-l1') || !cover.querySelector('.h7-cairo')) apply();
-    }, 700);
+    }, 2500);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) { ensureCss(); apply(); } });
   }
 

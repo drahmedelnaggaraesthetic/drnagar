@@ -138,7 +138,10 @@
     document.querySelectorAll('.dre-stack').forEach(function (st) { if (isFace) arm(st); else disarm(st); });
   }
   new MutationObserver(sweep).observe(document.documentElement, { childList: true, subtree: true });
-  new MutationObserver(sweep).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  /* 2026-12-20: class changes are constant on scroll; sweep once per frame at most. */
+  var sq = 0;
+  new MutationObserver(function () { if (sq) return; sq = requestAnimationFrame(function () { sq = 0; sweep(); }); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   sweep();
 
   document.addEventListener('click', function (e) {

@@ -98,6 +98,9 @@
   }
   var q = 0;
   function sched() { if (q) return; q = requestAnimationFrame(function () { q = 0; scan(); }); }
-  new MutationObserver(sched).observe(document.documentElement, { childList: true, subtree: true });
+  /* 2026-12-20: one scan per quiet moment, not one per mutation. */
+  var dq = 0;
+  new MutationObserver(function () { clearTimeout(dq); dq = setTimeout(sched, 240); })
+    .observe(document.getElementById('root') || document.documentElement, { childList: true, subtree: true });
   scan();
 })();
