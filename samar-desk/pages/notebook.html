@@ -7,7 +7,7 @@
 @font-face{font-family:Ruqaa;src:url(../assets/ArefRuqaa-Regular.woff2) format("woff2");font-display:swap}
 @font-face{font-family:RuqaaB;src:url(../assets/ArefRuqaa-Bold.woff2) format("woff2");font-display:swap}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--gold:#dcbf8d;--ivory:#f7f0e1;--rail:1;--open:0;--title:0;--writein:0;--sig:0;--stamp:0}
+:root{--gold:#dcbf8d;--ivory:#f7f0e1;--ink:#21386b;--rail:1;--open:0;--date:0;--writein:0;--closing:0;--sig:0;--stamp:0}
 body{background:#04060a;font-family:KufiLight,sans-serif;color:var(--ivory);overflow:hidden}
 .stage{position:relative;width:min(100vw,430px);height:100dvh;margin:auto;overflow:hidden;background:#17100a}
 .photo{position:absolute;inset:0;background:url(../assets/samar-hero.webp) 18% 20%/cover}
@@ -43,22 +43,24 @@ body{background:#04060a;font-family:KufiLight,sans-serif;color:var(--ivory);over
 .paper>img.sheet{position:absolute;inset:0;width:100%;height:100%;display:block}
 .paper:after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.5;
  background:radial-gradient(90% 60% at 50% 38%,transparent 55%,rgba(120,85,40,.18)),repeating-linear-gradient(0deg,rgba(120,90,50,.025) 0 2px,transparent 2px 4px)}
-.dateline{position:absolute;top:25.2%;right:9%;font-family:Ruqaa;font-size:13.5px;color:#24386a;transform:rotate(-.8deg);opacity:var(--writein)}
-.closing{position:absolute;right:10%;bottom:20.5%;font-family:Ruqaa;font-size:21px;color:#24386a;
- transform:rotate(-1deg);opacity:var(--writein);z-index:5}
+.dateline{position:absolute;top:25.2%;right:9%;font-family:Ruqaa;font-size:14px;line-height:1.6;color:var(--ink);opacity:var(--date);
+ transform:rotate(-.8deg) translateX(calc((1 - var(--date))*10px));will-change:transform,opacity}
+.closing{position:absolute;right:10%;bottom:20.5%;font-family:Ruqaa;font-size:21px;line-height:37px;color:var(--ink);
+ transform:rotate(-1deg) translateY(calc((1 - var(--closing))*7px));opacity:var(--closing);z-index:5;will-change:transform,opacity}
 .title{position:absolute;top:39.5%;right:9%;left:22%;text-align:right;
- font-family:Ruqaa;font-size:clamp(25px,7.6vw,32px);line-height:1.9;color:#1c3263;
- transform:rotate(-.6deg);transform-origin:right center;
- clip-path:inset(-35% -4% -35% calc((1 - var(--title))*104%))}
+ font-family:Ruqaa;font-size:clamp(26px,7.6vw,31px);line-height:1.9;color:var(--ink);
+ transform:rotate(-.6deg);transform-origin:right center}
+.title .w{display:inline-block;will-change:transform,opacity,filter}
 .title .red{color:#b3231b}
-.writewrap{position:absolute;left:10%;right:10%;top:50.5%;opacity:var(--writein)}
+.writewrap{position:absolute;left:10%;right:10%;top:50.5%;opacity:var(--writein);
+ transform:translateY(calc((1 - var(--writein))*8px));will-change:transform,opacity}
 textarea{width:100%;border:0;outline:0;resize:none;background:transparent;
- font-family:Ruqaa;font-size:22px;line-height:37px;color:#24386a;caret-color:#b3231b;
+ font-family:Ruqaa;font-size:21.5px;line-height:37px;color:var(--ink);caret-color:#b3231b;
  height:111px;
  background-image:repeating-linear-gradient(180deg,transparent 0 36px,rgba(110,95,75,.26) 36px 37px)}
-textarea::placeholder{color:rgba(90,70,50,.48)}
+textarea::placeholder{color:rgba(90,70,50,.42)}
 .sigrow{position:absolute;left:6%;right:6%;bottom:12.8%;pointer-events:none;direction:ltr;display:flex;align-items:flex-end;gap:8px}
-.stamp{width:72px;height:72px;flex:none;transform:rotate(-9deg) scale(calc(1.65 - var(--stamp)*.65));opacity:var(--stamp);filter:contrast(1.05)}
+.stamp{width:72px;height:72px;flex:none;opacity:var(--stamp);filter:contrast(1.05);will-change:transform,opacity}
 .sigdraw{width:108px;opacity:.94;margin-bottom:6px;
  clip-path:inset(-30% calc((1 - var(--sig))*100%) -30% 0)}
 .send{position:absolute;left:0;right:0;bottom:30px;text-align:center;z-index:66}
@@ -86,7 +88,7 @@ textarea::placeholder{color:rgba(90,70,50,.48)}
   <div class="paper" id="paper">
    <img class="sheet" src="../assets/rx-sheet.webp" alt="">
    <div class="dateline" id="dateline"></div>
-   <div class="title">عزيزي دكتور <span class="red">أحمد…</span></div>
+   <div class="title"><span class="w">عزيزي</span> <span class="w">دكتور</span> <span class="w red">أحمد…</span></div>
    <div class="writewrap">
     <textarea id="msg" rows="3" placeholder="أنا بكتب لحضرتك عشان…"></textarea>
    </div>
@@ -117,16 +119,20 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),seg=(t,a,b)=>clamp((t-a)/(b-a),0,
  ease=p=>1-Math.pow(1-p,3),lerp=(a,b,p)=>a+(b-a)*p;
 const setVar=(k,v)=>root.setProperty(k,v);
 const demoText='أنا مترددة من زمان، ونفسي أطمن\nقبل ما أقرر…';
-/* title ink pacing: word by word with natural lifts between words */
-function titleP(t){
- if(t<2.2)return 0;
- if(t<3.2)return seg(t,2.2,3.2)*.34;
- if(t<3.45)return .34;
- if(t<4.45)return .34+seg(t,3.45,4.45)*.32;
- if(t<4.7)return .66;
- if(t<5.6)return .66+seg(t,4.7,5.6)*.34;
- return 1;
-}
+/* Writing choreography — one continuous timeline, real-time pacing.
+   Title: word-by-word ink reveal RTL, each word eased in proportion to
+   its length, with a pen-lift pause between words. Body: characters land
+   on a human cadence (slower after spaces/punctuation, a breath at the
+   line break). Everything else moves on transform/opacity only. */
+const easeIO=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;      /* easeInOutQuad */
+const easeOQ=p=>1-Math.pow(1-p,4);                       /* easeOutQuart */
+const titleWords=[...document.querySelectorAll('.title .w')];
+/* [start,end] per word — duration follows word length, lifts between */
+const wordTimes=[[2.45,3.25],[3.48,4.18],[4.42,5.12]];
+const charTimes=[];{let ct=5.95;for(const ch of demoText){
+  charTimes.push(ct);
+  ct+= ch==='\n'?.32 : '…،.'.includes(ch)?.22 : ch===' '?.11 : .048;}}
+const bodyEnd=charTimes[charTimes.length-1]+.1;
 window.__setT=function(t){
  const ring=document.getElementById('tapring'),item=document.getElementById('noteItem');
  const r=item.getBoundingClientRect(),sr=stage.getBoundingClientRect();
@@ -134,14 +140,28 @@ window.__setT=function(t){
  const rp=seg(t,.7,1.3);ring.style.opacity=rp>0&&rp<1?.95:0;
  ring.style.transform='scale('+(0.6+rp*0.9)+')';
  setVar('--rail',1-ease(seg(t,1.2,1.9)));
- setVar('--open',ease(seg(t,1.2,2.0)));
+ setVar('--open',easeOQ(seg(t,1.2,2.15)));
  book.classList.toggle('on',t>1.2);
- setVar('--title',titleP(t));
- setVar('--writein',ease(seg(t,5.8,6.4)));
- if(window.__demo)msg.value=demoText.slice(0,Math.round(seg(t,6.1,8.3)*demoText.length));
- setVar('--sig',ease(seg(t,8.6,9.7)));
- setVar('--stamp',ease(seg(t,9.85,10.3)));
- sendBtn.textContent=t>9.85?'ابعتّي جوابكِ واتساب':'اختمي جوابكِ وابعتّي واتساب';
+ setVar('--date',easeIO(seg(t,2.05,2.7)));
+ titleWords.forEach((w,i)=>{
+   const p=easeIO(seg(t,wordTimes[i][0],wordTimes[i][1]));
+   w.style.clipPath='inset(-35% -6% -35% '+((1-p)*112)+'%)';
+   w.style.opacity=p===0?0:1;
+   w.style.transform='translateY('+((1-p)*3).toFixed(2)+'px)';
+   w.style.filter=p>0&&p<1?'blur('+(0.55*(1-p)).toFixed(2)+'px)':'none';
+ });
+ setVar('--writein',easeIO(seg(t,5.25,5.95)));
+ if(window.__demo){
+   let n=0;while(n<charTimes.length&&charTimes[n]<=t)n++;
+   if(msg.value.length!==n)msg.value=demoText.slice(0,n);
+ }
+ setVar('--closing',easeIO(seg(t,bodyEnd+.25,bodyEnd+.85)));
+ setVar('--sig',easeIO(seg(t,9.8,10.8)));
+ const sp=seg(t,10.95,11.4),se=easeOQ(sp);
+ const stampEl=document.querySelector('.stamp');
+ stampEl.style.transform='rotate('+(-10.5+se*2.5).toFixed(2)+'deg) scale('+(1.6-se*.6+(sp>=1?0:Math.sin(sp*Math.PI)*-.035)).toFixed(3)+')';
+ setVar('--stamp',clamp(sp*1.6,0,1));
+ sendBtn.textContent=t>10.95?'ابعتّي جوابكِ واتساب':'اختمي جوابكِ وابعتّي واتساب';
 };
 let opened=false,stamped=false,raf=null;
 function playTimeline(from,to,dur,done){
@@ -151,33 +171,29 @@ function playTimeline(from,to,dur,done){
    if(p<1)raf=requestAnimationFrame(step);else done&&done();})(t0);
 }
 document.getElementById('noteItem').onclick=()=>{
- if(opened)return;opened=true;window.__demo=false;msg.value='';
- playTimeline(1.2,6.4,3400,()=>{setVar('--title',1);setVar('--writein',1);typeDemo();});
+ if(opened)return;opened=true;window.__demo=true;msg.value='';
+ playTimeline(1.2,bodyEnd+.9,(bodyEnd+.9-1.2)*1000);
 };
 document.getElementById('closeBtn').onclick=()=>parent.postMessage({type:'close'},'*');
 document.getElementById('back').onclick=()=>parent.postMessage({type:'back'},'*');
 sendBtn.onclick=()=>{
- if(!stamped){stamped=true;playTimeline(8.5,10.6,2100)}
+ if(!stamped){stamped=true;window.__demo=false;playTimeline(bodyEnd+.25,11.6,(11.6-bodyEnd-.25)*1000)}
  else{
   const text=encodeURIComponent('عزيزي دكتور أحمد…\n'+(msg.value||'')+'\nمع الشكر،');
   location.href='https://wa.me/201210304060?text='+text;
  }};
 try{document.getElementById('dateline').textContent=new Date().toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});}catch(e){}
-let typeTimer=null;
-function typeDemo(){clearInterval(typeTimer);let i=0;msg.value='';
- typeTimer=setInterval(()=>{i++;msg.value=demoText.slice(0,i);
-  if(i>=demoText.length)clearInterval(typeTimer);},34);}
-msg.addEventListener('input',()=>clearInterval(typeTimer));
+msg.addEventListener('input',()=>{window.__demo=false;});
 window.__demo=true;
 window.__setT(0);
-if(q.get('state')==='final')window.__setT(11);
-if(q.get('state')==='writing')window.__setT(4.0);
-if(q.get('state')==='open')window.__setT(6.4);
+if(q.get('state')==='final')window.__setT(11.6);
+if(q.get('state')==='writing')window.__setT(3.85);
+if(q.get('state')==='open')window.__setT(5.95);
 if(q.get('t'))window.__setT(parseFloat(q.get('t')));
 addEventListener('message',e=>{if(e.data&&e.data.type==='restart'){
-  opened=true;stamped=false;window.__demo=false;
+  opened=true;stamped=false;window.__demo=true;
   if(document.activeElement!==msg)msg.value='';
   sendBtn.textContent='اختمي جوابكِ وابعتّي واتساب';
-  playTimeline(1.2,6.4,3400,()=>{setVar('--title',1);setVar('--writein',1);typeDemo();});
+  playTimeline(1.2,bodyEnd+.9,(bodyEnd+.9-1.2)*1000);
 }});
-</script><script src="../assets/swipe.js?v=20261219j"></script></body></html>
+</script><script src="../assets/swipe.js?v=20261219k"></script></body></html>
