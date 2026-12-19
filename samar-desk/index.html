@@ -4,18 +4,18 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#070503;overflow:hidden}
-.stage{position:relative;width:min(100vw,430px);height:100dvh;margin:auto;overflow:hidden;background:#070503}
+.stage{position:relative;will-change:transform,opacity;width:min(100vw,430px);height:100dvh;margin:auto;overflow:hidden;background:#070503}
 .layer{position:absolute;inset:0;opacity:0;pointer-events:none;transform:scale(1.012) translateZ(0);
  transition:opacity .42s ease,transform .42s cubic-bezier(.22,.8,.24,1);will-change:opacity,transform}
 .layer.on{opacity:1;pointer-events:auto;transform:none}
 .layer iframe{width:100%;height:100%;border:0;display:block;background:#000}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<div class="stage">
- <div class="layer on" id="layer-desk"><iframe id="fr-desk" title="مكتب سمر" src="pages/desk.html?v=20261219e"></iframe></div>
- <div class="layer" id="layer-screen"><iframe id="fr-screen" title="شاشتها" src="pages/screen.html?v=20261219e"></iframe></div>
- <div class="layer" id="layer-calendar"><iframe id="fr-calendar" title="تقويمها" src="pages/calendar.html?v=20261219e"></iframe></div>
- <div class="layer" id="layer-notebook"><iframe id="fr-notebook" title="دفترها" src="pages/notebook.html?v=20261219e"></iframe></div>
+<div class="stage" id="stage">
+ <div class="layer on" id="layer-desk"><iframe id="fr-desk" title="مكتب سمر" src="pages/desk.html?v=20261219f"></iframe></div>
+ <div class="layer" id="layer-screen"><iframe id="fr-screen" title="شاشتها" src="pages/screen.html?v=20261219f"></iframe></div>
+ <div class="layer" id="layer-calendar"><iframe id="fr-calendar" title="تقويمها" src="pages/calendar.html?v=20261219f"></iframe></div>
+ <div class="layer" id="layer-notebook"><iframe id="fr-notebook" title="دفترها" src="pages/notebook.html?v=20261219f"></iframe></div>
 </div>
 <script>
 const layers={desk:'layer-desk',screen:'layer-screen',calendar:'layer-calendar',notebook:'layer-notebook'};
@@ -24,10 +24,31 @@ function show(name){
   const fr=document.getElementById('fr-'+name);
   if(fr&&fr.contentWindow)fr.contentWindow.postMessage({type:'restart'},'*');
 }
+const stage=document.getElementById('stage');
+function swipeReset(animate){
+  stage.style.transition=animate?'transform .38s cubic-bezier(.22,.8,.24,1),opacity .38s ease':'none';
+  stage.style.transform='';stage.style.opacity='';
+}
 addEventListener('message',e=>{
   const d=e.data||{};
   if(d.type==='open'&&layers[d.page])show(d.page);
   else if(d.type==='back')show('desk');
   else if(d.type==='close'&&parent!==window)parent.postMessage({type:'samar-desk-close'},'*');
+  else if(d.type==='swipe-move'){
+    stage.style.transition='none';
+    const dy=Math.max(0,d.dy||0),dx=Math.min(0,d.dx||0);
+    stage.style.transform=`translate3d(${dx*.85}px,${dy*.92}px,0) scale(${1-Math.min(.06,(dy-dx)/4200)})`;
+    stage.style.opacity=String(1-Math.min(.35,(dy-dx)/900));
+  }
+  else if(d.type==='swipe-end'){
+    const dy=d.dy||0,dx=d.dx||0;
+    if(dy>78||dx<-78||(d.vy||0)>.4||(d.vx||0)<-.4){
+      stage.style.transition='transform .34s cubic-bezier(.3,.7,.3,1),opacity .34s ease';
+      stage.style.transform=dx<-78&&dy<60?'translate3d(-105%,0,0)':'translate3d(0,105%,0)';
+      stage.style.opacity='0';
+      setTimeout(()=>{if(parent!==window)parent.postMessage({type:'samar-desk-close'},'*');
+        setTimeout(()=>{swipeReset(false);show('desk')},420);},300);
+    }else swipeReset(true);
+  }
 });
 </script></body></html>

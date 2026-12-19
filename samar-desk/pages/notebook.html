@@ -2,18 +2,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>دفترها — كتابة تلقائية على روشتة الدكتور</title>
 <style>
-@font-face{font-family:KufiLight;src:url(../assets/NotoKufiArabic-Light.ttf);font-weight:300}
-@font-face{font-family:KufiXLight;src:url(../assets/NotoKufiArabic-ExtraLight.ttf);font-weight:200}
-@font-face{font-family:Ruqaa;src:url(../assets/ArefRuqaa-Regular.ttf)}
-@font-face{font-family:RuqaaB;src:url(../assets/ArefRuqaa-Bold.ttf)}
+@font-face{font-family:KufiLight;src:url(../assets/NotoKufiArabic-Light.woff2) format("woff2");font-display:swap;font-weight:300}
+@font-face{font-family:KufiXLight;src:url(../assets/NotoKufiArabic-ExtraLight.woff2) format("woff2");font-display:swap;font-weight:200}
+@font-face{font-family:Ruqaa;src:url(../assets/ArefRuqaa-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:RuqaaB;src:url(../assets/ArefRuqaa-Bold.woff2) format("woff2");font-display:swap}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--gold:#dcbf8d;--ivory:#f7f0e1;--rail:1;--open:0;--title:0;--writein:0;--sig:0;--stamp:0}
 body{background:#04060a;font-family:KufiLight,sans-serif;color:var(--ivory);overflow:hidden}
 .stage{position:relative;width:min(100vw,430px);height:100dvh;margin:auto;overflow:hidden;background:#17100a}
-.photo{position:absolute;inset:0;background:url(../assets/samar-hero.jpg) 18% 20%/cover}
+.photo{position:absolute;inset:0;background:url(../assets/samar-hero.webp) 18% 20%/cover}
 .dim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,10,.60),transparent 18%,transparent 34%,rgba(3,5,8,.88) 68%,rgba(2,4,7,.99) 92%)}
 .shadeR{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,4,2,.05) 22%,rgba(7,5,2,.86) 64%,rgba(7,5,2,.97));opacity:var(--rail)}
-.chrome{position:absolute;top:0;left:0;right:0;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;z-index:60;font-size:13px;opacity:var(--rail);pointer-events:none}
+.chrome{position:absolute;top:0;left:0;right:0;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;z-index:60;font-size:13px;pointer-events:none}
 .chrome b{font-weight:300;font-size:17px}
 .chrome span{border-bottom:1px solid rgba(220,191,141,.55);padding-bottom:3px}
 .rail{position:absolute;top:100px;bottom:150px;right:0;width:196px;z-index:20;padding:0 38px 0 14px;display:flex;flex-direction:column;opacity:var(--rail)}
@@ -64,7 +64,7 @@ textarea::placeholder{color:rgba(90,70,50,.48)}
 </style></head><body>
 <div class="stage" id="stage">
  <div class="photo"></div><div class="dim"></div><div class="shadeR"></div>
- <div class="chrome"><b>مكتب سمر</b><span>كمّلي تصفحك ✕</span></div>
+ <div class="chrome"><b style="visibility:hidden">مكتب سمر</b><span id="closeBtn" style="cursor:pointer;pointer-events:auto">اسحبي ✕</span></div>
  <div class="rail"><div class="spine"></div>
   <div class="presence"><div class="online"><span class="dotlive"></span>سمر على مكتبها</div></div>
   <div class="item"><span class="n">01</span><b>شاشتها</b><span class="s">اسأليها وترد بمصدر</span></div>
@@ -74,7 +74,7 @@ textarea::placeholder{color:rgba(90,70,50,.48)}
  <div class="lower"><div class="hello">أهلاً بيكِ، أنا <em>سمر</em></div></div>
  <div class="book" id="book">
   <div class="paper" id="paper">
-   <img class="sheet" src="../assets/rx-sheet.jpg" alt="">
+   <img class="sheet" src="../assets/rx-sheet.webp" alt="">
    <div class="title">اكتبي قلقكِ <span class="red">بهدوء…</span></div>
    <div class="writewrap">
     <textarea id="msg" rows="3" placeholder="أنا قلقانة من…"></textarea>
@@ -85,9 +85,9 @@ textarea::placeholder{color:rgba(90,70,50,.48)}
      <circle cx="60" cy="60" r="33" fill="none" stroke="#1d4e9e" stroke-width="1.2" opacity=".8"/>
      <text x="60" y="30" text-anchor="middle" font-size="11" fill="#1d4e9e" font-family="KufiLight">د. أحمد النجار</text>
      <text x="60" y="98" text-anchor="middle" font-size="8.5" fill="#1d4e9e" font-family="KufiLight">جراحة التجميل وتنسيق القوام</text>
-     <image href="../assets/signature-blue.png" x="30" y="48" width="60" opacity=".9"/>
+     <image href="../assets/signature-blue.webp" x="30" y="48" width="60" opacity=".9"/>
     </svg>
-    <img class="sigdraw" src="../assets/signature-blue.png" alt="">
+    <img class="sigdraw" src="../assets/signature-blue.webp" alt="">
    </div>
   </div>
   <div class="back" id="back">ارجعي لمكتب سمر</div>
@@ -142,6 +142,7 @@ document.getElementById('noteItem').onclick=()=>{
  if(opened)return;opened=true;window.__demo=false;msg.value='';
  playTimeline(1.2,6.4,3400,()=>{setVar('--title',1);setVar('--writein',1);});
 };
+document.getElementById('closeBtn').onclick=()=>parent.postMessage({type:'close'},'*');
 document.getElementById('back').onclick=()=>parent.postMessage({type:'back'},'*');
 sendBtn.onclick=()=>{
  if(!stamped){stamped=true;playTimeline(8.5,10.6,2100)}
@@ -160,4 +161,4 @@ addEventListener('message',e=>{if(e.data&&e.data.type==='restart'){
   sendBtn.textContent='اختمي وابعتّي واتساب';
   playTimeline(1.2,6.4,3400,()=>{setVar('--title',1);setVar('--writein',1);});
 }});
-</script></body></html>
+</script><script src="../assets/swipe.js?v=20261219f"></script></body></html>

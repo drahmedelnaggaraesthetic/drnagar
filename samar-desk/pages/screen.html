@@ -2,15 +2,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شاشتها — فونت البنود المصحح</title>
 <style>
-@font-face{font-family:AmiriB;src:url(../assets/amiri-bold.ttf)}
-@font-face{font-family:KufiLight;src:url(../assets/NotoKufiArabic-Light.ttf);font-weight:300}
-@font-face{font-family:KufiXLight;src:url(../assets/NotoKufiArabic-ExtraLight.ttf);font-weight:200}
+@font-face{font-family:AmiriB;src:url(../assets/amiri-bold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:KufiLight;src:url(../assets/NotoKufiArabic-Light.woff2) format("woff2");font-display:swap;font-weight:300}
+@font-face{font-family:KufiXLight;src:url(../assets/NotoKufiArabic-ExtraLight.woff2) format("woff2");font-display:swap;font-weight:200}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--gold:#dcbf8d;--ivory:#f7f0e1;--warm:#eebd9f}
 body{background:#04060a;font-family:KufiLight,sans-serif;color:var(--ivory);overflow:hidden}
 .stage{position:relative;width:min(100vw,430px);height:100dvh;margin:auto;overflow:hidden;background:#000}
 .scene{position:absolute;inset:0;transform-origin:32% 40%}
-.photo{position:absolute;inset:0;background:url(../assets/samar-hero.jpg) 18% 20%/cover}
+.photo{position:absolute;inset:0;background:url(../assets/samar-hero.webp) 18% 20%/cover}
 .dim{position:absolute;inset:0;background:radial-gradient(90% 62% at 32% 40%,transparent 30%,rgba(3,5,9,.5) 78%),linear-gradient(180deg,rgba(4,6,10,.6),transparent 24%,transparent 46%,rgba(3,5,8,.72) 68%,rgba(2,4,7,.97) 88%)}
 .shadeR{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,4,2,.10) 26%,rgba(7,5,2,.86) 66%,rgba(7,5,2,.97)),linear-gradient(180deg,rgba(5,3,1,.66),transparent 17%,transparent 62%,rgba(6,4,2,.96) 94%)}
 svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:12;overflow:visible}
@@ -63,7 +63,9 @@ svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:12;overflow:vis
  .row{padding:8px 0}.foot{margin-top:14px;padding-top:11px}.bottom{padding-bottom:16px}
 }
 
-.panel{max-height:52dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
+.panel{max-height:67dvh;display:flex;flex-direction:column}
+#ansBox{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none;min-height:0}
+#ansBox::-webkit-scrollbar{display:none}
 .panel::-webkit-scrollbar{display:none}
 .askrow{display:flex;gap:10px;align-items:center;margin-top:14px;border-top:1px solid rgba(220,191,141,.3);padding-top:14px}
 .askrow input{flex:1;min-width:0;background:rgba(247,240,225,.06);border:1px solid rgba(220,191,141,.35);border-radius:999px;
@@ -71,9 +73,11 @@ svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:12;overflow:vis
 .askrow input::placeholder{color:rgba(247,240,225,.45)}
 .askrow button{flex:none;background:linear-gradient(180deg,#e6c98c,#c39a55);color:#241a0c;border:0;border-radius:999px;
  font-family:KufiLight,sans-serif;font-size:15px;padding:12px 20px;cursor:pointer;min-height:46px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin-top:12px;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none}
 .chip{background:rgba(247,240,225,.05);border:1px solid rgba(220,191,141,.35);color:#e9dcbf;border-radius:999px;
- font-family:KufiLight,sans-serif;font-size:13px;padding:9px 14px;cursor:pointer;min-height:40px}
+ font-family:KufiLight,sans-serif;font-size:13px;padding:7px 14px;cursor:pointer;min-height:36px}
 .ans{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s cubic-bezier(.22,.8,.24,1)}
 .ans.show{opacity:1;transform:none}
 .ans .body{font-size:15.5px}
@@ -100,7 +104,7 @@ ${pts.map((p,i)=>{const[x,y]=P(p[0],p[1]);return `<circle class="star ${i%2?'coo
 <circle class="halo" id="halo" cx="${46*3.93}" cy="${34*8.52}" r="17"/>
 </svg>
 <div class="glass"><div class="refl" id="refl">التورّم ده طبيعي؟</div></div></div>
-<div class="chrome"><b>مكتب سمر</b><span id="closeBtn" style="cursor:pointer">كمّلي تصفحك ✕</span></div>
+<div class="chrome"><b>مكتب سمر</b><span id="closeBtn" style="cursor:pointer">اسحبي ✕</span></div>
 <div class="rail" id="rail"><div class="spine"></div>
 <div class="presence"><div class="online"><span class="dotlive"></span>سمر على مكتبها</div><small>اكتبي سؤالك، وهي ترد عليكِ</small></div>
 ${items.map(i=>`<div class="item"><span class="n">${i.n}</span><b>${i.t}</b><span class="s">${i.s}</span></div>`).join('')}
@@ -162,7 +166,7 @@ document.getElementById('backBtn').addEventListener('click',()=>parent.postMessa
 document.getElementById('closeBtn').addEventListener('click',()=>parent.postMessage({type:'close'},'*'));
 
 </script>
-<script src="../assets/qa-data.js?v=20261219e"></script>
+<script src="../assets/qa-data.js?v=20261219f"></script>
 <script>
 (function(){
 const norm=x=>(x||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').trim();
@@ -180,7 +184,7 @@ function ask(q){q=(q||'').trim();if(!q)return;const n=norm(q);
  let best=null,bs=0;(window.SAMAR_QA||[]).forEach(e=>{let sc=0;e.k.forEach(k=>{if(n.includes(norm(k)))sc+=norm(k).length});if(sc>bs){bs=sc;best=e}});
  if(best&&bs>=3){
   show('<div class="q">'+esc(best.t)+'</div><p class="body" style="margin-top:10px">'+best.b+'</p><div class="rows">'
-   +row('الطبيعي',best.n)+row('انتبهي',best.w,'w')+row('تواصلي','مع العيادة لو '+best.c)
+   +row('الطبيعي',best.n)+row('انتبهي',best.w,'w')+row('تواصلي',best.c)
    +'</div><div class="foot"><span class="src">المصدر: مكتبة د. أحمد النجار · <a target="_top" href="'+best.s[1]+'">'+best.s[0]+' ↗</a></span></div>'
    +'<div class="chips">'+best.f.map(f=>'<button type="button" class="chip" data-q="'+esc(f)+'">'+esc(f)+'</button>').join('')+'</div>');
  }else{
@@ -197,4 +201,4 @@ const chips=document.getElementById('chips');
  b.onclick=()=>{input.value=q;ask(q)};chips.appendChild(b)});
 ask('هو التورم ده طبيعي؟');
 })();
-</script></body></html>
+</script><script src="../assets/swipe.js?v=20261219f"></script></body></html>

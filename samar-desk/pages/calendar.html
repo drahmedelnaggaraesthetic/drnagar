@@ -2,14 +2,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>تقويمها — قوس يفتح عجلة</title>
 <style>
-@font-face{font-family:AmiriB;src:url(../assets/amiri-bold.ttf)}
-@font-face{font-family:KufiLight;src:url(../assets/NotoKufiArabic-Light.ttf);font-weight:300}
-@font-face{font-family:KufiXLight;src:url(../assets/NotoKufiArabic-ExtraLight.ttf);font-weight:200}
+@font-face{font-family:AmiriB;src:url(../assets/amiri-bold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:KufiLight;src:url(../assets/NotoKufiArabic-Light.woff2) format("woff2");font-display:swap;font-weight:300}
+@font-face{font-family:KufiXLight;src:url(../assets/NotoKufiArabic-ExtraLight.woff2) format("woff2");font-display:swap;font-weight:200}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--gold:#dcbf8d;--ivory:#f7f0e1;--rail:1;--p:0}
 body{background:#04060a;font-family:KufiLight,sans-serif;color:var(--ivory);overflow:hidden}
 .stage{position:relative;width:min(100vw,430px);height:100dvh;margin:auto;overflow:hidden;background:#000}
-.photo{position:absolute;inset:0;background:url(../assets/samar-hero.jpg) 18% 20%/cover;transform:scale(calc(1 + .05*var(--p)));transform-origin:60% 48%}
+.photo{position:absolute;inset:0;background:url(../assets/samar-hero.webp) 18% 20%/cover;transform:scale(calc(1 + .05*var(--p)));transform-origin:60% 48%}
 .dim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,10,.60),transparent 18%,transparent 34%,rgba(3,5,8,.88) 68%,rgba(2,4,7,.99) 92%)}
 .shadeR{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,4,2,.05) 22%,rgba(7,5,2,.86) 64%,rgba(7,5,2,.97));opacity:var(--rail)}
 .chrome{position:absolute;top:0;left:0;right:0;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;z-index:60;font-size:13px}
@@ -76,7 +76,7 @@ body{background:#04060a;font-family:KufiLight,sans-serif;color:var(--ivory);over
 </style></head><body>
 <div class="stage" id="stage">
  <div class="photo"></div><div class="dim"></div><div class="shadeR" id="shadeR"></div>
- <div class="chrome"><b>مكتب سمر</b><span id="closeBtn" style="cursor:pointer">كمّلي تصفحك ✕</span></div>
+ <div class="chrome"><b>مكتب سمر</b><span id="closeBtn" style="cursor:pointer">اسحبي ✕</span></div>
  <div class="rail" id="rail"><div class="spine"></div>
   <div class="presence"><div class="online"><span class="dotlive"></span>سمر على مكتبها</div></div>
   <div class="item"><span class="n">01</span><b>شاشتها</b><span class="s">اسألي عن قلقِك</span></div>
@@ -332,4 +332,4 @@ else if(q.get('state')==='wheel'){
  $('cal').classList.add('on');$('cal').style.opacity=1;
  buildWheel();renderMeta();
 }
-</script></body></html>
+</script><script src="../assets/swipe.js?v=20261219f"></script></body></html>
