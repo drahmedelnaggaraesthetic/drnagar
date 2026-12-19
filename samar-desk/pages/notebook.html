@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>دفترها — كتابة تلقائية على روشتة الدكتور</title>
+<title>دفترها — رسالة للدكتور على روشتته</title>
 <style>
 @font-face{font-family:KufiLight;src:url(../assets/NotoKufiArabic-Light.woff2) format("woff2");font-display:swap;font-weight:300}
 @font-face{font-family:KufiXLight;src:url(../assets/NotoKufiArabic-ExtraLight.woff2) format("woff2");font-display:swap;font-weight:200}
@@ -30,7 +30,11 @@ body{background:#04060a;font-family:KufiLight,sans-serif;color:var(--ivory);over
 .hello{font-size:28px;font-weight:300;line-height:1.5}.hello em{font-style:normal;color:#e8cd97}
 .tapring{position:absolute;width:54px;height:54px;margin:-27px;border:1.5px solid rgba(232,205,151,.95);border-radius:50%;z-index:70;opacity:0;pointer-events:none}
 .book{position:absolute;inset:0;z-index:40;opacity:var(--open);pointer-events:none;
- background:radial-gradient(120% 75% at 50% 0%,#4a3220 0%,#2a1c0f 48%,#160e06 100%)}
+ background:
+  radial-gradient(90% 46% at 50% 6%,rgba(255,214,150,.20),transparent 62%),
+  radial-gradient(130% 90% at 50% 42%,transparent 52%,rgba(0,0,0,.55) 100%),
+  repeating-linear-gradient(93deg,rgba(255,220,170,.012) 0 2px,transparent 2px 44px),
+  linear-gradient(180deg,#4d3319 0%,#33200f 42%,#1d1207 78%,#120a04 100%)}
 .book.on{pointer-events:auto}
 .back{position:absolute;top:14px;right:20px;z-index:65;font-size:13px;color:#e3cda0;cursor:pointer;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .paper{position:absolute;left:16px;right:16px;top:47%;aspect-ratio:1478/2109;border-radius:6px;overflow:hidden;
@@ -39,28 +43,28 @@ body{background:#04060a;font-family:KufiLight,sans-serif;color:var(--ivory);over
 .paper>img.sheet{position:absolute;inset:0;width:100%;height:100%;display:block}
 .paper:after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.5;
  background:radial-gradient(90% 60% at 50% 38%,transparent 55%,rgba(120,85,40,.18)),repeating-linear-gradient(0deg,rgba(120,90,50,.025) 0 2px,transparent 2px 4px)}
-.dateline{position:absolute;top:34.5%;left:9%;font-family:Ruqaa;font-size:15px;color:#24386a;transform:rotate(-.8deg);opacity:var(--writein)}
-.starters{position:absolute;left:10%;right:10%;top:66%;display:flex;gap:14px;flex-wrap:wrap;opacity:var(--writein);z-index:5}
-.starters span{font-family:Ruqaa;font-size:16px;color:rgba(36,56,106,.55);border-bottom:1px dotted rgba(36,56,106,.4);cursor:pointer;padding-bottom:1px}
-.book{background:radial-gradient(120% 75% at 50% 0%,#54381f 0%,#2e1f10 48%,#150d05 100%)}
-.title{position:absolute;top:40.5%;right:9%;left:16%;text-align:right;
- font-family:Ruqaa;font-size:clamp(24px,7.4vw,31px);line-height:1.9;color:#1c3263;
+.dateline{position:absolute;top:25.2%;right:9%;font-family:Ruqaa;font-size:13.5px;color:#24386a;transform:rotate(-.8deg);opacity:var(--writein)}
+.closing{position:absolute;right:10%;bottom:20.5%;font-family:Ruqaa;font-size:21px;color:#24386a;
+ transform:rotate(-1deg);opacity:var(--writein);z-index:5}
+.title{position:absolute;top:39.5%;right:9%;left:22%;text-align:right;
+ font-family:Ruqaa;font-size:clamp(25px,7.6vw,32px);line-height:1.9;color:#1c3263;
  transform:rotate(-.6deg);transform-origin:right center;
  clip-path:inset(-35% -4% -35% calc((1 - var(--title))*104%))}
 .title .red{color:#b3231b}
-.writewrap{position:absolute;left:10%;right:10%;top:52.5%;opacity:var(--writein)}
+.writewrap{position:absolute;left:10%;right:10%;top:50.5%;opacity:var(--writein)}
 textarea{width:100%;border:0;outline:0;resize:none;background:transparent;
  font-family:Ruqaa;font-size:22px;line-height:37px;color:#24386a;caret-color:#b3231b;
- height:74px;
+ height:111px;
  background-image:repeating-linear-gradient(180deg,transparent 0 36px,rgba(110,95,75,.26) 36px 37px)}
 textarea::placeholder{color:rgba(90,70,50,.48)}
-.sigrow{position:absolute;left:6%;right:6%;bottom:13.5%;pointer-events:none;direction:ltr;display:flex;align-items:flex-end;gap:8px}
+.sigrow{position:absolute;left:6%;right:6%;bottom:12.8%;pointer-events:none;direction:ltr;display:flex;align-items:flex-end;gap:8px}
 .stamp{width:72px;height:72px;flex:none;transform:rotate(-9deg) scale(calc(1.65 - var(--stamp)*.65));opacity:var(--stamp);filter:contrast(1.05)}
 .sigdraw{width:108px;opacity:.94;margin-bottom:6px;
  clip-path:inset(-30% calc((1 - var(--sig))*100%) -30% 0)}
 .send{position:absolute;left:0;right:0;bottom:30px;text-align:center;z-index:66}
 .send a{color:#f0dfba;font-size:16px;text-decoration:none;border-bottom:1px solid var(--gold);
  padding-bottom:4px;cursor:pointer;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+@media (max-height:520px){.paper{top:45%;left:34px;right:34px}.send{bottom:6px}}
 @media (max-height:740px){
  .rail{top:78px}.send{bottom:12px}.back{top:10px}
  textarea{height:66px;font-size:20px;line-height:33px;
@@ -75,18 +79,18 @@ textarea::placeholder{color:rgba(90,70,50,.48)}
   <div class="presence"><div class="online"><span class="dotlive"></span>سمر على مكتبها</div></div>
   <div class="item"><span class="n">01</span><b>شاشتها</b><span class="s">اسأليها وترد بمصدر</span></div>
   <div class="item"><span class="n">02</span><b>تقويمها</b><span class="s">أقرب موعد في فرعك</span></div>
-  <div class="item" id="noteItem"><span class="n">03</span><b>دفترها</b><span class="s">سيبي رسالتك على روشتته</span></div>
+  <div class="item" id="noteItem"><span class="n">03</span><b>دفترها</b><span class="s">اكتبي جوابك على روشتته</span></div>
  </div>
  <div class="lower"><div class="hello">أهلاً بيكِ، أنا <em>سمر</em></div></div>
  <div class="book" id="book">
   <div class="paper" id="paper">
    <img class="sheet" src="../assets/rx-sheet.webp" alt="">
    <div class="dateline" id="dateline"></div>
-   <div class="title">اكتبي قلقكِ <span class="red">بهدوء…</span></div>
+   <div class="title">عزيزي دكتور <span class="red">أحمد…</span></div>
    <div class="writewrap">
-    <textarea id="msg" rows="3" placeholder="أنا قلقانة من…"></textarea>
+    <textarea id="msg" rows="3" placeholder="أنا بكتب لحضرتك عشان…"></textarea>
    </div>
-   <div class="starters" id="starters"><span>أنا قلقانة من…</span><span>عاوزة أعرف…</span><span>إمتى أقدر…</span></div>
+   <div class="closing">مع الشكر،</div>
    <div class="sigrow">
     <svg class="stamp" viewBox="0 0 120 120">
      <circle cx="60" cy="60" r="56" fill="none" stroke="#1d4e9e" stroke-width="2.4" opacity=".85"/>
@@ -99,7 +103,7 @@ textarea::placeholder{color:rgba(90,70,50,.48)}
    </div>
   </div>
   <div class="back" id="back">ارجعي لمكتب سمر</div>
-  <div class="send"><a id="sendBtn">اختمي وابعتّي واتساب</a></div>
+  <div class="send"><a id="sendBtn">اختمي جوابكِ وابعتّي واتساب</a></div>
  </div>
  <div class="tapring" id="tapring"></div>
 </div>
@@ -112,7 +116,7 @@ const root=document.documentElement.style;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),seg=(t,a,b)=>clamp((t-a)/(b-a),0,1),
  ease=p=>1-Math.pow(1-p,3),lerp=(a,b,p)=>a+(b-a)*p;
 const setVar=(k,v)=>root.setProperty(k,v);
-const demoText='أنا قلقانة من التورم بعد العملية،\nوعاوزة أعرف إمتى يهدى…';
+const demoText='أنا مترددة من زمان، ونفسي أطمن\nقبل ما أقرر…';
 /* title ink pacing: word by word with natural lifts between words */
 function titleP(t){
  if(t<2.2)return 0;
@@ -137,7 +141,7 @@ window.__setT=function(t){
  if(window.__demo)msg.value=demoText.slice(0,Math.round(seg(t,6.1,8.3)*demoText.length));
  setVar('--sig',ease(seg(t,8.6,9.7)));
  setVar('--stamp',ease(seg(t,9.85,10.3)));
- sendBtn.textContent=t>9.85?'ابعتّي على واتساب':'اختمي وابعتّي واتساب';
+ sendBtn.textContent=t>9.85?'ابعتّي جوابكِ واتساب':'اختمي جوابكِ وابعتّي واتساب';
 };
 let opened=false,stamped=false,raf=null;
 function playTimeline(from,to,dur,done){
@@ -155,11 +159,10 @@ document.getElementById('back').onclick=()=>parent.postMessage({type:'back'},'*'
 sendBtn.onclick=()=>{
  if(!stamped){stamped=true;playTimeline(8.5,10.6,2100)}
  else{
-  const text=encodeURIComponent('أهلاً، أنا كتبت رسالتي على روشتة الدكتور:\n'+(msg.value||''));
+  const text=encodeURIComponent('عزيزي دكتور أحمد…\n'+(msg.value||'')+'\nمع الشكر،');
   location.href='https://wa.me/201210304060?text='+text;
  }};
 try{document.getElementById('dateline').textContent=new Date().toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});}catch(e){}
-document.querySelectorAll('#starters span').forEach(el=>el.onclick=()=>{msg.value=el.textContent.replace('…',' ');msg.focus();});
 let typeTimer=null;
 function typeDemo(){clearInterval(typeTimer);let i=0;msg.value='';
  typeTimer=setInterval(()=>{i++;msg.value=demoText.slice(0,i);
@@ -170,10 +173,11 @@ window.__setT(0);
 if(q.get('state')==='final')window.__setT(11);
 if(q.get('state')==='writing')window.__setT(4.0);
 if(q.get('state')==='open')window.__setT(6.4);
+if(q.get('t'))window.__setT(parseFloat(q.get('t')));
 addEventListener('message',e=>{if(e.data&&e.data.type==='restart'){
   opened=true;stamped=false;window.__demo=false;
   if(document.activeElement!==msg)msg.value='';
-  sendBtn.textContent='اختمي وابعتّي واتساب';
+  sendBtn.textContent='اختمي جوابكِ وابعتّي واتساب';
   playTimeline(1.2,6.4,3400,()=>{setVar('--title',1);setVar('--writein',1);typeDemo();});
 }});
-</script><script src="../assets/swipe.js?v=20261219h"></script></body></html>
+</script><script src="../assets/swipe.js?v=20261219i"></script></body></html>
