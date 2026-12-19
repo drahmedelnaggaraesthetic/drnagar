@@ -15,11 +15,11 @@ body{background:#04060a;font-family:KufiLight,sans-serif;color:var(--ivory);over
 .shadeR{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,4,2,.10) 26%,rgba(7,5,2,.86) 66%,rgba(7,5,2,.97)),linear-gradient(180deg,rgba(5,3,1,.66),transparent 17%,transparent 62%,rgba(6,4,2,.96) 94%)}
 svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:12;overflow:visible}
 .thread{fill:none;stroke:rgba(207,230,247,.4);stroke-width:1}
-.star{fill:#fff3d6;filter:drop-shadow(0 0 6px rgba(255,224,160,.95))}
-.star.cool{fill:#e8f4ff;filter:drop-shadow(0 0 6px rgba(160,205,245,.9))}
+.star{fill:#fff3d6}
+.star.cool{fill:#e8f4ff}
 .halo{fill:none;stroke:rgba(220,191,141,.65);stroke-width:1}
 .glass{position:absolute;inset:0;z-index:14;clip-path:polygon(1.3% 28.6%,60.8% 26.9%,60.8% 50.4%,1.3% 52.6%);background:linear-gradient(112deg,rgba(210,232,250,.05),rgba(210,232,250,.01) 45%,rgba(170,205,240,.04) 82%)}
-.refl{position:absolute;left:2%;width:57%;top:39%;text-align:center;font-family:AmiriB;font-size:24px;line-height:1.5;color:rgba(240,248,255,.62);transform:rotate(-1.4deg);filter:blur(.45px);text-shadow:0 0 18px rgba(200,228,255,.55);opacity:0}
+.refl{position:absolute;left:2%;width:57%;top:39%;text-align:center;font-family:AmiriB;font-size:24px;line-height:1.5;color:rgba(240,248,255,.62);transform:rotate(-1.4deg);text-shadow:0 0 18px rgba(200,228,255,.55);opacity:0}
 .chrome{position:absolute;top:0;left:0;right:0;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;z-index:40;font-weight:300;font-size:13px}
 .chrome b{font-family:AmiriB;font-size:19px;font-weight:400}
 .chrome span{opacity:.92;border-bottom:1px solid rgba(220,191,141,.55);padding-bottom:3px}
@@ -53,7 +53,7 @@ svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:12;overflow:vis
 .rows{margin-top:16px}
 .row{display:flex;gap:18px;align-items:baseline;padding:11px 0}
 .row+.row{border-top:1px solid rgba(247,240,225,.13)}
-.row .lbl{width:52px;flex:none;padding-top:3px}
+.row .lbl{width:64px;flex:none;padding-top:3px}
 @media (max-height:730px){
  .rail{top:84px;bottom:118px}.presence{padding-bottom:8px}.presence small{display:none}
  .item{padding:6px 0 5px}.item:before{top:24px}.item b{font-size:21px;margin-top:3px}
@@ -62,6 +62,22 @@ svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:12;overflow:vis
  .q{font-size:26px}.body{font-size:14.5px;line-height:1.75}
  .row{padding:8px 0}.foot{margin-top:14px;padding-top:11px}.bottom{padding-bottom:16px}
 }
+
+.panel{max-height:52dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
+.panel::-webkit-scrollbar{display:none}
+.askrow{display:flex;gap:10px;align-items:center;margin-top:14px;border-top:1px solid rgba(220,191,141,.3);padding-top:14px}
+.askrow input{flex:1;min-width:0;background:rgba(247,240,225,.06);border:1px solid rgba(220,191,141,.35);border-radius:999px;
+ color:var(--ivory);font-family:KufiLight,sans-serif;font-size:15px;padding:12px 18px;outline:none}
+.askrow input::placeholder{color:rgba(247,240,225,.45)}
+.askrow button{flex:none;background:linear-gradient(180deg,#e6c98c,#c39a55);color:#241a0c;border:0;border-radius:999px;
+ font-family:KufiLight,sans-serif;font-size:15px;padding:12px 20px;cursor:pointer;min-height:46px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:rgba(247,240,225,.05);border:1px solid rgba(220,191,141,.35);color:#e9dcbf;border-radius:999px;
+ font-family:KufiLight,sans-serif;font-size:13px;padding:9px 14px;cursor:pointer;min-height:40px}
+.ans{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s cubic-bezier(.22,.8,.24,1)}
+.ans.show{opacity:1;transform:none}
+.ans .body{font-size:15.5px}
+.src a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(220,191,141,.7)}
 </style></head><body>
 <div class="stage" id="stage"></div>
 <script>
@@ -91,14 +107,12 @@ ${items.map(i=>`<div class="item"><span class="n">${i.n}</span><b>${i.t}</b><spa
 </div>
 <div class="tapring" id="tapring"></div>
 <div class="lower" id="lower"><div class="hello">أهلاً بيكِ،<br><em>أنا سمر.</em></div><p class="voice">أنا اللي بردّ عليكِ من العيادة. دوسي على الحاجة اللي محتاجاها على مكتبي نفسه.</p></div>
-<div class="bottom">
-  <div class="q fade" data-at=".68">التورّم ده <em>طبيعي؟</em></div>
-  <div class="rows">
-    <div class="row fade" data-at=".76"><span class="lbl">الطبيعي</span><span class="body">تورّم يزيد أول ٣ أيام، ويهدى من الخامس.</span></div>
-    <div class="row fade" data-at=".83"><span class="lbl w">انتبهي</span><span class="body">حرارة، أو ألم بيزيد مش بيقلّ.</span></div>
-  </div>
-  <div class="foot fade" data-at=".90"><span class="go" id="backBtn">ارجعي لمكتب سمر</span><span class="src">المصدر ظاهر · المكتبة الطبية<br><a href="/samar-voice/" target="_top" style="color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(220,191,141,.7)">اسألي سؤالك بنفسك ↗</a></span></div>
-</div>`;
+<div class="bottom"><div class="panel" id="panel">
+  <div id="ansBox"></div>
+  <div class="askrow fade" data-at=".90"><input id="qInput" type="text" placeholder="اكتبي قلقِك هنا…" autocomplete="off"><button id="askBtn" type="button">اسألي</button></div>
+  <div class="chips fade" data-at=".94" id="chips"></div>
+  <div class="foot"><span class="go" id="backBtn">ارجعي لمكتب سمر</span><span class="src">المصدر ظاهر · المكتبة الطبية</span></div>
+</div></div>`;
 const clamp=x=>Math.max(0,Math.min(1,x));
 const seg=(t,a,b)=>clamp((t-a)/(b-a));
 const ease=x=>1-Math.pow(1-x,3);
@@ -115,7 +129,6 @@ function render(t){
  const push=ease(seg(t,.21,.58));
  document.getElementById('scene').style.transform=`scale(${1+push*.09})`;
  const ph=document.getElementById('photo');
- ph.style.filter=`brightness(${.94-push*.44}) saturate(${.96-push*.31})`;
  const th=document.getElementById('thread');
  const L=th.getTotalLength();
  th.style.strokeDasharray=L;
@@ -134,13 +147,54 @@ function render(t){
 }
 if(tParam!==null){render(parseFloat(tParam));}
 else{
- const t0=performance.now(),DUR=8000;
+ let rafId=null;const DUR=2600;let t0=performance.now();
  (function tick(now){
    const t=clamp((now-t0)/DUR);
    render(t);
-   if(t<1)requestAnimationFrame(tick);
+   if(t<1)rafId=requestAnimationFrame(tick);
  })(t0);
+ addEventListener('message',e=>{if(e.data&&e.data.type==='restart'){
+   cancelAnimationFrame(rafId);t0=performance.now();
+   (function tick(now){const t=clamp((now-t0)/DUR);render(t);
+     if(t<1)rafId=requestAnimationFrame(tick);})(t0);}});
 }
 document.getElementById('backBtn').addEventListener('click',()=>parent.postMessage({type:'back'},'*'));
 document.getElementById('closeBtn').addEventListener('click',()=>parent.postMessage({type:'close'},'*'));
+
+</script>
+<script src="../assets/qa-data.js?v=20261219e"></script>
+<script>
+(function(){
+const norm=x=>(x||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').trim();
+const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const box=document.getElementById('ansBox'),input=document.getElementById('qInput'),panel=document.getElementById('panel');
+function row(lbl,txt,cls){return '<div class="row"><span class="lbl '+(cls||'')+'">'+lbl+'</span><span class="body">'+txt+'</span></div>'}
+function show(html){box.innerHTML='<div class="ans" id="ans">'+html+'</div>';
+ requestAnimationFrame(()=>{document.getElementById('ans').classList.add('show');panel.scrollTop=0;});}
+function ask(q){q=(q||'').trim();if(!q)return;const n=norm(q);
+ if((window.SAMAR_DANGER||[]).some(d=>n.includes(norm(d)))){
+  show('<div class="q">دي علامة ما تستناش <em>إجابة عامة</em></div><div class="rows">'
+   +row('تواصلي الآن','كلمي العيادة فورًا ووصفي العرض وتوقيته وإجراءك، أو اطلبي رعاية عاجلة لو الأعراض شديدة أو بتزيد.','w')
+   +'</div><div class="foot"><a class="go" target="_top" href="https://wa.me/201210304060?text='+encodeURIComponent('أهلًا، عندي عرض قلقني: '+q)+'">أرسلي للعيادة على واتساب ↗</a></div>');
+  return;}
+ let best=null,bs=0;(window.SAMAR_QA||[]).forEach(e=>{let sc=0;e.k.forEach(k=>{if(n.includes(norm(k)))sc+=norm(k).length});if(sc>bs){bs=sc;best=e}});
+ if(best&&bs>=3){
+  show('<div class="q">'+esc(best.t)+'</div><p class="body" style="margin-top:10px">'+best.b+'</p><div class="rows">'
+   +row('الطبيعي',best.n)+row('انتبهي',best.w,'w')+row('تواصلي','مع العيادة لو '+best.c)
+   +'</div><div class="foot"><span class="src">المصدر: مكتبة د. أحمد النجار · <a target="_top" href="'+best.s[1]+'">'+best.s[0]+' ↗</a></span></div>'
+   +'<div class="chips">'+best.f.map(f=>'<button type="button" class="chip" data-q="'+esc(f)+'">'+esc(f)+'</button>').join('')+'</div>');
+ }else{
+  show('<div class="q">السؤال ده محتاج <em>العيادة</em></div><div class="rows">'
+   +row('بصدق','سمر ما لقيتش إجابة موثوقة من المكتبة لسؤالك، ومش هتخمّن.')
+   +'</div><div class="foot"><a class="go" target="_top" href="https://wa.me/201210304060?text='+encodeURIComponent('أهلًا، سؤالي: '+q)+'">ابعتِي سؤالك للعيادة على واتساب ↗</a></div>');
+ }
+ box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{input.value=b.dataset.q;ask(b.dataset.q)});
+}
+document.getElementById('askBtn').onclick=()=>ask(input.value);
+input.addEventListener('keydown',e=>{if(e.key==='Enter')ask(input.value)});
+const chips=document.getElementById('chips');
+(window.SAMAR_SUGG||[]).forEach(q=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=q;
+ b.onclick=()=>{input.value=q;ask(q)};chips.appendChild(b)});
+ask('هو التورم ده طبيعي؟');
+})();
 </script></body></html>

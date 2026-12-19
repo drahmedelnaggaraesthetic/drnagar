@@ -757,9 +757,9 @@
   function close() {
     document.documentElement.classList.remove('dre-desk-open');
     if (overlay) overlay.classList.remove('on');
-    setTimeout(function () { if (frame) frame.removeAttribute('src'); }, 550);
+    /* keep the desk alive in memory: reopening is instant, no reload */
   }
-  function open() {
+  function ensure() {
     if (!overlay) {
       overlay = document.createElement('div');
       overlay.className = 'dre-desk-overlay';
@@ -769,8 +769,11 @@
       frame.title = 'مكتب سمر';
       overlay.appendChild(frame);
       document.body.appendChild(overlay);
+      frame.src = '/samar-desk/index.html?v=20261219e';
     }
-    frame.src = '/samar-desk/index.html?v=20261219d.' + (++seq);
+  }
+  function open() {
+    ensure();
     document.documentElement.classList.add('dre-desk-open');
     requestAnimationFrame(function () { overlay.classList.add('on'); });
   }
@@ -781,7 +784,11 @@
     b.type = 'button';
     b.setAttribute('aria-label', 'افتحي مكتب سمر');
     b.addEventListener('click', open);
+    b.addEventListener('pointerdown', ensure, { passive: true });
     document.body.appendChild(b);
+    /* preload the whole desk once the page is idle, so the first tap is instant */
+    var idle = window.requestIdleCallback || function (f) { setTimeout(f, 1200); };
+    idle(function () { setTimeout(ensure, 400); });
   }
   addEventListener('message', function (e) {
     if (e.data && e.data.type === 'samar-desk-close') close();

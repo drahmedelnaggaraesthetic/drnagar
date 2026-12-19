@@ -30,12 +30,12 @@ body{background:#04060a;font-family:KufiLight,sans-serif;color:var(--ivory);over
 .hello{font-size:28px;font-weight:300;line-height:1.5}.hello em{font-style:normal;color:#e8cd97}
 .tapring{position:absolute;width:54px;height:54px;margin:-27px;border:1.5px solid rgba(232,205,151,.95);border-radius:50%;z-index:70;opacity:0;pointer-events:none}
 .book{position:absolute;inset:0;z-index:40;opacity:var(--open);pointer-events:none;
- background:radial-gradient(130% 80% at 80% 0%,#3a2817 0%,#211609 46%,#120b05 100%)}
+ background:radial-gradient(120% 75% at 50% 0%,#4a3220 0%,#2a1c0f 48%,#160e06 100%)}
 .book.on{pointer-events:auto}
 .back{position:absolute;top:14px;right:20px;z-index:65;font-size:13px;color:#e3cda0;cursor:pointer;text-shadow:0 1px 8px rgba(0,0,0,.8)}
-.paper{position:absolute;left:0;right:0;top:50%;aspect-ratio:1478/2109;
- transform:translateY(-50%) translateY(calc((1 - var(--open))*46px)) scale(calc(.965 + var(--open)*.035));
- box-shadow:0 34px 70px rgba(0,0,0,.72)}
+.paper{position:absolute;left:16px;right:16px;top:47%;aspect-ratio:1478/2109;border-radius:6px;overflow:hidden;
+ transform:translateY(-50%) translateY(calc((1 - var(--open))*34px)) scale(calc(.97 + var(--open)*.03));
+ box-shadow:0 24px 54px rgba(0,0,0,.6),0 0 0 1px rgba(220,191,141,.25)}
 .paper>img.sheet{position:absolute;inset:0;width:100%;height:100%;display:block}
 .title{position:absolute;top:40.5%;right:9%;left:16%;text-align:right;
  font-family:Ruqaa;font-size:clamp(24px,7.4vw,31px);line-height:1.9;color:#1c3263;
@@ -126,9 +126,7 @@ window.__setT=function(t){
  book.classList.toggle('on',t>1.2);
  setVar('--title',titleP(t));
  setVar('--writein',ease(seg(t,5.8,6.4)));
- const tp=seg(t,6.1,8.3);
- if(document.activeElement!==msg||window.__demo)
-   msg.value=demoText.slice(0,Math.round(tp*demoText.length));
+ if(window.__demo)msg.value=demoText.slice(0,Math.round(seg(t,6.1,8.3)*demoText.length));
  setVar('--sig',ease(seg(t,8.6,9.7)));
  setVar('--stamp',ease(seg(t,9.85,10.3)));
  sendBtn.textContent=t>9.85?'ابعتّي على واتساب':'اختمي وابعتّي واتساب';
@@ -142,7 +140,7 @@ function playTimeline(from,to,dur,done){
 }
 document.getElementById('noteItem').onclick=()=>{
  if(opened)return;opened=true;window.__demo=false;msg.value='';
- playTimeline(1.2,6.4,5200,()=>msg.focus({preventScroll:true}));
+ playTimeline(1.2,6.4,3400,()=>{setVar('--title',1);setVar('--writein',1);});
 };
 document.getElementById('back').onclick=()=>parent.postMessage({type:'back'},'*');
 sendBtn.onclick=()=>{
@@ -156,5 +154,10 @@ window.__setT(0);
 if(q.get('state')==='final')window.__setT(11);
 if(q.get('state')==='writing')window.__setT(4.0);
 if(q.get('state')==='open')window.__setT(6.4);
-setTimeout(()=>document.getElementById('noteItem').click(),380);
+addEventListener('message',e=>{if(e.data&&e.data.type==='restart'){
+  opened=true;stamped=false;window.__demo=false;
+  if(document.activeElement!==msg)msg.value='';
+  sendBtn.textContent='اختمي وابعتّي واتساب';
+  playTimeline(1.2,6.4,3400,()=>{setVar('--title',1);setVar('--writein',1);});
+}});
 </script></body></html>
