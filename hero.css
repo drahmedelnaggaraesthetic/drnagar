@@ -117,6 +117,7 @@ html body .dre-wafab{position:fixed;right:auto!important;bottom:auto!important;z
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06);text-decoration:none;font-size:0}
 html body .dre-wafab svg{width:16px;height:16px;flex:0 0 auto;color:#e3cf9f}
 html body .dre-wafab span{font:500 13px/1 'KMR5','GT America',sans-serif;color:#efe6d6}
+html body .dre-wafab>span{display:inline!important}
 html body #smr-vn{position:fixed;z-index:60;width:208px;height:49px;
   display:flex!important;flex-direction:row!important;direction:rtl;
   align-items:center;justify-content:space-between;padding:0 14px;box-sizing:border-box;
@@ -354,3 +355,6 @@ html[lang^="en"] body .dre7-cover .h7-cairo{font-family:'HeroKMR','GT America',s
 html[lang^="en"] body .dre7-cover .h7-scroll{font-family:'HeroKMR5','GT America',sans-serif}
 html[lang^="en"] body #h7-dock .h7-comp .lb{font-family:'HeroKMR','GT America',sans-serif}
 html[lang^="en"] body .dre7-cover .dre-wafab span{font-family:'HeroKMR5','GT America',sans-serif}
+
+/* Footer social links + disclaimer removed at the doctor's request (2026-12-19) */
+.dre5-social,.dre-clinical-note{display:none!important}

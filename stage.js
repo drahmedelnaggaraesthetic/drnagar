@@ -89,8 +89,9 @@
     const cover = document.querySelector('section.dre7-cover');
     const contact = document.querySelector('.dre5-contact');
     if (!cover || !contact) { sec && sec.isConnected && sec.remove(); glow.style.opacity = 0; return; }
-    if (!sec) { sec = document.createElement('section'); sec.className = 'dre-sg'; sec.id = 'dre-numbers'; build(reduce); if (!reduce) arm(); }
-    if (!sec.isConnected || sec.nextElementSibling !== contact) contact.parentNode.insertBefore(sec, contact);
+    /* Numbers section removed at the doctor's request (2026-12-19): it crowded
+       the page. Only the stage glow remains. */
+    if (sec && sec.isConnected) sec.remove();
     if (!glow.isConnected) document.body.appendChild(glow);
   };
 

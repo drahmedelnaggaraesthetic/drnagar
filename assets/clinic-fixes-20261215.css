@@ -155,8 +155,8 @@ html[dir="ltr"] .cfx-hint, html[dir="ltr"] .cfx-err { text-align: left; }
 a.cfx-tel { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; white-space: nowrap; }
 
 .cfx-consent { margin: 2px 0 0; font-size: 11.5px; line-height: 1.7; color: #6f6450; }
-/* the floating bubble and the mini strip step out of the way while scrolling down */
-html.cfx-scroll-down .dre-wafab { opacity: 0; transform: translateY(14px); pointer-events: none; }
+/* the mini strip steps out of the way while scrolling down; the WhatsApp
+   bubble stays visible at all times (doctor asked for it back, 2026-12-19) */
 html.cfx-scroll-down .smr-ln { transform: translateY(120%); opacity: 0; }
 .dre-wafab, .smr-ln { transition: opacity .22s ease, transform .26s ease; }
 /* link to the 2027 card from the symbols page, which has no site navigation */
