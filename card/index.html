@@ -76,14 +76,17 @@ addEventListener("pageshow",function(e){
   function go(){
     if(!isHome()) return;
     if(document.getElementById('h7-shell')) return;
-    if(/[?&]h7home=1/.test(location.search)) return;
     var en=document.documentElement.lang==='en'||/^\/en(\/|$)/.test(location.pathname);
-    try{ location.replace((en?'/en/':'/')+'?h7home=1'+location.hash); }catch(e){ location.replace(en?'/en/':'/'); }
+    var home=(en?'/en/':'/');
+    if(/[?&]h7home=1/.test(location.search)){
+      if(!window.__h7retry){ window.__h7retry=1; try{ location.replace(home+location.hash); }catch(e){ location.reload(); } }
+      return;
+    }
+    try{ location.replace(home+'?h7home=1'+location.hash); }catch(e){ location.reload(); }
   }
   try{
     ['pushState','replaceState'].forEach(function(k){
-      var orig=history[k];
-      if(typeof orig!=='function') return;
+      var orig=history[k]; if(typeof orig!=='function') return;
       history[k]=function(){ var r=orig.apply(this,arguments); setTimeout(go,0); return r; };
     });
   }catch(e){}
