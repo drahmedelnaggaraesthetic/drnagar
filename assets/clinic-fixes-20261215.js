@@ -1089,6 +1089,32 @@
     b.addEventListener('click', open);
     b.addEventListener('pointerdown', ensure, { passive: true });
     document.body.appendChild(b);
+    /* 2026-12-20: the button must never cover hero text (it used to sit on the
+       CAIRO · EST. CLINICS line on short screens). It hides while they overlap. */
+    function fabClearOfHero() {
+      var est = null;
+      var cover = document.querySelector('.dre7-cover');
+      if (cover) {
+        var all = cover.querySelectorAll('*');
+        for (var i = 0; i < all.length; i++) {
+          if (!est && all[i].children.length === 0 && /CAIRO/.test(all[i].textContent || '')) est = all[i];
+        }
+      }
+      if (!est) { b.classList.remove('dre-fab-hide'); return; }
+      var a = b.getBoundingClientRect(), c = est.getBoundingClientRect();
+      var hit = !(a.right < c.left || a.left > c.right || a.bottom < c.top || a.top > c.bottom);
+      if (hit) b.classList.add('dre-fab-hide'); else b.classList.remove('dre-fab-hide');
+    }
+    var fabQueued = false;
+    function fabTick() {
+      if (fabQueued) return;
+      fabQueued = true;
+      requestAnimationFrame(function () { fabQueued = false; fabClearOfHero(); });
+    }
+    addEventListener('scroll', fabTick, { passive: true });
+    addEventListener('resize', fabTick);
+    setTimeout(fabClearOfHero, 600);
+    setTimeout(fabClearOfHero, 2000);
     /* 2026-12-20 scroll-stop fix: the hidden 4s preload of the desk iframe froze the main
        thread for ~2.7s about six seconds after load, while the visitor was only scrolling.
        The iframe now starts loading on pointerdown of the button, before the tap completes. */
