@@ -785,8 +785,37 @@
   /* 2026-12-20: the hero title must never depend on the motion layer. This belt removes any
      mo-src state, drops a motion clone and restores the authored colours, on every load,
      on bfcache restore and on every route change. */
+  var AUTHORED_TITLE = null;
+  try { AUTHORED_TITLE = sessionStorage.getItem('dreAuthoredTitle'); } catch (e) {}
   function cleanHeroTitle() {
     var hs = document.querySelectorAll('.dre7-cover h1.dre7-title');
+    /* the app rebuilds the title on a back navigation and drops the <br> inside <em>, which
+       turns three authored lines into two. The authored markup is remembered on first paint
+       and put back whenever the line count changes. */
+    for (var a = 0; a < hs.length; a++) {
+      var hh = hs[a];
+      var brs = hh.querySelectorAll('br').length;
+      if (!AUTHORED_TITLE && brs >= 2) {
+        AUTHORED_TITLE = hh.innerHTML;
+        try { sessionStorage.setItem('dreAuthoredTitle', AUTHORED_TITLE); } catch (e) {}
+      } else if (AUTHORED_TITLE && brs < 2) {
+        hh.innerHTML = AUTHORED_TITLE;
+      }
+    }
+    /* the cover photo is revealed by an animation that does not replay after a back
+       navigation; without this the wall shows instead of his photo. */
+    var cover = document.querySelector('.dre7-cover');
+    if (cover) {
+      var imgs = cover.querySelectorAll('img');
+      for (var m = 0; m < imgs.length; m++) {
+        var im = imgs[m];
+        var ics = getComputedStyle(im);
+        if (ics.visibility === 'hidden' || parseFloat(ics.opacity) < 0.9) {
+          im.style.setProperty('visibility', 'visible', 'important');
+          im.style.setProperty('opacity', '1', 'important');
+        }
+      }
+    }
     for (var i = 0; i < hs.length; i++) {
       var h = hs[i];
       if (h.classList.contains('mo-src')) h.classList.remove('mo-src');
