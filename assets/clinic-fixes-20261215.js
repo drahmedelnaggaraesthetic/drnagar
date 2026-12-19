@@ -262,6 +262,41 @@
     });
   }
 
+/* 2026-12-20: only animate what is on screen.
+  /* Marquee, shimmer, glow and pulse animations keep the compositor busy on every frame even
+     when their section is far off screen, which is what makes the page feel sticky on a phone.
+     One observer pauses them off screen and resumes them on the way back. */
+  (function quietOffscreen() {
+    if (!('IntersectionObserver' in window) || !document.body) return;
+    var targets = [];
+    function collect() {
+      targets = [];
+      var sel = '.dre5-mq-track,.dre-mo-shine,.dre-rail-track,.dre7-cases-grid,.drex-stats,.dre5-ba,.bm-stage,.dre7-endolift-media,.dre7-testimonial';
+      document.querySelectorAll(sel).forEach(function (el) {
+        if (el.dataset.cfxQuiet) return;
+        el.dataset.cfxQuiet = '1';
+        targets.push(el);
+        io.observe(el);
+      });
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var on = e.isIntersecting;
+        e.target.style.animationPlayState = on ? '' : 'paused';
+        Array.prototype.forEach.call(e.target.querySelectorAll('*'), function (k) {
+          k.style.animationPlayState = on ? '' : 'paused';
+        });
+        Array.prototype.forEach.call(e.target.querySelectorAll('video'), function (v) {
+          if (on) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else { try { v.pause(); } catch (x) {} }
+        });
+      });
+    }, { rootMargin: '180px 0px' });
+    collect();
+    var t = 0;
+    new MutationObserver(function () { clearTimeout(t); t = setTimeout(collect, 400); })
+      .observe(document.getElementById('root') || document.body, { childList: true, subtree: true });
+  })();
+
   // Standalone pages (/card/, /symbols/, /samar/, /christmas/) have no site footer:
   // give them the same booking route instead of leaving a page with no way to book.
   /* 2026-12-20: this fallback belongs to pages that have no site footer. On the app routes it
