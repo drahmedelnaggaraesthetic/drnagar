@@ -562,6 +562,9 @@ html[lang^="en"] #h7-shell .dre7-title{color:#f8f2e6!important}
 </style><div id="h7-shell" aria-hidden="true"><section class="dre7-cover" id="top"><div class="dre7-cover-wall" aria-hidden="true"><img loading="eager" fetchpriority="high" src="/assets/QFEI37A2.webp" alt="" loading="eager" style="visibility: visible !important; opacity: 1 !important;"></div><div class="dre7-cover-inner"><div class="dre5-reveal " style="animation-delay: 0ms;"><span class="dre7-overline"><span class="h7-l1"><b class="dre7-disc" aria-hidden="true"></b>عيادات القاهرة</span><span class="h7-l2">جراحة التجميل والإصلاح وتنسيق القوام</span></span></div><div class="dre5-reveal " style="animation-delay: 90ms;"><h1 class="dre7-title" style="-webkit-text-fill-color: currentcolor !important; opacity: 1 !important;">قرار تجميلي واعٍ،<br><em style="">يبدأ من فهم<br>الإجراء.</em></h1></div><div class="dre5-reveal " style="animation-delay: 180ms;"><p class="dre7-lead">قارن التقنيات وافهم البدائل وحدودها، وحضّر أسئلتك قبل أن تقابل الطبيب.</p></div><div class="dre5-reveal dre5-hero-ctas" style="animation-delay: 250ms;"><a class="dre5-btn dre5-btn-gold" href="/consultation/" data-discover="true"><span>رتّب استشارتك الأونلاين</span><b aria-hidden="true">↗</b></a><a class="dre5-btn dre5-btn-line" href="#journeys"><span>ابدأ من حالتك</span></a></div><div class="dre5-reveal " style="animation-delay: 320ms;"></div></div><div class="dre5-reveal " style="animation-delay: 200ms;"><figure class="dre7-cover-figure"><div class="dre7-cover-frame"><img loading="eager" fetchpriority="high" src="/assets/JGDZ6EXT.webp" alt="د. أحمد النجار بالبالطو الأبيض أمام علم مصر، الصورة الرسمية للبوابة" loading="eager" style="visibility: visible !important; opacity: 1 !important;"><div id="smr-vn"><div class="rw"><a class="av" href="/samar/" aria-label="افتح محادثة سمر"><img loading="eager" fetchpriority="high" src="/samar/samar.png" alt=""></a><button type="button" class="bub" aria-label="اسمع سمر"><span class="p"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path class="ic" d="M8 5v14l11-7z" fill="#141a24"></path></svg></span><span class="w" aria-hidden="true"><i style="height:45%"></i><i style="height:75%"></i><i style="height:100%"></i><i style="height:60%"></i><i style="height:85%"></i><i style="height:50%"></i><i style="height:95%"></i><i style="height:65%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:60%"></i></span><span class="d">0:20</span></button></div><a class="lb" href="/samar/">مرافقتك الذكية · 0:20</a></div></div><figcaption><span>د. أحمد النجار · جراح التجميل والإصلاح</span><a href="#journeys">استكشف الرحلات ↓</a></figcaption></figure></div><div class="h7-cairo">CAIRO · EST. CLINICS</div><div class="h7-rule"></div><div class="h7-dia"></div><div class="h7-quiet"><svg width="9" height="8" viewBox="0 0 12 10" fill="none" stroke="#a3947b" stroke-width="1.5"><path d="M1 5l3.5 3.5L11 1.5"></path></svg><span>بدون مشاركة أي بيانات</span></div><div class="h7-scroll"><i></i><span>مرر</span></div></section></div><script id="h7-shell-js">(function(){
   var s = document.getElementById('h7-shell');
   if (!s) return;
+  /* the shell only leaves when the app's own cover is complete on this device: title readable,
+     figure photo loaded, the CAIRO line present and the main CTA painted ink. If any of those
+     is missing - which is what Safari did - the complete hero stays up. */
   function painted(){
     var c = document.querySelector('#root .dre7-cover');
     if (!c) return false;
@@ -572,6 +575,12 @@ html[lang^="en"] #h7-shell .dre7-title{color:#f8f2e6!important}
     if (cs.webkitTextFillColor === 'rgba(0, 0, 0, 0)' || cs.webkitTextFillColor === 'transparent') return false;
     var im = c.querySelector('.dre7-cover-figure img') || c.querySelector('img');
     if (!im || !im.complete || !(im.naturalWidth > 0)) return false;
+    if (!c.querySelector('.h7-cairo')) return false;
+    var cta = c.querySelector('.dre5-btn-gold');
+    if (cta) {
+      var bg = getComputedStyle(cta).backgroundColor || '';
+      if (/255,\s*255,\s*255|253,\s*234,\s*173|233,\s*205,\s*143/.test(bg)) return false;  /* still gold */
+    }
     return c.getBoundingClientRect().height >= 200;
   }
   var n = 0;
