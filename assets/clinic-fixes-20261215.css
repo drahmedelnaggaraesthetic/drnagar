@@ -26,6 +26,9 @@ html body .gb-veil:not(.gb-show) { pointer-events: none !important; }
 .dre-wafab > span { display: none !important; }
 .dre-wafab > svg { width: 22px !important; height: 22px !important; }
 html.dre-typing .dre-wafab { opacity: 0; transform: translateY(10px) scale(.9); pointer-events: none; }
+/* floating WhatsApp must stay visible on every viewport height (2026-12-19) */
+.dre-wafab { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+html.dre-typing .dre-wafab { opacity: 0 !important; pointer-events: none !important; }
 
 /* Nothing may end up underneath the floating bubble. */
 body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; }

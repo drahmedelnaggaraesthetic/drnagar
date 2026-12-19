@@ -166,8 +166,8 @@ html[lang^="en"] body .dre7-cover .dre5-btn-gold.dre5-btn-gold span{flex:1;font:
 html[lang^="en"] body .dre7-cover .dre5-btn-gold b{width:30px;height:28px;font-size:13px;margin-left:0}
 html[lang^="en"] body .dre7-cover .dre5-btn-line.dre5-btn-line{left:19px;top:594px;width:355px;height:48px;padding:0 24px}
 html[lang^="en"] body .dre7-cover .dre5-btn-line span{font:500 14.28px/1 'HeroKMR5','GT America',sans-serif;color:#efe6d6}
-html[lang^="en"] body .dre-wafab{left:20px!important;top:753px!important;width:143px!important;height:52px!important}
-html[lang^="en"] body #smr-vn{left:170px;top:753px;width:223px;height:52px;direction:ltr;padding:0 12px}
+html[lang^="en"] body .dre-wafab{left:20px!important;top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;width:143px!important;height:52px!important}
+html[lang^="en"] body #smr-vn{left:170px;top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:223px;height:52px;direction:ltr;padding:0 12px}
 html[lang^="en"] body #smr-vn .rw{order:0}
 html[lang^="en"] body #smr-vn a.lb{position:absolute;right:12px;bottom:6px;order:0;margin:0}
 html[lang^="en"] body .dre7-cover{height:652px}
@@ -203,8 +203,8 @@ html[lang^="ar"] body .dre7-cover .dre5-btn-gold span{flex:1;text-align:right;fo
 html[lang^="ar"] body .dre7-cover .dre5-btn-gold b{width:30px;height:28px;font-size:13px;order:0;margin:0}
 html[lang^="ar"] body .dre7-cover .dre5-btn-line.dre5-btn-line{left:19px;top:653px;width:355px;height:48px;padding:0 24px}
 html[lang^="ar"] body .dre7-cover .dre5-btn-line span{font:500 13.9px/1 'Tj7','Tajawal',sans-serif;color:#efe6d6}
-html[lang^="ar"] body .dre-wafab{left:257px!important;top:804px!important;width:116px!important;height:52px!important}
-html[lang^="ar"] body #smr-vn{left:17px;top:804px;width:231px;height:52px}
+html[lang^="ar"] body .dre-wafab{left:auto!important;right:14px!important;top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;width:116px!important;height:52px!important}
+html[lang^="ar"] body #smr-vn{left:14px;top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:231px;height:52px}
 
 /* ---------- the 2027 card: giftbox's own knobs, set to the frame ---------- */
 html[lang^="en"] body .gb-wrap{left:305px!important;right:auto!important}
