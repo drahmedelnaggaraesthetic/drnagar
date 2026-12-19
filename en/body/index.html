@@ -509,16 +509,17 @@
 @media (prefers-reduced-motion:reduce){.dre-root .dre5-btn-gold,.dre-root .cfx-book{transition:none!important}}
 </style><script>/* build self-update: a tab that was restored from cache checks the live build once
    after load and reloads itself a single time when the build moved on. */
-(function(){var B="20261220f";
+(function(){var B="20261220g";
 try{
   if(sessionStorage.getItem("dreBuild")===B)return;
   var check=function(){
     try{
       fetch("/build.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
         var s=(t||"").trim();
-        if(!s||s===B)return;if(!/^[0-9a-zA-Z._-]{4,40}$/.test(s))return;
+        if(!s||s===B)return;if(!/^[0-9a-zA-Z._-]{4,40}$/.test(s))return;var rt=document.getElementById("root");if(!rt||!rt.children.length)return;if(sessionStorage.getItem("dreBuildReloads"))return;
         if(sessionStorage.getItem("dreBuildTried")===s)return;
         sessionStorage.setItem("dreBuildTried",s);
+        sessionStorage.setItem("dreBuildReloads","1");
         location.reload();
       }).catch(function(){});
     }catch(e){}
