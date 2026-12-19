@@ -6,4 +6,23 @@
 <meta http-equiv="refresh" content="0; url=/samar/">
 <script>location.replace('/samar/');</script>
 <style>html,body{background:#0a0805;color:#f5f1ea;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;display:grid;place-items:center;min-height:100vh}a{color:#d3af6d}</style>
-</head><body><p>Samar is available in Arabic. <a href="/samar/">Open Samar</a>.</p></body></html>
+<script>/* build self-update: a tab that was restored from cache checks the live build once
+   after load and reloads itself a single time when the build moved on. */
+(function(){var B="20261220d";
+try{
+  if(sessionStorage.getItem("dreBuild")===B)return;
+  var check=function(){
+    try{
+      fetch("/build.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
+        var s=(t||"").trim();
+        if(!s||s===B)return;if(!/^[0-9a-zA-Z._-]{4,40}$/.test(s))return;
+        if(sessionStorage.getItem("dreBuildTried")===s)return;
+        sessionStorage.setItem("dreBuildTried",s);
+        location.reload();
+      }).catch(function(){});
+    }catch(e){}
+  };
+  var go=function(){setTimeout(check,1200);};
+  if(document.readyState==="complete")go();else addEventListener("load",go);
+}catch(e){}
+})();</script></head><body><p>Samar is available in Arabic. <a href="/samar/">Open Samar</a>.</p></body></html>

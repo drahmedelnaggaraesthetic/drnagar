@@ -42,7 +42,26 @@ html[lang^=ar] .card .meta{text-align:right}
 .card .meta .cd{font-family:"GT America","Cairo",sans-serif;letter-spacing:.1em}
 .card .sig{flex:0 0 auto;width:34%;height:auto;display:block}
 </style>
-<link rel="stylesheet" href="/assets/clinic-fixes-20261215.css?v=20261220d"></head>
+<link rel="stylesheet" href="/assets/clinic-fixes-20261215.css?v=20261220d"><script>/* build self-update: a tab that was restored from cache checks the live build once
+   after load and reloads itself a single time when the build moved on. */
+(function(){var B="20261220d";
+try{
+  if(sessionStorage.getItem("dreBuild")===B)return;
+  var check=function(){
+    try{
+      fetch("/build.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
+        var s=(t||"").trim();
+        if(!s||s===B)return;if(!/^[0-9a-zA-Z._-]{4,40}$/.test(s))return;
+        if(sessionStorage.getItem("dreBuildTried")===s)return;
+        sessionStorage.setItem("dreBuildTried",s);
+        location.reload();
+      }).catch(function(){});
+    }catch(e){}
+  };
+  var go=function(){setTimeout(check,1200);};
+  if(document.readyState==="complete")go();else addEventListener("load",go);
+}catch(e){}
+})();</script></head>
 <body>
 <div class="card" id="c">
   <div class="fr"></div>

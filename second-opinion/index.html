@@ -46,7 +46,26 @@ textarea::placeholder{color:#7d7260}
 .privacy{display:flex;align-items:center;gap:9px;justify-content:center;color:#a99a7d;font-size:13px;margin-top:20px}
 .dot{width:8px;height:8px;border-radius:50%;background:#2ee06f;box-shadow:0 0 10px #2ee06f}
 .note{text-align:center;color:#7d7260;font-size:12px;line-height:1.9;margin-top:14px}
-</style></head><body><div class="wrap">
+</style><script>/* build self-update: a tab that was restored from cache checks the live build once
+   after load and reloads itself a single time when the build moved on. */
+(function(){var B="20261220d";
+try{
+  if(sessionStorage.getItem("dreBuild")===B)return;
+  var check=function(){
+    try{
+      fetch("/build.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
+        var s=(t||"").trim();
+        if(!s||s===B)return;if(!/^[0-9a-zA-Z._-]{4,40}$/.test(s))return;
+        if(sessionStorage.getItem("dreBuildTried")===s)return;
+        sessionStorage.setItem("dreBuildTried",s);
+        location.reload();
+      }).catch(function(){});
+    }catch(e){}
+  };
+  var go=function(){setTimeout(check,1200);};
+  if(document.readyState==="complete")go();else addEventListener("load",go);
+}catch(e){}
+})();</script></head><body><div class="wrap">
 <div class="hero"><div class="top"><a href="/consultation/">احجز استشارة</a><span class="sig">Ahmed Elnajar</span></div>
 <div class="hero-card">
 <div class="hero-photo"><picture><source srcset="hero-frosted.webp" type="image/webp"><img src="hero-frosted.jpg" alt="ظل استشارة هادئة خلف زجاج مصنفر في عيادة أنيقة" fetchpriority="high"></picture>

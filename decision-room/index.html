@@ -19,7 +19,26 @@ h1{font-family:"Noto Naskh Arabic",serif;font-size:42px;line-height:1.2}
 .choices button.on{background:#c9a86a;color:#171208;border-color:#c9a86a;font-weight:700}
 .path{margin-top:18px;border-top:1px solid #2c2619}.row{display:flex;gap:14px;padding:14px 2px;border-bottom:1px solid #2c2619}
 .row b{color:#c9a86a;font-size:12px;font-weight:400;padding-top:4px}.row h3{font-size:16px;min-width:72px}.row p{color:#b8ab93;font-size:14px;line-height:1.9}
-</style></head><body>
+</style><script>/* build self-update: a tab that was restored from cache checks the live build once
+   after load and reloads itself a single time when the build moved on. */
+(function(){var B="20261220d";
+try{
+  if(sessionStorage.getItem("dreBuild")===B)return;
+  var check=function(){
+    try{
+      fetch("/build.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
+        var s=(t||"").trim();
+        if(!s||s===B)return;if(!/^[0-9a-zA-Z._-]{4,40}$/.test(s))return;
+        if(sessionStorage.getItem("dreBuildTried")===s)return;
+        sessionStorage.setItem("dreBuildTried",s);
+        location.reload();
+      }).catch(function(){});
+    }catch(e){}
+  };
+  var go=function(){setTimeout(check,1200);};
+  if(document.readyState==="complete")go();else addEventListener("load",go);
+}catch(e){}
+})();</script></head><body>
 <div class="photo"><img src="team.webp" alt="الفريق الجراحي"></div>
 <main class="wrap"><div class="kicker">قرار واعٍ · حدود واضحة</div><h1>غرفة القرار</h1>
 <p class="sub">قرارك يُدرس مع فريقك الطبي، بهدوء، قبل أي خطوة. اختر ما يشغلك، وسنراجع معاً البدائل وحدودها.</p>

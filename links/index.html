@@ -147,7 +147,26 @@ body::after{
 }
 @media (min-width:700px){.bg{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;aspect-ratio:1024/950;z-index:0;background:url("/assets/links/or-bg.jpg") center top/100% auto no-repeat #000}}
 </style>
-</head>
+<script>/* build self-update: a tab that was restored from cache checks the live build once
+   after load and reloads itself a single time when the build moved on. */
+(function(){var B="20261220d";
+try{
+  if(sessionStorage.getItem("dreBuild")===B)return;
+  var check=function(){
+    try{
+      fetch("/build.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
+        var s=(t||"").trim();
+        if(!s||s===B)return;if(!/^[0-9a-zA-Z._-]{4,40}$/.test(s))return;
+        if(sessionStorage.getItem("dreBuildTried")===s)return;
+        sessionStorage.setItem("dreBuildTried",s);
+        location.reload();
+      }).catch(function(){});
+    }catch(e){}
+  };
+  var go=function(){setTimeout(check,1200);};
+  if(document.readyState==="complete")go();else addEventListener("load",go);
+}catch(e){}
+})();</script></head>
 <body>
 <div class="bg"></div>
 <div class="veil"></div>

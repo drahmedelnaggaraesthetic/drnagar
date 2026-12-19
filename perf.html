@@ -11,7 +11,26 @@
  .k{color:#a99a80}
  #frame{position:fixed;left:0;top:0;width:100vw;height:100vh;border:0;opacity:0;pointer-events:none;z-index:-1}
  #note{font-size:13px;color:#8d8271;margin-top:14px}
-</style></head>
+</style><script>/* build self-update: a tab that was restored from cache checks the live build once
+   after load and reloads itself a single time when the build moved on. */
+(function(){var B="20261220d";
+try{
+  if(sessionStorage.getItem("dreBuild")===B)return;
+  var check=function(){
+    try{
+      fetch("/build.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
+        var s=(t||"").trim();
+        if(!s||s===B)return;if(!/^[0-9a-zA-Z._-]{4,40}$/.test(s))return;
+        if(sessionStorage.getItem("dreBuildTried")===s)return;
+        sessionStorage.setItem("dreBuildTried",s);
+        location.reload();
+      }).catch(function(){});
+    }catch(e){}
+  };
+  var go=function(){setTimeout(check,1200);};
+  if(document.readyState==="complete")go();else addEventListener("load",go);
+}catch(e){}
+})();</script></head>
 <body>
 <div id="out"><div class="k">قياس سكرول الصفحة الرئيسية</div><div class="big" id="state">جاري القياس…</div><div id="rows"></div><div id="note">سيب الصفحة مفتوحة لحد ما الأرقام تظهر. القياس بيشتغل مرتين وبعرض المتوسط.</div></div>
 <iframe id="frame" src="/?perf=1" scrolling="no"></iframe>
