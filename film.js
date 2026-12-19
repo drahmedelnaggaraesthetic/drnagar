@@ -110,7 +110,7 @@
     var cs = getComputedStyle(panel), d = document.createElement('div'); d.id = 'drexr'; d.setAttribute('aria-hidden', 'true');
     d.style.marginInline = '-' + cs.paddingLeft + ' -' + cs.paddingRight; d.style.marginInline = ''; d.style.marginLeft = '-' + cs.paddingLeft; d.style.marginRight = '-' + cs.paddingRight; d.style.marginTop = '-' + cs.paddingTop;
     d.innerHTML = '<img alt="" decoding="async" src="' + RH.poster + '">';
-    var v = document.createElement('video'); v.muted = true; v.defaultMuted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.preload = 'auto'; v.disableRemotePlayback = true; v.setAttribute('disableremoteplayback', ''); v.src = RH.src;
+    var v = document.createElement('video'); v.poster = RH.poster; v.muted = true; v.defaultMuted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.preload = 'auto'; v.disableRemotePlayback = true; v.setAttribute('disableremoteplayback', ''); v.src = RH.src;
     v.addEventListener('playing',function(){if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(function(){d.classList.add('live')});else d.classList.add('live')});
     d.appendChild(v);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { if (!v.isConnected) return; if (e[0].isIntersecting) { if(v.dataset.src&&!v.getAttribute('src')){v.src=v.dataset.src;}var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }, { threshold: .1 }).observe(d);

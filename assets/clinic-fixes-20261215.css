@@ -277,6 +277,12 @@ html[dir="ltr"] .dre5-ba-top{clip-path:inset(0 calc(100% - var(--ba-p,50%)) 0 0)
 /* [class] lifts specificity above main.css .dre-wafab.reading-icon{display:flex!important},
    which resurrected the old booking pill as a black oval behind the icon on scroll. */
 html body .dre-wafab[class], html body #smr-vn#smr-vn, html body #h7-dock#h7-dock { display: none !important; }
+/* 2026-12-20 the companion sits in the lower corner opposite the text alignment:
+   Arabic headlines are right-aligned, so the icon goes bottom-left where it cannot
+   cover the last line of the title; English keeps bottom-right for the same reason.
+   It never hides on scroll. */
+html[dir="rtl"] body .dre-desk-fab{right:auto;left:18px}
+html[dir="ltr"] body .dre-desk-fab{left:auto;right:18px}
 .dre-desk-fab{position:fixed;right:18px;bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:2147483000;
  width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(232,205,151,.9);cursor:pointer;padding:0;
  background:url(/samar-desk/assets/samar-icon.jpg) center/cover #14100a;

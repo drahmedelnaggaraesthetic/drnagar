@@ -361,3 +361,11 @@ html[lang^="en"] body .dre7-cover .dre-wafab span{font-family:'HeroKMR5','GT Ame
 
 /* headline paints from the real h1; the motion clone is off (it could stick and hide the title) */
 html body .dre7-cover .dre-mo-title{display:none!important}
+
+/* 2026-12-20 headline: real h1 only */
+html body .dre7-cover .dre7-title,
+html body .dre7-cover .dre7-title.mo-src{opacity:1!important;visibility:visible!important;animation:none!important;color:#f7efe0!important}
+html body .dre7-cover .dre7-title.mo-src>*:not(.dre-mo-title){color:#e9cd8f!important;-webkit-text-fill-color:currentColor!important}
+html[lang^="en"] body .dre7-cover .dre7-title,
+html[lang^="en"] body .dre7-cover .dre7-title.mo-src{color:#f8f2e6!important}
+html[lang^="en"] body .dre7-cover .dre7-title.mo-src>*:not(.dre-mo-title){color:#e9cd8f!important}
