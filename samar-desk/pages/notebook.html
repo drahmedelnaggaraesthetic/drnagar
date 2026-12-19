@@ -31,35 +31,42 @@ body{background:#04060a;font-family:KufiLight,sans-serif;color:var(--ivory);over
 .tapring{position:absolute;width:54px;height:54px;margin:-27px;border:1.5px solid rgba(232,205,151,.95);border-radius:50%;z-index:70;opacity:0;pointer-events:none}
 .book{position:absolute;inset:0;z-index:40;opacity:var(--open);pointer-events:none;
  background:
-  radial-gradient(90% 46% at 50% 6%,rgba(255,214,150,.20),transparent 62%),
-  radial-gradient(130% 90% at 50% 42%,transparent 52%,rgba(0,0,0,.55) 100%),
-  repeating-linear-gradient(93deg,rgba(255,220,170,.012) 0 2px,transparent 2px 44px),
-  linear-gradient(180deg,#4d3319 0%,#33200f 42%,#1d1207 78%,#120a04 100%)}
+  radial-gradient(125% 52% at 50% -6%,rgba(255,206,140,.30),rgba(255,190,110,.08) 46%,transparent 68%),
+  radial-gradient(95% 72% at 50% 44%,transparent 52%,rgba(0,0,0,.62) 100%),
+  repeating-linear-gradient(91deg,rgba(255,216,160,.010) 0 3px,transparent 3px 140px),
+  repeating-linear-gradient(178deg,rgba(0,0,0,.055) 0 1px,transparent 1px 7px),
+  linear-gradient(180deg,#573a1d 0%,#3c2612 44%,#221407 79%,#150c04 100%)}
+.book:before{content:"";position:absolute;inset:0;pointer-events:none;
+ background:
+  radial-gradient(72% 34% at 50% 9%,rgba(255,226,175,.16),transparent 70%),
+  radial-gradient(120% 90% at 50% 58%,transparent 58%,rgba(0,0,0,.42) 100%)}
 .book.on{pointer-events:auto}
 .back{position:absolute;top:14px;right:20px;z-index:65;font-size:13px;color:#e3cda0;cursor:pointer;text-shadow:0 1px 8px rgba(0,0,0,.8)}
-.paper{position:absolute;left:16px;right:16px;top:47%;aspect-ratio:1478/2109;border-radius:6px;overflow:hidden;
- transform:translateY(-50%) translateY(calc((1 - var(--open))*34px)) rotate(-.4deg) scale(calc(.97 + var(--open)*.03));
- box-shadow:0 24px 54px rgba(0,0,0,.6),0 0 0 1px rgba(220,191,141,.25)}
+.paper{position:absolute;left:17px;right:17px;top:48.2%;aspect-ratio:900/1353;border-radius:5px;overflow:hidden;z-index:2;
+ transform:translateY(-50%) translateY(calc((1 - var(--open))*34px)) rotate(-.35deg) scale(calc(.97 + var(--open)*.03));
+ box-shadow:0 34px 64px rgba(0,0,0,.66),0 10px 22px rgba(0,0,0,.5),0 0 0 1px rgba(255,232,195,.20)}
 .paper>img.sheet{position:absolute;inset:0;width:100%;height:100%;display:block}
-.paper:after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.5;
- background:radial-gradient(90% 60% at 50% 38%,transparent 55%,rgba(120,85,40,.18)),repeating-linear-gradient(0deg,rgba(120,90,50,.025) 0 2px,transparent 2px 4px)}
-.dateline{position:absolute;top:25.2%;right:9%;font-family:Ruqaa;font-size:14px;line-height:1.6;color:var(--ink);opacity:var(--date);
+.paper:before{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;mix-blend-mode:soft-light;
+ background:radial-gradient(95% 42% at 50% 0%,rgba(255,220,165,.85),transparent 62%),linear-gradient(180deg,rgba(255,224,175,.35),transparent 26%,transparent 78%,rgba(90,55,20,.28))}
+.paper:after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.38;
+ background:radial-gradient(92% 62% at 50% 38%,transparent 58%,rgba(120,85,40,.16)),repeating-linear-gradient(0deg,rgba(120,90,50,.02) 0 2px,transparent 2px 4px)}
+.dateline{position:absolute;top:25.3%;left:64.5%;font-family:Ruqaa;font-size:13.5px;line-height:1.6;color:var(--ink);opacity:var(--date);white-space:nowrap;
  transform:rotate(-.8deg) translateX(calc((1 - var(--date))*10px));will-change:transform,opacity}
-.closing{position:absolute;right:10%;bottom:20.5%;font-family:Ruqaa;font-size:21px;line-height:37px;color:var(--ink);
+.closing{position:absolute;right:10%;bottom:19.8%;font-family:Ruqaa;font-size:21px;line-height:37px;color:var(--ink);
  transform:rotate(-1deg) translateY(calc((1 - var(--closing))*7px));opacity:var(--closing);z-index:5;will-change:transform,opacity}
-.title{position:absolute;top:39.5%;right:9%;left:22%;text-align:right;
+.title{position:absolute;top:40.2%;right:9%;left:22%;text-align:right;
  font-family:Ruqaa;font-size:clamp(26px,7.6vw,31px);line-height:1.9;color:var(--ink);
  transform:rotate(-.6deg);transform-origin:right center}
 .title .w{display:inline-block;will-change:transform,opacity,filter}
 .title .red{color:#b3231b}
-.writewrap{position:absolute;left:10%;right:10%;top:50.5%;opacity:var(--writein);
+.writewrap{position:absolute;left:10%;right:10%;top:51%;opacity:var(--writein);
  transform:translateY(calc((1 - var(--writein))*8px));will-change:transform,opacity}
 textarea{width:100%;border:0;outline:0;resize:none;background:transparent;
  font-family:Ruqaa;font-size:21.5px;line-height:37px;color:var(--ink);caret-color:#b3231b;
  height:111px;
  background-image:repeating-linear-gradient(180deg,transparent 0 36px,rgba(110,95,75,.26) 36px 37px)}
 textarea::placeholder{color:rgba(90,70,50,.42)}
-.sigrow{position:absolute;left:6%;right:6%;bottom:12.8%;pointer-events:none;direction:ltr;display:flex;align-items:flex-end;gap:8px}
+.sigrow{position:absolute;left:6%;right:6%;bottom:13.4%;pointer-events:none;direction:ltr;display:flex;align-items:flex-end;gap:8px}
 .stamp{width:72px;height:72px;flex:none;opacity:var(--stamp);filter:contrast(1.05);will-change:transform,opacity}
 .sigdraw{width:108px;opacity:.94;margin-bottom:6px;
  clip-path:inset(-30% calc((1 - var(--sig))*100%) -30% 0)}
@@ -196,4 +203,4 @@ addEventListener('message',e=>{if(e.data&&e.data.type==='restart'){
   sendBtn.textContent='اختمي جوابكِ وابعتّي واتساب';
   playTimeline(1.2,bodyEnd+.9,(bodyEnd+.9-1.2)*1000);
 }});
-</script><script src="../assets/swipe.js?v=20261219k"></script></body></html>
+</script><script src="../assets/swipe.js?v=20261219l"></script></body></html>
