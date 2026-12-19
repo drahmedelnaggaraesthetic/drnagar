@@ -60,7 +60,10 @@
   }
 
   function apply() {
-    var cover = document.querySelector('.dre7-cover');
+    /* 2026-12-20: the boot shell also carries a .dre7-cover, and it sits before #root in the
+       DOM, so a plain querySelector styled the shell and left the app's own cover unstyled
+       (no CAIRO line). Target the app cover first. */
+    var cover = document.querySelector('#root .dre7-cover') || document.querySelector('.dre7-cover');
     if (!cover) return;
     var t = L();
     busy = true;
@@ -190,7 +193,7 @@
     mo.observe(document.body, { childList: true, subtree: true, characterData: true });
     /* node-restoration net only, same shape as giftbox.js */
     setInterval(function () {
-      var cover = document.querySelector('.dre7-cover');
+      var cover = document.querySelector('#root .dre7-cover') || document.querySelector('.dre7-cover');
       if (!cover) return;
       if (!cover.querySelector('.h7-quiet') || !cover.querySelector('.h7-l1') || !cover.querySelector('.h7-cairo')) apply();
     }, 2500);
