@@ -28,7 +28,7 @@ svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:12;overflow:vis
 .online{display:flex;align-items:center;gap:8px;font-size:13px;color:#e9f6ec}
 .dotlive{width:8px;height:8px;border-radius:50%;background:#4ade80;flex:none;position:relative}
 .dotlive:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid rgba(74,222,128,.6);animation:pulse 2.3s infinite}
-@keyframes pulse{0%{transform:scale(.55);opacity:1}70%{transform:scale(1.3);opacity:0}100%{opacity:0}}
+@keyframes pulse{0%,100%{opacity:.9}50%{opacity:.35}}
 .presence small{display:block;font-size:10.5px;color:#c2ab80;margin-top:5px;line-height:1.7}
 .item{padding:13px 0 11px;cursor:pointer;position:relative;flex:none}
 .item:before{content:"";position:absolute;right:-17px;top:31px;width:7px;height:7px;border-radius:50%;background:#0d0905;border:1.5px solid #77643f;z-index:2}
@@ -196,6 +196,23 @@ html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-
 @media (max-height:730px){.bottom{height:61svh;padding-top:22px}.q{font-size:22px}
  .ans .body{font-size:14.5px;line-height:1.9}.row{padding:9px 0}}
 @media (max-height:660px){.bottom{height:65svh}.reflect{display:block;top:24%;font-size:13.5px}}
+
+/* 2026-12-19 doctor: STABLE. No zoom/scale anywhere, fixed layout,
+   text only in the lower area (never over her screen), no overlap. */
+.scene{transform:none!important;will-change:auto}
+.photo{height:52svh;bottom:auto;background-position:18% 12%}
+.dim,.shadeR{height:52svh;bottom:auto}
+.dim{background:linear-gradient(180deg,rgba(4,6,10,.45),transparent 30%,transparent 62%,rgba(2,4,7,.88) 92%,#020407)}
+.shadeR{display:none}
+#rail,#lower,#tapring{display:none!important}
+.reflect{top:29%}
+.bottom{height:50svh;padding:16px 26px calc(12px + env(safe-area-inset-bottom));
+ background:linear-gradient(180deg,rgba(2,4,7,.88),#020407 16%);
+ transform:translateY(10px);animation:brise .55s ease .35s forwards}
+.stage.kb .bottom{height:88svh}
+.ans>*{transform:translateY(8px);animation-duration:.45s}
+@media (max-height:730px){.photo,.dim{height:46svh}.bottom{height:54svh;padding-top:12px}.reflect{top:26%}}
+@media (max-height:660px){.photo,.dim{height:42svh}.bottom{height:58svh}}
 </style></head><body>
 <div class="stage" id="stage"></div>
 <script>
@@ -238,14 +255,13 @@ function render(t){
  const tap=ease(seg(t,.13,.20))*(1-ease(seg(t,.20,.27)));
  const tr=document.getElementById('tapring');
  tr.style.opacity=tap*.95;
- tr.style.transform=`scale(${.55+ease(seg(t,.13,.27))*.75})`;
  const out=ease(seg(t,.21,.35));
  ['rail','lower'].forEach(id=>{const el=document.getElementById(id);
    el.style.opacity=1-out;
-   el.style.transform=`translateX(${out*26}px)`;});
+   el.style.transform='none';});
  document.getElementById('shadeR').style.opacity=1-out;
  const push=ease(seg(t,.21,.58));
- document.getElementById('scene').style.transform=`scale(${1+push*.09})`;
+ document.getElementById('scene').style.transform='none';
  const ph=document.getElementById('photo');
  const th=document.getElementById('thread');
  const L=th.getTotalLength();
@@ -264,7 +280,7 @@ function render(t){
 }
 if(tParam!==null){render(parseFloat(tParam));}
 else{
- let rafId=null;const DUR=2600;let t0=performance.now();
+ let rafId=null;const DUR=1500;let t0=performance.now();
  (function tick(now){
    const t=clamp((now-t0)/DUR);
    render(t);
@@ -279,7 +295,7 @@ document.getElementById('backBtn').addEventListener('click',()=>parent.postMessa
 document.getElementById('closeBtn').addEventListener('click',()=>parent.postMessage({type:'close'},'*'));
 
 </script>
-<script src="../assets/qa-data.js?v=20261219p"></script>
+<script src="../assets/qa-data.js?v=20261219q"></script>
 <script>
 (function(){
 const norm=x=>(x||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').trim();
@@ -314,8 +330,16 @@ function ask(q){q=(q||'').trim();if(!q)return;const n=norm(q);const rf=document.
 }
 document.getElementById('askBtn').onclick=()=>ask(input.value);
 input.addEventListener('keydown',e=>{if(e.key==='Enter')ask(input.value)});
-input.addEventListener('focus',()=>document.getElementById('stage').classList.add('kb'));
+/* swipe/scroll must never focus the input (keyboard only on direct tap) */
+ (function(){let down=null,moved=false,suppressUntil=0;
+  addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,t:e.target};moved=false;},{passive:true,capture:true});
+  addEventListener('pointermove',e=>{if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>9){moved=true;suppressUntil=Date.now()+700;}},{passive:true,capture:true});
+  addEventListener('pointerup',e=>{if(moved)suppressUntil=Date.now()+700;down=null;},{passive:true,capture:true});
+  input.addEventListener('focus',()=>{const direct=down&&down.t===input&&!moved;
+    if(!direct&&Date.now()<suppressUntil){input.blur();return;}
+    document.getElementById('stage').classList.add('kb');});
+ })();
 input.addEventListener('blur',()=>document.getElementById('stage').classList.remove('kb'));
 ask('هو التورم ده طبيعي؟');
 })();
-</script><script src="../assets/swipe.js?v=20261219p"></script></body></html>
+</script><script src="../assets/swipe.js?v=20261219q"></script></body></html>
