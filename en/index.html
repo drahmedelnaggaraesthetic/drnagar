@@ -536,6 +536,8 @@ addEventListener("pageshow",function(e){
   try{sessionStorage.removeItem("dreBf")}catch(x){}
   if(navType()==="back_forward")once()})}catch(x){}})();</script><style id="h7-noold">.dre-hero,.dre5-hero{display:none!important;visibility:hidden!important;height:0!important;overflow:hidden!important}</style>
 </head><body><style id="h7-shell-css">
+html body #root .dre7-cover > *{visibility:hidden!important}
+
 .dre-hero,.dre5-hero{display:none!important}
 
 /* 2026-12-20 boot shell built from the live hero markup itself: the photo, the three-line
@@ -961,4 +963,21 @@ html body #h7-shell .dre7-cover-frame img{
  send('handshake', null);
  send('modal-viewport', null);
 })();</script><script defer src="/clinic-tracker.js" data-endpoint="https://clinic-analytics-production.drahmedelnaggar90.workers.dev/collect"></script><script defer src="/search.js"></script><script src="/samar/samar-embed.js" defer></script><script src="/assets/giftbox.js?v=20261220f"></script>
-<script defer src="/hero.js?v=20261220f"></script><script defer src="/inject2-final-fe1338c1-f83ca2cd.js?v=20261220f"></script><script defer src="/voice-fix-ae47766a.js?v=20261220f"></script><script defer src="/assets/clinic-fixes-20261215.js?v=20261220f"></script></body></html>
+<script defer src="/hero.js?v=20261220f"></script><script defer src="/inject2-final-fe1338c1-f83ca2cd.js?v=20261220f"></script><script defer src="/voice-fix-ae47766a.js?v=20261220f"></script><script defer src="/assets/clinic-fixes-20261215.js?v=20261220f"></script><script id="h7-keep">
+(function(){
+  var shell=document.getElementById('h7-shell');
+  if(!shell) return;
+  function ensure(){
+    if(!document.getElementById('h7-shell')){
+      var r=document.getElementById('root');
+      if(r && r.parentNode){ r.parentNode.insertBefore(shell, r); }
+      else { document.body.insertBefore(shell, document.body.firstChild); }
+    }
+  }
+  try{ new MutationObserver(ensure).observe(document.body,{childList:true}); }catch(e){}
+  addEventListener('popstate', function(){ setTimeout(ensure,60); setTimeout(ensure,500); });
+  addEventListener('hashchange', function(){ setTimeout(ensure,60); setTimeout(ensure,500); });
+  setTimeout(ensure,800);
+})();
+</script>
+</body></html>

@@ -536,6 +536,8 @@ addEventListener("pageshow",function(e){
   try{sessionStorage.removeItem("dreBf")}catch(x){}
   if(navType()==="back_forward")once()})}catch(x){}})();</script><style id="h7-noold">.dre-hero,.dre5-hero{display:none!important;visibility:hidden!important;height:0!important;overflow:hidden!important}</style>
 </head><body><style id="h7-shell-css">
+html body #root .dre7-cover > *{visibility:hidden!important}
+
 .dre-hero,.dre5-hero{display:none!important}
 
 /* 2026-12-20 boot shell built from the live hero markup itself: the photo, the three-line
@@ -1124,4 +1126,21 @@ function apply(){var sec=document.getElementById('journeys');if(!sec||sec.datase
 function toggle(card){var was=card.classList.contains('open');document.querySelectorAll('.dre-m3-card.open').forEach(function(c){c.classList.remove('open');c.setAttribute('aria-expanded','false')});if(!was){card.classList.add('open');card.setAttribute('aria-expanded','true');setTimeout(function(){card.scrollIntoView({behavior:'smooth',block:'start'})},80);}}
 document.addEventListener('click',function(e){var card=e.target.closest('.dre-m3-card');if(!card||e.target.closest('.dre-m3-tile'))return;toggle(card);});
 document.addEventListener('keydown',function(e){var card=e.target.closest&&e.target.closest('.dre-m3-card');if(!card||e.target.closest('.dre-m3-tile'))return;if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(card);}});
-apply();new MutationObserver(apply).observe(document.documentElement,{childList:true,subtree:true});})();</script></body></html>
+apply();new MutationObserver(apply).observe(document.documentElement,{childList:true,subtree:true});})();</script><script id="h7-keep">
+(function(){
+  var shell=document.getElementById('h7-shell');
+  if(!shell) return;
+  function ensure(){
+    if(!document.getElementById('h7-shell')){
+      var r=document.getElementById('root');
+      if(r && r.parentNode){ r.parentNode.insertBefore(shell, r); }
+      else { document.body.insertBefore(shell, document.body.firstChild); }
+    }
+  }
+  try{ new MutationObserver(ensure).observe(document.body,{childList:true}); }catch(e){}
+  addEventListener('popstate', function(){ setTimeout(ensure,60); setTimeout(ensure,500); });
+  addEventListener('hashchange', function(){ setTimeout(ensure,60); setTimeout(ensure,500); });
+  setTimeout(ensure,800);
+})();
+</script>
+</body></html>
