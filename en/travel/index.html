@@ -534,7 +534,7 @@ Please assist in scheduling my online video assessment.</pre><a class="dre-btn d
  document.head.append(modalStyle);
  const staticHost = location.origin === configuration.host;
  const channel = crypto.randomUUID();
- const send = (type, value, details) => parent.postMessage({...details, source:'instinct-file', channel, type, value}, configuration.origin);
+ const send = (type, value, details) => { if (staticHost) return; try { parent.postMessage({...details, source:'instinct-file', channel, type, value}, configuration.origin); } catch (e) {} };
  const requests = new Map();
  const request = (method, params) => new Promise(resolve => {
    if (requests.size >= 32) { resolve({status:'unavailable'}); return; }
