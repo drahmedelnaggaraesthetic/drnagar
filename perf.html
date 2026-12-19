@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>قياس</title>
+<style>
+ html,body{margin:0;background:#0b0906;color:#f4ead6;font:16px/1.5 -apple-system,system-ui,sans-serif}
+ #out{padding:18px 16px 28px}
+ .big{font-size:34px;font-weight:700;color:#e6c98c;line-height:1.15;margin:2px 0 10px}
+ .row{display:flex;justify-content:space-between;border-bottom:1px solid #2a2318;padding:7px 0;font-size:15px}
+ .k{color:#a99a80}
+ #frame{position:fixed;left:0;top:0;width:393px;height:852px;border:0;opacity:0;pointer-events:none;z-index:-1}
+ #note{font-size:13px;color:#8d8271;margin-top:14px}
+</style></head>
+<body>
+<div id="out"><div class="k">قياس سكرول الصفحة الرئيسية</div><div class="big" id="state">جاري القياس…</div><div id="rows"></div><div id="note">سيب الصفحة مفتوحة لحد ما الأرقام تظهر.</div></div>
+<iframe id="frame" src="/?perf=1" scrolling="no"></iframe>
+<script>
+(function(){
+  var frame = document.getElementById('frame');
+  var rows = document.getElementById('rows'), state = document.getElementById('state');
+  function row(k, v){ var d = document.createElement('div'); d.className = 'row';
+    d.innerHTML = '<span class="k">' + k + '</span><span>' + v + '</span>'; rows.appendChild(d); }
+  function show(k, v){ row(k, v); }
+  frame.addEventListener('load', function(){
+    var w = frame.contentWindow, doc = frame.contentDocument;
+    var t0 = Date.now();
+    (function waitReady(){
+      var root = doc.getElementById('root');
+      var cover = doc.querySelector('.dre7-cover');
+      if ((!root || root.children.length === 0 || !cover) && Date.now() - t0 < 20000) { setTimeout(waitReady, 250); return; }
+      setTimeout(run, 2500);
+    })();
+    function run(){
+      var root = doc.getElementById('root');
+      var sc = (root && root.scrollHeight > root.clientHeight + 4) ? root : doc.scrollingElement;
+      var max = sc.scrollHeight - sc.clientHeight;
+      var frames = [], gaps = [], per = [], i = 0;
+      var raf = w.requestAnimationFrame || function(cb){ return setTimeout(function(){ cb(performance.now()); }, 16); };
+      (function loop(t){ frames.push(t); raf(loop); })(performance.now());
+      function step(){
+        if (i >= 24) { finish(); return; }
+        i++;
+        var target = Math.round(max * i / 24);
+        var a = performance.now();
+        sc.scrollTop = target;
+        raf(function(){ raf(function(){
+          per.push(performance.now() - a);
+          setTimeout(step, 60);
+        }); });
+      }
+      step();
+      function finish(){
+        for (var j = 1; j < frames.length; j++) { var d = frames[j] - frames[j-1]; if (d > 50) gaps.push(d); }
+        var total = gaps.reduce(function(a,b){ return a + b; }, 0);
+        var worst = gaps.length ? Math.max.apply(null, gaps) : 0;
+        var over300 = gaps.filter(function(x){ return x > 300; }).length;
+        state.textContent = Math.round(worst) + ' ms';
+        show('أطول فريم', Math.round(worst) + ' ms');
+        show('إجمالي التوقف', Math.round(total) + ' ms');
+        show('فريمات فوق ٥٠ مللي', gaps.length);
+        show('فريمات فوق ٣٠٠ مللي', over300);
+        show('عدد الفريمات', frames.length);
+        show('طول الصفحة', max + ' px');
+        show('الجهاز', (navigator.userAgent.match(/iPhone|iPad/) || ['غير آيفون'])[0]);
+        show('DPR', window.devicePixelRatio);
+        show('الشاشة', screen.width + '×' + screen.height);
+        document.getElementById('note').textContent = 'ابعت لقطة الشاشة دي.';
+      }
+    }
+  });
+})();
+</script>
+</body></html>
