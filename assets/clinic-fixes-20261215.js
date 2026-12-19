@@ -769,7 +769,7 @@
       frame.title = 'مكتب سمر';
       overlay.appendChild(frame);
       document.body.appendChild(overlay);
-      frame.src = '/samar-desk/index.html?v=20261219s';
+      frame.src = '/samar-desk/index.html?v=20261219t';
     }
   }
   function open() {
