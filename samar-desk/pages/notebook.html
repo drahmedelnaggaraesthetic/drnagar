@@ -31,18 +31,18 @@ body{background:#04060a;font-family:KufiLight,sans-serif;color:var(--ivory);over
 .tapring{position:absolute;width:54px;height:54px;margin:-27px;border:1.5px solid rgba(232,205,151,.95);border-radius:50%;z-index:70;opacity:0;pointer-events:none}
 .book{position:absolute;inset:0;z-index:40;opacity:var(--open);pointer-events:none;
  background:
-  radial-gradient(125% 52% at 50% -6%,rgba(255,206,140,.30),rgba(255,190,110,.08) 46%,transparent 68%),
-  radial-gradient(95% 72% at 50% 44%,transparent 52%,rgba(0,0,0,.62) 100%),
-  repeating-linear-gradient(91deg,rgba(255,216,160,.010) 0 3px,transparent 3px 140px),
-  repeating-linear-gradient(178deg,rgba(0,0,0,.055) 0 1px,transparent 1px 7px),
-  linear-gradient(180deg,#573a1d 0%,#3c2612 44%,#221407 79%,#150c04 100%)}
+  radial-gradient(120% 46% at 50% -4%,rgba(255,214,150,.42),rgba(255,196,118,.14) 48%,transparent 72%),
+  repeating-linear-gradient(90deg,transparent 0 84px,rgba(20,10,2,.55) 84px 86px,rgba(255,224,175,.20) 86px 87px,transparent 87px 168px),
+  repeating-linear-gradient(90deg,rgba(255,216,160,.035) 0 3px,transparent 3px 23px),
+  repeating-linear-gradient(91deg,rgba(30,16,4,.07) 0 2px,transparent 2px 37px),
+  linear-gradient(180deg,#774c21 0%,#5f3c18 38%,#452a10 72%,#2e1a08 100%)}
 .book:before{content:"";position:absolute;inset:0;pointer-events:none;
  background:
-  radial-gradient(72% 34% at 50% 9%,rgba(255,226,175,.16),transparent 70%),
-  radial-gradient(120% 90% at 50% 58%,transparent 58%,rgba(0,0,0,.42) 100%)}
+  radial-gradient(78% 36% at 50% 8%,rgba(255,232,185,.22),transparent 70%),
+  radial-gradient(125% 95% at 50% 56%,transparent 62%,rgba(12,6,1,.38) 100%)}
 .book.on{pointer-events:auto}
 .back{position:absolute;top:14px;right:20px;z-index:65;font-size:13px;color:#e3cda0;cursor:pointer;text-shadow:0 1px 8px rgba(0,0,0,.8)}
-.paper{position:absolute;left:17px;right:17px;top:48.2%;aspect-ratio:900/1353;border-radius:5px;overflow:hidden;z-index:2;
+.paper{position:absolute;left:36px;right:36px;top:47.4%;aspect-ratio:900/1353;border-radius:5px;overflow:hidden;z-index:2;
  transform:translateY(-50%) translateY(calc((1 - var(--open))*34px)) rotate(-.35deg) scale(calc(.97 + var(--open)*.03));
  box-shadow:0 34px 64px rgba(0,0,0,.66),0 10px 22px rgba(0,0,0,.5),0 0 0 1px rgba(255,232,195,.20)}
 .paper>img.sheet{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -50,35 +50,35 @@ body{background:#04060a;font-family:KufiLight,sans-serif;color:var(--ivory);over
  background:radial-gradient(95% 42% at 50% 0%,rgba(255,220,165,.85),transparent 62%),linear-gradient(180deg,rgba(255,224,175,.35),transparent 26%,transparent 78%,rgba(90,55,20,.28))}
 .paper:after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.38;
  background:radial-gradient(92% 62% at 50% 38%,transparent 58%,rgba(120,85,40,.16)),repeating-linear-gradient(0deg,rgba(120,90,50,.02) 0 2px,transparent 2px 4px)}
-.dateline{position:absolute;top:25.3%;left:64.5%;font-family:Ruqaa;font-size:13.5px;line-height:1.6;color:var(--ink);opacity:var(--date);white-space:nowrap;
+.dateline{position:absolute;top:25.3%;left:64.5%;font-family:Ruqaa;font-size:12.5px;line-height:1.6;color:var(--ink);opacity:var(--date);white-space:nowrap;
  transform:rotate(-.8deg) translateX(calc((1 - var(--date))*10px));will-change:transform,opacity}
-.closing{position:absolute;right:10%;bottom:19.8%;font-family:Ruqaa;font-size:21px;line-height:37px;color:var(--ink);
+.closing{position:absolute;right:10%;bottom:19.8%;font-family:Ruqaa;font-size:20px;line-height:35px;color:var(--ink);
  transform:rotate(-1deg) translateY(calc((1 - var(--closing))*7px));opacity:var(--closing);z-index:5;will-change:transform,opacity}
 .title{position:absolute;top:40.2%;right:9%;left:22%;text-align:right;
- font-family:Ruqaa;font-size:clamp(26px,7.6vw,31px);line-height:1.9;color:var(--ink);
+ font-family:Ruqaa;font-size:clamp(24px,6.8vw,28px);line-height:1.9;color:var(--ink);
  transform:rotate(-.6deg);transform-origin:right center}
 .title .w{display:inline-block;will-change:transform,opacity,filter}
 .title .red{color:#b3231b}
 .writewrap{position:absolute;left:10%;right:10%;top:51%;opacity:var(--writein);
  transform:translateY(calc((1 - var(--writein))*8px));will-change:transform,opacity}
 textarea{width:100%;border:0;outline:0;resize:none;background:transparent;
- font-family:Ruqaa;font-size:21.5px;line-height:37px;color:var(--ink);caret-color:#b3231b;
- height:111px;
- background-image:repeating-linear-gradient(180deg,transparent 0 36px,rgba(110,95,75,.26) 36px 37px)}
+ font-family:Ruqaa;font-size:20px;line-height:35px;color:var(--ink);caret-color:#b3231b;
+ height:105px;
+ background-image:repeating-linear-gradient(180deg,transparent 0 34px,rgba(110,95,75,.26) 34px 35px)}
 textarea::placeholder{color:rgba(90,70,50,.42)}
 .sigrow{position:absolute;left:6%;right:6%;bottom:13.4%;pointer-events:none;direction:ltr;display:flex;align-items:flex-end;gap:8px}
-.stamp{width:72px;height:72px;flex:none;opacity:var(--stamp);filter:contrast(1.05);will-change:transform,opacity}
-.sigdraw{width:108px;opacity:.94;margin-bottom:6px;
+.stamp{width:66px;height:66px;flex:none;opacity:var(--stamp);filter:contrast(1.05);will-change:transform,opacity}
+.sigdraw{width:100px;opacity:.94;margin-bottom:6px;
  clip-path:inset(-30% calc((1 - var(--sig))*100%) -30% 0)}
 .send{position:absolute;left:0;right:0;bottom:30px;text-align:center;z-index:66}
 .send a{color:#f0dfba;font-size:16px;text-decoration:none;border-bottom:1px solid var(--gold);
  padding-bottom:4px;cursor:pointer;text-shadow:0 1px 10px rgba(0,0,0,.9)}
-@media (max-height:520px){.paper{top:45%;left:34px;right:34px}.send{bottom:6px}}
+@media (max-height:520px){.paper{top:45%;left:52px;right:52px}.send{bottom:6px}}
 @media (max-height:740px){
  .rail{top:78px}.send{bottom:12px}.back{top:10px}
- textarea{height:66px;font-size:20px;line-height:33px;
-  background-image:repeating-linear-gradient(180deg,transparent 0 32px,rgba(110,95,75,.26) 32px 33px)}
- .stamp{width:62px;height:62px}.sigdraw{width:94px}
+ textarea{height:64px;font-size:19px;line-height:32px;
+  background-image:repeating-linear-gradient(180deg,transparent 0 31px,rgba(110,95,75,.26) 31px 32px)}
+ .stamp{width:58px;height:58px}.sigdraw{width:88px}
 }
 </style></head><body>
 <div class="stage" id="stage">
@@ -203,4 +203,4 @@ addEventListener('message',e=>{if(e.data&&e.data.type==='restart'){
   sendBtn.textContent='اختمي جوابكِ وابعتّي واتساب';
   playTimeline(1.2,bodyEnd+.9,(bodyEnd+.9-1.2)*1000);
 }});
-</script><script src="../assets/swipe.js?v=20261219l"></script></body></html>
+</script><script src="../assets/swipe.js?v=20261219m"></script></body></html>
