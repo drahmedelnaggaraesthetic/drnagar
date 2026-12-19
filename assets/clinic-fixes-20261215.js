@@ -971,7 +971,12 @@
     });
   }
 
+  /* 2026-12-20 kill switch: the floating desk entry is off on the site pages while the
+     desk is being fixed. The desk itself still lives at /samar-desk/. Set to true to bring
+     the button back. */
+  var DESK_ENTRY = false;
   function mount() {
+    if (!DESK_ENTRY) return;
     if (document.querySelector('.dre-desk-fab')) return;
     var b = document.createElement('button');
     b.className = 'dre-desk-fab';
