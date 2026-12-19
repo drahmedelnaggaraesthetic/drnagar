@@ -203,27 +203,7 @@ button.pill{border:0;cursor:pointer;font-family:inherit}
  html{scroll-behavior:auto}
 }
 </style>
-<link rel="stylesheet" href="/assets/clinic-fixes-20261215.css?v=20261220j"><script>/* build self-update: a tab that was restored from cache checks the live build once
-   after load and reloads itself a single time when the build moved on. */
-(function(){var B="20261220j";
-try{
-  if(sessionStorage.getItem("dreBuild")===B)return;
-  var check=function(){
-    try{
-      fetch("/build.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
-        var s=(t||"").trim();
-        if(!s||s===B)return;if(!/^[0-9a-zA-Z._-]{4,40}$/.test(s))return;var rt=document.getElementById("root");if(!rt||!rt.children.length)return;if(sessionStorage.getItem("dreBuildReloads"))return;
-        if(sessionStorage.getItem("dreBuildTried")===s)return;
-        sessionStorage.setItem("dreBuildTried",s);
-        sessionStorage.setItem("dreBuildReloads","1");
-        location.reload();
-      }).catch(function(){});
-    }catch(e){}
-  };
-  var go=function(){setTimeout(check,1200);};
-  if(document.readyState==="complete")go();else addEventListener("load",go);
-}catch(e){}
-})();</script></head>
+<link rel="stylesheet" href="/assets/clinic-fixes-20261215.css?v=20261220j"></head>
 <body>
 <nav class="topbar">
  <a class="brand" href="/">د. أحمد النجار</a>

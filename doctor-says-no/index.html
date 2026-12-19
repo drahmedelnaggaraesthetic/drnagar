@@ -20,27 +20,7 @@ h1{font-family:"Noto Naskh Arabic",serif;font-size:42px;line-height:1.2}
 .play{width:46px;height:46px;border-radius:50%;border:0;background:#c9a86a;color:#171208;font-size:16px;cursor:pointer;flex:none}
 .wave{flex:1;height:22px;background:repeating-linear-gradient(90deg,#c9a86a 0 2px,transparent 2px 7px);opacity:.55;border-radius:4px}
 .dur{color:#c9a86a;font-size:13px;direction:ltr}
-</style><script>/* build self-update: a tab that was restored from cache checks the live build once
-   after load and reloads itself a single time when the build moved on. */
-(function(){var B="20261220j";
-try{
-  if(sessionStorage.getItem("dreBuild")===B)return;
-  var check=function(){
-    try{
-      fetch("/build.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
-        var s=(t||"").trim();
-        if(!s||s===B)return;if(!/^[0-9a-zA-Z._-]{4,40}$/.test(s))return;var rt=document.getElementById("root");if(!rt||!rt.children.length)return;if(sessionStorage.getItem("dreBuildReloads"))return;
-        if(sessionStorage.getItem("dreBuildTried")===s)return;
-        sessionStorage.setItem("dreBuildTried",s);
-        sessionStorage.setItem("dreBuildReloads","1");
-        location.reload();
-      }).catch(function(){});
-    }catch(e){}
-  };
-  var go=function(){setTimeout(check,1200);};
-  if(document.readyState==="complete")go();else addEventListener("load",go);
-}catch(e){}
-})();</script></head><body><main class="wrap">
+</style></head><body><main class="wrap">
 <div class="top"><span>Ahmed Elnajar — Plastic Surgeon</span><a href="/consultation/">احجز استشارة</a></div>
 <div class="kicker">قرار واعٍ · حدود واضحة</div><h1>الدكتور اللي بيقول لأ</h1>
 <p class="sub">مش كل طلب بيتنفذ، ومش كل «لأ» رفض. أحياناً «لأ» هي أول خطوة في نتيجة آمنة تليق بيك. اسمع المواقف بصوتي، أو اقرأها.</p>

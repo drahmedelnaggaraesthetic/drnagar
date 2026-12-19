@@ -107,27 +107,7 @@ h1 b{color:#e9d5a8;font-weight:600}
 .sw{width:60px;height:36px}.sw i{width:26px;height:26px}.sw.on i{transform:translateX(-24px)}
 @media(prefers-reduced-motion:reduce){.talk.listening{animation:none}}
 #qa{display:none}
-</style><script>/* build self-update: a tab that was restored from cache checks the live build once
-   after load and reloads itself a single time when the build moved on. */
-(function(){var B="20261220j";
-try{
-  if(sessionStorage.getItem("dreBuild")===B)return;
-  var check=function(){
-    try{
-      fetch("/build.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
-        var s=(t||"").trim();
-        if(!s||s===B)return;if(!/^[0-9a-zA-Z._-]{4,40}$/.test(s))return;var rt=document.getElementById("root");if(!rt||!rt.children.length)return;if(sessionStorage.getItem("dreBuildReloads"))return;
-        if(sessionStorage.getItem("dreBuildTried")===s)return;
-        sessionStorage.setItem("dreBuildTried",s);
-        sessionStorage.setItem("dreBuildReloads","1");
-        location.reload();
-      }).catch(function(){});
-    }catch(e){}
-  };
-  var go=function(){setTimeout(check,1200);};
-  if(document.readyState==="complete")go();else addEventListener("load",go);
-}catch(e){}
-})();</script></head><body>
+</style></head><body>
 <div class="wrap">
   <div class="top"><a href="/">الرئيسية</a><button class="nightbtn" id="nightBtn" type="button">وضع الليل والهمس</button></div>
   <header class="hero">

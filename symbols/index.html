@@ -595,27 +595,7 @@ main:before{opacity:.20;filter:saturate(.55) contrast(1.1) brightness(.44)}
 <link rel="stylesheet" href="/assets/clinic-fixes-20261215.css?v=20261220j"><style>/* 2026-12-20 no horizontal overflow */
 html,body{overflow-x:hidden}
 body{max-width:100vw}
-</style><script>/* build self-update: a tab that was restored from cache checks the live build once
-   after load and reloads itself a single time when the build moved on. */
-(function(){var B="20261220j";
-try{
-  if(sessionStorage.getItem("dreBuild")===B)return;
-  var check=function(){
-    try{
-      fetch("/build.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
-        var s=(t||"").trim();
-        if(!s||s===B)return;if(!/^[0-9a-zA-Z._-]{4,40}$/.test(s))return;var rt=document.getElementById("root");if(!rt||!rt.children.length)return;if(sessionStorage.getItem("dreBuildReloads"))return;
-        if(sessionStorage.getItem("dreBuildTried")===s)return;
-        sessionStorage.setItem("dreBuildTried",s);
-        sessionStorage.setItem("dreBuildReloads","1");
-        location.reload();
-      }).catch(function(){});
-    }catch(e){}
-  };
-  var go=function(){setTimeout(check,1200);};
-  if(document.readyState==="complete")go();else addEventListener("load",go);
-}catch(e){}
-})();</script></head>
+</style></head>
 <body>
 <div class="light" aria-hidden="true"></div>
 <div class="pre" id="pre" aria-hidden="true">
