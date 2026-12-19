@@ -40,13 +40,15 @@ svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:12;overflow:vis
 .hello{font-family:KufiLight;font-weight:300;font-size:28px;line-height:1.5;text-shadow:0 2px 18px #000;white-space:nowrap}
 .hello em{font-style:normal;color:#e8cd97}
 .voice{font-size:11.5px;font-weight:300;line-height:1.95;color:#e9dcbf;max-width:212px;text-shadow:0 1px 10px #000}
-.bottom{position:absolute;right:0;left:0;bottom:0;z-index:30;height:68dvh;background:linear-gradient(180deg,rgba(10,12,18,.96),#05070c 18%);border-top:1px solid rgba(220,191,141,.35);padding:20px 24px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;transition:height .35s cubic-bezier(.22,.8,.24,1)}
-.stage.kb .bottom{height:82dvh}
-.q{font-size:22px!important;line-height:1.5!important}
-.ans .body{font-size:15px;line-height:1.85}
+.bottom{position:absolute;right:0;left:0;bottom:0;z-index:30;height:62dvh;background:linear-gradient(180deg,transparent,rgba(3,5,8,.62) 10%,rgba(2,4,7,.94) 30%,#020407 52%);padding:38px 28px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;opacity:0;animation:bin 1s ease 1.15s forwards}
+@keyframes bin{to{opacity:1}}
+.stage.kb .bottom{height:86dvh;background:linear-gradient(180deg,transparent,rgba(2,4,7,.94) 18%,#020407 40%)}
+.reflect{position:absolute;left:16%;top:33%;z-index:15;font-family:KufiLight;font-weight:300;font-size:17px;color:rgba(240,248,255,.92);text-shadow:0 0 14px rgba(200,228,255,.85),0 0 34px rgba(160,205,245,.5);transform:rotate(-2.5deg);filter:blur(.4px);opacity:0;animation:bin 1.2s ease 1.5s forwards;pointer-events:none;max-width:52%}
+.q{font-size:24px!important;line-height:1.5!important;text-shadow:0 2px 20px #000}
+.ans .body{font-size:14.5px;line-height:1.85}
 .row{padding:12px 0}
-.askrow button{padding:11px 22px;min-height:44px;font-size:14.5px}
-.askrow input{padding:11px 16px;font-size:14.5px;min-height:44px}
+.askrow button{flex:none;background:transparent;color:var(--gold);border:0;border-bottom:1px solid rgba(220,191,141,.8);border-radius:0;font-family:KufiLight,sans-serif;font-size:15px;padding:10px 2px;cursor:pointer;min-height:44px}
+.askrow input{flex:1;min-width:0;background:transparent;border:0;border-bottom:1px solid rgba(220,191,141,.45);border-radius:0;color:var(--ivory);font-family:KufiLight,sans-serif;font-size:15px;padding:10px 2px;outline:none}
 .foot{margin-top:12px;padding-top:12px}
 .q{font-family:KufiLight;font-weight:300;font-size:31px;line-height:1.45;color:var(--ivory)}
 .q em{font-style:normal;color:var(--gold)}
@@ -61,7 +63,8 @@ svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:12;overflow:vis
 .row+.row{border-top:1px solid rgba(247,240,225,.13)}
 .row .lbl{width:64px;flex:none;padding-top:3px}
 @media (max-height:730px){
- .bottom{height:72dvh}
+ .bottom{height:64dvh;padding-top:30px}
+ .reflect{top:30%;font-size:15px}
  .rail{top:84px;bottom:118px}.presence{padding-bottom:8px}.presence small{display:none}
  .item{padding:6px 0 5px}.item:before{top:24px}.item b{font-size:21px;margin-top:3px}
  .item .n{font-size:20px}.item .s{font-size:10.5px}.tapring{top:196px}
@@ -71,15 +74,13 @@ svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:12;overflow:vis
 }
 
 .panel{flex:1;display:flex;flex-direction:column;min-height:0}
-#ansBox{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none;min-height:0}
+#ansBox{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none;min-height:0}
 #ansBox::-webkit-scrollbar{display:none}
 .panel::-webkit-scrollbar{display:none}
-.askrow{display:flex;gap:10px;align-items:center;margin-top:14px;border-top:1px solid rgba(220,191,141,.3);padding-top:14px}
-.askrow input{flex:1;min-width:0;background:rgba(247,240,225,.06);border:1px solid rgba(220,191,141,.35);border-radius:999px;
- color:var(--ivory);font-family:KufiLight,sans-serif;font-size:15px;padding:12px 18px;outline:none}
+.askrow{display:flex;gap:18px;align-items:center;margin-top:6px;padding-top:8px}
+.askrow input{flex:1;min-width:0;background:transparent;border:0;border-bottom:1px solid rgba(220,191,141,.45);border-radius:0;color:var(--ivory);font-family:KufiLight,sans-serif;font-size:15px;padding:10px 2px;outline:none}
 .askrow input::placeholder{color:rgba(247,240,225,.45)}
-.askrow button{flex:none;background:linear-gradient(180deg,#e6c98c,#c39a55);color:#241a0c;border:0;border-radius:999px;
- font-family:KufiLight,sans-serif;font-size:15px;padding:12px 20px;cursor:pointer;min-height:46px}
+.askrow button{flex:none;background:transparent;color:var(--gold);border:0;border-bottom:1px solid rgba(220,191,141,.8);border-radius:0;font-family:KufiLight,sans-serif;font-size:15px;padding:10px 2px;cursor:pointer;min-height:44px}
  font-family:KufiLight,sans-serif;font-size:13px;padding:7px 14px;cursor:pointer;min-height:36px}
 .ans{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s cubic-bezier(.22,.8,.24,1)}
 .ans.show{opacity:1;transform:none}
@@ -106,7 +107,7 @@ st.innerHTML=`
 ${pts.map((p,i)=>{const[x,y]=P(p[0],p[1]);return `<circle class="star ${i%2?'cool':''}" data-i="${i}" cx="${x}" cy="${y}" r="3"/>`}).join('')}
 <circle class="halo" id="halo" cx="${46*3.93}" cy="${34*8.52}" r="17"/>
 </svg>
-<div class="glass"></div></div>
+<div class="glass"></div><div class="reflect" id="reflect">التورّم ده طبيعي؟</div></div>
 <div class="chrome"><b>مكتب سمر</b><span id="closeBtn" style="cursor:pointer">اسحبي ✕</span></div>
 <div class="rail" id="rail"><div class="spine"></div>
 <div class="presence"><div class="online"><span class="dotlive"></span>سمر على مكتبها</div><small>اكتبي سؤالك، وهي ترد عليكِ</small></div>
@@ -167,7 +168,7 @@ document.getElementById('backBtn').addEventListener('click',()=>parent.postMessa
 document.getElementById('closeBtn').addEventListener('click',()=>parent.postMessage({type:'close'},'*'));
 
 </script>
-<script src="../assets/qa-data.js?v=20261219g"></script>
+<script src="../assets/qa-data.js?v=20261219h"></script>
 <script>
 (function(){
 const norm=x=>(x||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').trim();
@@ -176,7 +177,7 @@ const box=document.getElementById('ansBox'),input=document.getElementById('qInpu
 function row(lbl,txt,cls){return '<div class="row"><span class="lbl '+(cls||'')+'">'+lbl+'</span><span class="body">'+txt+'</span></div>'}
 function show(html){box.innerHTML='<div class="ans" id="ans">'+html+'</div>';
  requestAnimationFrame(()=>{document.getElementById('ans').classList.add('show');panel.scrollTop=0;});}
-function ask(q){q=(q||'').trim();if(!q)return;const n=norm(q);
+function ask(q){q=(q||'').trim();if(!q)return;const n=norm(q);const rf=document.getElementById('reflect');if(rf)rf.textContent=q.length>26?q.slice(0,26)+'…':q;
  if((window.SAMAR_DANGER||[]).some(d=>n.includes(norm(d)))){
   show('<div class="q">دي علامة ما تستناش <em>إجابة عامة</em></div><div class="rows">'
    +row('تواصلي الآن','كلمي العيادة فورًا ووصفي العرض وتوقيته وإجراءك، أو اطلبي رعاية عاجلة لو الأعراض شديدة أو بتزيد.','w')
@@ -200,4 +201,4 @@ input.addEventListener('focus',()=>document.getElementById('stage').classList.ad
 input.addEventListener('blur',()=>document.getElementById('stage').classList.remove('kb'));
 ask('هو التورم ده طبيعي؟');
 })();
-</script><script src="../assets/swipe.js?v=20261219g"></script></body></html>
+</script><script src="../assets/swipe.js?v=20261219h"></script></body></html>
