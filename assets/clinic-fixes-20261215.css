@@ -318,3 +318,13 @@ html.dre-typing .dre-desk-fab, html.dre-desk-open .dre-desk-fab{opacity:0;pointe
   background:transparent;color:#e6c98c;font:600 14px/1 inherit;cursor:pointer}
 .dre-desk-overlay.err .dre-desk-esc,.dre-desk-overlay.slow .dre-desk-esc{display:inline-block}
 @media(prefers-reduced-motion:reduce){.dre-desk-spin{animation:none}.dre-desk-frame,.dre-desk-load{transition:none}}
+
+/* 2026-12-20: the hero title is the real markup, always visible and three lines as authored.
+   The motion clone is a second copy: it dropped the <br> inside <em> (so it drew two lines)
+   and its line boxes clipped the Arabic descenders. The title must not depend on it. */
+html body .dre7-cover h1.dre7-title{color:#f7efe0!important;opacity:1!important;visibility:visible!important}
+html body .dre7-cover h1.dre7-title>*{color:inherit!important;-webkit-text-fill-color:currentColor!important}
+html body .dre7-cover h1.dre7-title em{color:#e9cd8f!important}
+html[lang^="en"] body .dre7-cover h1.dre7-title{color:#f8f2e6!important}
+html body .dre7-cover .dre-mo-title{display:none!important}
+html body .dre7-cover h1.dre7-title br{display:block}

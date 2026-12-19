@@ -782,6 +782,36 @@
     new MutationObserver(function () { mount(); navLink(); bookCta(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
 
+  /* 2026-12-20: the hero title must never depend on the motion layer. This belt removes any
+     mo-src state, drops a motion clone and restores the authored colours, on every load,
+     on bfcache restore and on every route change. */
+  function cleanHeroTitle() {
+    var hs = document.querySelectorAll('.dre7-cover h1.dre7-title');
+    for (var i = 0; i < hs.length; i++) {
+      var h = hs[i];
+      if (h.classList.contains('mo-src')) h.classList.remove('mo-src');
+      var clones = h.querySelectorAll('.dre-mo-title');
+      for (var j = 0; j < clones.length; j++) { if (clones[j].parentNode) clones[j].parentNode.removeChild(clones[j]); }
+      h.style.setProperty('color', '#f7efe0', 'important');
+      h.style.setProperty('-webkit-text-fill-color', 'currentColor', 'important');
+      h.style.setProperty('opacity', '1', 'important');
+      var kids = h.querySelectorAll('*');
+      for (var k = 0; k < kids.length; k++) {
+        kids[k].style.removeProperty('-webkit-text-fill-color');
+        kids[k].style.removeProperty('color');
+        kids[k].style.removeProperty('opacity');
+      }
+      var em = h.querySelector('em');
+      if (em) em.style.setProperty('color', '#e9cd8f', 'important');
+    }
+  }
+  try {
+    cleanHeroTitle();
+    document.addEventListener('DOMContentLoaded', cleanHeroTitle);
+    addEventListener('pageshow', cleanHeroTitle);
+    setInterval(cleanHeroTitle, 1200);
+  } catch (e) {}
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();

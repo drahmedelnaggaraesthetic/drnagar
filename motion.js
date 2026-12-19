@@ -10,6 +10,9 @@
      we append one absolutely-positioned clone overlay and rebuild it on language flip. */
   const buildMask = (h) => {
     if (h.closest('.dre-mo-title')) return;
+    /* 2026-12-20: the hero title is never split. The clone dropped the <br> inside <em>
+       and its line boxes clipped the Arabic descenders, so the real title stays as authored. */
+    if (h.closest('.dre7-cover')) return;
     const existing = h.querySelector(':scope > .dre-mo-title');
     /* Real title text, excluding any overlay clone (the clone doubles textContent). */
     const cloneless = h.cloneNode(true);

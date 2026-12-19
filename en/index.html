@@ -949,7 +949,7 @@ addEventListener("pageshow",function(e){
  document.head.append(preload);
  loadScript(); void loadStyles().catch(() => send('load-failed', null));
  const motionScript = document.createElement('script');
- motionScript.src = assetURL('motion.js?v=20261220b'); motionScript.defer = true;
+ motionScript.src = assetURL('motion.js?v=20261220m'); motionScript.defer = true;
  document.body.append(motionScript);
  send('handshake', null);
  send('modal-viewport', null);
