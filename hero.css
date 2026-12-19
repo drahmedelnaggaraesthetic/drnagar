@@ -358,3 +358,22 @@ html[lang^="en"] body .dre7-cover .dre-wafab span{font-family:'HeroKMR5','GT Ame
 
 /* Footer social links + disclaimer removed at the doctor's request (2026-12-19) */
 .dre5-social,.dre-clinical-note{display:none!important}
+
+/* 2026-12-19 doctor screenshot: headline clipped at edges, 2027 tag over
+   headline, at his iPhone viewport. Fluid widths/type, tag raised clear. */
+@media (max-width:430px){
+ html[lang^="ar"] body .dre7-cover .dre7-cover-inner > div:has(> h1){right:20px;left:20px;width:auto}
+ html[lang^="ar"] body .dre7-cover .dre7-title,
+ html[lang^="ar"] body .dre7-cover .dre-mo-title{font-size:clamp(32px,11.2vw,46px);line-height:1.28}
+ html[lang^="ar"] body .dre7-cover .dre7-title em,
+ html[lang^="ar"] body .dre7-cover .dre-mo-title .dre-mo-line:nth-child(2) .dre-mo-in{font-size:clamp(34px,12vw,50px);line-height:1.28}
+ html[lang^="ar"] body .dre7-cover .dre7-cover-inner > div:has(> .dre7-lead){right:22px;left:22px;width:auto}
+ html[lang^="ar"] body .dre7-cover .dre5-btn-gold.dre5-btn-gold{left:17px;right:17px;width:auto}
+ html[lang^="ar"] body .dre7-cover .dre5-btn-line.dre5-btn-line{left:19px;right:19px;width:auto}
+ html body .dre7-cover .dre7-cover-inner > div:has(> .dre7-cover-figure),
+ html body .dre7-cover .dre7-cover-figure,
+ html body .dre7-cover .dre7-cover-frame{width:100vw}
+ html[lang^="ar"] body .gb-thread{height:146px!important}
+ html[lang^="ar"] body .gb-pin{top:142px!important}
+ html[lang^="ar"] body .gb-swing{top:146px!important}
+}

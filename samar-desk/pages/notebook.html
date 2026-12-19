@@ -112,6 +112,14 @@ html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-
 @media (max-height:740px){.stack{top:104px;width:min(78vw,300px)}.head{top:70px}.dots{top:80px}}
 @media (max-height:660px){.stack{top:100px;width:min(74vw,278px)}.back{font-size:15px;padding:13px 15px;min-height:46px}}
 .mark{animation:none}
+
+/* 2026-12-19 deep review: NO previous-text flash. Hiding is instant
+   (transition only when appearing), reset kills transitions. */
+.word{transition:none}
+.word.on{transition:opacity .35s ease,transform .35s ease}
+.title{transition:none}.title.on{transition:opacity .45s ease}
+.endRow{transition:none}.endRow.show{transition:opacity .6s ease}
+.paper.resetting,.paper.resetting *{transition:none!important}
 </style></head><body>
 <div class="stage" id="stage">
  <div class="photo"></div><div class="dim"></div><div class="shadeR"></div>
@@ -169,9 +177,11 @@ function layout(e=0){
  [...dots.children].forEach((x,i)=>x.classList.toggle('on',i<=cur));
  document.getElementById('hint').textContent=cur===9?'دي آخر روشتة':'شدّي الشريط الذهبي… الروشتة تنسحب بميل وتظهر اللي بعدها';}
 function resetPaper(i){const el=papers[i];if(!el)return;
+ el.classList.add('resetting');
  el.querySelectorAll('.word').forEach(w=>w.classList.remove('on'));
  el.querySelector('.title').classList.remove('on');
- el.querySelector('.endRow').classList.remove('show');}
+ el.querySelector('.endRow').classList.remove('show');
+ void el.offsetWidth;el.classList.remove('resetting');}
 function writeIn(i,fast){writeTimers.forEach(clearTimeout);writeTimers=[];
  const el=papers[i],words=[...el.querySelectorAll('.word')];
  resetPaper(i);
@@ -213,4 +223,4 @@ layout(0);window.__setT(0);
 if(q.get('state')==='final'){window.__setT(2.15);writeIn(0,'instant');}
 if(q.has('slide')){cur=Math.min(9,Math.max(0,parseInt(q.get('slide'))-1));window.__setT(2.15);layout(0);writeIn(cur,'instant');}
 addEventListener('message',e=>{if(e.data&&e.data.type==='restart')restart();});
-</script><script src="../assets/swipe.js?v=20261219r"></script></body></html>
+</script><script src="../assets/swipe.js?v=20261219s"></script></body></html>

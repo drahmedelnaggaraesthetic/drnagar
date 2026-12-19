@@ -114,7 +114,7 @@ function render(t){
    el.style.transform=`translateX(${out*26}px)`;});
  document.getElementById('shadeR').style.opacity=1-out;
  const push=ease(seg(t,.21,.58));
- document.getElementById('scene').style.transform=`scale(${1+push*.09})`;
+ document.getElementById('scene').style.transform='none';
  const ph=document.getElementById('photo');
  ph.style.filter=`brightness(${.94-push*.44}) saturate(${.96-push*.31})`;
  const th=document.getElementById('thread');
@@ -137,4 +137,4 @@ render(0);
 const pages=['screen','calendar','notebook'];
 document.querySelectorAll('.item').forEach((el,i)=>{el.style.cursor='pointer';el.addEventListener('click',()=>parent.postMessage({type:'open',page:pages[i]},'*'))});
 document.getElementById('closeBtn').addEventListener('click',()=>parent.postMessage({type:'close'},'*'));
-</script><script src="../assets/swipe.js?v=20261219r"></script></body></html>
+</script><script src="../assets/swipe.js?v=20261219s"></script></body></html>
