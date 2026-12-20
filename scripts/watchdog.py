@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Post-publish watchdog for drelnajar.online.
+
+Checks the live site the way an iPhone sees it, twice before it acts, and rolls main
+back to the stable tag only when the same break repeats.
+
+  python3 scripts/watchdog.py                    # check only
+  python3 scripts/watchdog.py --rollback         # check, confirm, then roll back on failure
+  python3 scripts/watchdog.py --expect-build 20261220k
+
+Geometry is asserted exactly only where it was measured (Arabic home at 390x844).
+Other widths and the English home are checked for structure, not pixel equality.
+"""
+import argparse
+import datetime
+import os
+import subprocess
+import sys
+
+LIVE = os.environ.get('WATCHDOG_BASE', 'https://drelnajar.online')
+
+# path, width, height, kind   kind: arhome | enhome | route | desk
+PAGES = [
+    ('', 390, 844, 'arhome'),
+    ('', 393, 852, 'home'),
+    ('face/', 390, 844, 'route'),
+    ('travel/', 390, 844, 'route'),
+    ('consultation/', 393, 852, 'route'),
+    ('en/', 390, 844, 'enhome'),
+    ('samar-desk/', 390, 844, 'desk'),
+]
+
+TITLE_390 = [17, 429, 353, 171]
+CARDS_390 = [[14, 1240], [14, 1424], [14, 1608]]
+
+
+def probe(pg, path, w, h):
+    errs, bad = [], []
+    pg.on('pageerror', lambda e: errs.append(str(e)[:90]))
+    pg.on('response', lambda r: bad.append(f'{r.status} {r.url[-40:]}') if r.status >= 400 else None)
+    resp = pg.goto(f'{LIVE}/{path}', wait_until='load', timeout=45000)
+    pg.wait_for_timeout(2600)
+    st = pg.evaluate("""() => {
+        const d = document.documentElement;
+        const S = document.getElementById('h7-shell');
+        const t = document.querySelector('#h7-shell .dre7-title');
+        const r = t ? t.getBoundingClientRect() : null;
+        return {
+          clip: d.scrollWidth - d.clientWidth,
+          shell: S ? getComputedStyle(S).display : null,
+          build: d.getAttribute('data-build'),
+          title: r ? [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)] : null,
+          cards: [...document.querySelectorAll('.dre-m3-card')].map(c => {
+            const b = c.getBoundingClientRect();
+            return [Math.round(b.x), Math.round(b.y + scrollY)];
+          }),
+          wall: document.querySelectorAll('.dre7-cover-wall').length,
+        };
+    }""")
+    return resp, st, errs, bad
+
+
+def judge(path, w, h, kind, resp, st, errs, bad):
+    tag = f'/{path} @{w}x{h}'
+    f = []
+    if resp is None or resp.status >= 400:
+        return [f'{tag}: HTTP {getattr(resp, "status", "no response")}'], None
+    if errs:
+        f.append(f'{tag}: console errors {errs[:2]}')
+    if bad:
+        f.append(f'{tag}: HTTP failures {bad[:2]}')
+    if st['clip'] > 0:
+        f.append(f'{tag}: horizontal clipping {st["clip"]}px')
+    if kind in ('arhome', 'enhome', 'home'):
+        if st['shell'] != 'block':
+            f.append(f'{tag}: home shell missing (display {st["shell"]})')
+        if not st['title']:
+            f.append(f'{tag}: hero title not rendered')
+        if len(st['cards']) != 3:
+            f.append(f'{tag}: {len(st["cards"])} journey cards, expected 3')
+        if st['wall']:
+            f.append(f'{tag}: old hero wall rendered x{st["wall"]}')
+        if kind == 'arhome':
+            if st['title'] != TITLE_390:
+                f.append(f'{tag}: hero title {st["title"]} != {TITLE_390}')
+            if st['cards'] != CARDS_390:
+                f.append(f'{tag}: journey cards {st["cards"]} != {CARDS_390}')
+        elif st['title'] and not (400 < st['title'][1] < 470):
+            f.append(f'{tag}: hero title moved to y={st["title"][1]}')
+    elif kind == 'route':
+        if st['shell'] == 'block':
+            f.append(f'{tag}: home shell visible on a route')
+    elif kind == 'desk':
+        if not st['title'] and st['shell'] != 'block':
+            pass  # desk is its own page; structure checked by no-errors/clipping above
+    return f, st.get('build')
+
+
+def sweep():
+    from playwright.sync_api import sync_playwright
+    fails, builds = [], []
+    with sync_playwright() as p:
+        br = p.webkit.launch()
+        for path, w, h, kind in PAGES:
+            ctx = br.new_context(viewport={'width': w, 'height': h}, has_touch=True, is_mobile=True)
+            pg = ctx.new_page()
+            try:
+                resp, st, errs, bad = probe(pg, path, w, h)
+                f, build = judge(path, w, h, kind, resp, st, errs, bad)
+                fails.extend(f)
+                if build:
+                    builds.append(build)
+            except Exception as exc:  # noqa: BLE001
+                fails.append(f'/{path} @{w}x{h}: could not load ({str(exc)[:90]})')
+            ctx.close()
+        br.close()
+    return fails, builds
+
+
+def rollback(reason):
+    here = os.path.dirname(os.path.abspath(__file__))
+    tag = open(os.path.join(here, 'stable-tag.txt')).read().strip()
+    print(f'watchdog: rolling back to {tag}: {reason}')
+    r = subprocess.run(['sh', os.path.join(here, 'rollback.sh'), tag], capture_output=True, text=True)
+    print(r.stdout.strip()[-1200:])
+    if r.returncode != 0:
+        print('watchdog: ROLLBACK FAILED', r.stderr.strip()[-500:])
+        return False
+    print(f'watchdog: rollback pushed; {tag} is live again in ~90s')
+    return True
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--rollback', action='store_true')
+    ap.add_argument('--expect-build', default=None)
+    args = ap.parse_args()
+
+    stamp = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
+    fails, builds = sweep()
+    if fails and args.rollback:
+        print(f'[{stamp}] watchdog: {len(fails)} problem(s), re-checking in 25s before acting')
+        for f in fails:
+            print('  -', f)
+        import time
+        time.sleep(25)
+        again, builds = sweep()
+        if not again:
+            print(f'[{stamp}] WATCHDOG OK on re-check (first pass was a false alarm)')
+            return 0
+        print(f'[{stamp}] WATCHDOG FAILED ({len(again)}), confirmed twice')
+        for f in again:
+            print('  -', f)
+        rollback('; '.join(again[:3]))
+        return 1
+    if fails:
+        print(f'[{stamp}] WATCHDOG FAILED ({len(fails)})')
+        for f in fails:
+            print('  -', f)
+        return 1
+    if args.expect_build and builds and any(b != args.expect_build for b in builds):
+        print(f'[{stamp}] WATCHDOG FAILED: live build {sorted(set(builds))} != {args.expect_build}')
+        return 1
+    print(f'[{stamp}] WATCHDOG OK  ({len(PAGES)} live loads, build {sorted(set(builds))})')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

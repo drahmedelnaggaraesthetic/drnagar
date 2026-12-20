@@ -1,0 +1,21 @@
+#!/bin/sh
+# pre-push gate: refuses a push that breaks the site's invariants.
+# Bypass for an emergency: git push --no-verify
+#
+# Skips itself when the push carries no new commits (tag-only push).
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "0000000000000000000000000000000000000000" ] && continue
+  [ "$local_sha" = "$remote_sha" ] && continue
+  case "$local_ref" in
+    refs/tags/*) continue ;;
+  esac
+  echo "pre-push: running pre-flight on $(git rev-parse --short "$local_sha") ..." >&2
+  if ! sh "$(git rev-parse --show-toplevel)/scripts/preflight.sh"; then
+    echo "" >&2
+    echo "pre-push: BLOCKED. The site failed pre-flight, nothing was pushed." >&2
+    echo "pre-push: fix the lines above, or emergency override with: git push --no-verify" >&2
+    exit 1
+  fi
+done
+exit 0
