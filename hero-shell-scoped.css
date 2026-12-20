@@ -1,7 +1,7 @@
 /* shell-only copy of hero.css: every rule scoped to #h7-shell so route documents get the home geometry and nothing else */
 /* first: the cover photograph. A route document re-renders the home without the app's own figure, so the shell paints the photo itself at the app's own rect [0,120,393,341]. */
 html body #h7-shell .dre7-cover-figure{left:3px}
-html body #h7-shell .dre7-cover-frame{background:url("/assets/JGDZ6EXT.webp") 50% 0%/100% 100% no-repeat}
+html body #h7-shell .dre7-cover-frame{background:url("/assets/JGDZ6EXT.webp") 50% 0%/100% 100% no-repeat!important;background-color:#0b0b0c!important}
 
 @font-face{font-family:'HeroAref';src:url('/assets/hero/fonts/ArefRuqaa_400_ar.woff2') format('woff2');font-display:block}
 @font-face{font-family:'HeroAref7';src:url('/assets/hero/fonts/ArefRuqaa_700_ar.woff2') format('woff2');font-display:block}
