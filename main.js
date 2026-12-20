@@ -19313,7 +19313,13 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       document.getElementById("journeys")?.scrollIntoView({ behavior: "smooth" });
     };
     return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dre5", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("section", { className: "dre7-cover", id: "top", children: [] }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("section", { className: "dre7-cover", id: "top", children: [/* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Reveal, { delay: 200, children: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("figure", { className: "dre7-cover-figure", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dre7-cover-frame", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("img", { src: HERO_COVER, alt: ar2 ? HERO_COVER_ALT_AR : HERO_COVER_ALT_EN }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("figcaption", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { children: ar2 ? "\u062F. \u0623\u062D\u0645\u062F \u0627\u0644\u0646\u062C\u0627\u0631 \xB7 \u062C\u0631\u0627\u062D \u0627\u0644\u062A\u062C\u0645\u064A\u0644 \u0648\u0627\u0644\u0625\u0635\u0644\u0627\u062D" : "DR. AHMED ELNAGAR \xB7 PLASTIC & RECONSTRUCTIVE SURGEON" }),
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("a", { href: "#journeys", onClick: scrollToJourneys, children: ar2 ? "\u0627\u0633\u062A\u0643\u0634\u0641 \u0627\u0644\u0631\u062D\u0644\u0627\u062A \u2193" : "EXPLORE \u2193" })
+          ] })
+        ] }) })] }),
       /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("div", { className: "dre7-frieze", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("img", { src: temple_wall_default, alt: "" }) }),
       /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dre7-sheet dre-ivory", children: [
         /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)("div", { className: "dre7-creds", dir: "ltr", children: [
