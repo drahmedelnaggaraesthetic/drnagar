@@ -22,7 +22,7 @@
       var vns = document.querySelectorAll('#smr-vn');
       for (var vi = 0; vi < vns.length; vi++) {
         var vn = vns[vi];
-        if (vn.dataset.h7hid !== '1') { vn.dataset.h7hid = '1'; vn.dataset.h7d = vn.style.display || ''; vn.style.display = 'none'; }
+        if (vn.dataset.h7hid !== '1') { vn.dataset.h7hid = '1'; vn.dataset.h7d = vn.style.display || ''; vn.style.setProperty('display','none','important'); }
       }
       if (!dsr && line) {
         var b = document.createElement('button');
@@ -63,7 +63,7 @@
       var vns2 = document.querySelectorAll('#smr-vn');
       for (var vj = 0; vj < vns2.length; vj++) {
         var vn2 = vns2[vj];
-        if (vn2.dataset.h7hid === '1') { vn2.style.display = vn2.dataset.h7d || ''; delete vn2.dataset.h7hid; }
+        if (vn2.dataset.h7hid === '1') { vn2.style.removeProperty('display'); if (vn2.dataset.h7d) vn2.style.display = vn2.dataset.h7d; delete vn2.dataset.h7hid; }
       }
       if (dsr && dsr.dataset.h7 === '1') dsr.remove();
       if (smr && smr.dataset.h7 === '1') smr.remove();
