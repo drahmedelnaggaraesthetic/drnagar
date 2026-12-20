@@ -1139,7 +1139,7 @@
       };
       var sizes = [full, Math.round(full * 0.86), Math.round(full * 0.76)];
       var baseY = vh - 26 - full;
-      var ys = [baseY, baseY - 12, baseY - 24, baseY - 38];
+      var ys = [baseY, baseY - 12, baseY - 24, baseY - 38, baseY - 60, baseY - 84, baseY - 110, baseY - 140, baseY - 175];
       for (var si = 0; si < sizes.length; si++) {
         var s = sizes[si];
         for (var yi = 0; yi < ys.length; yi++) {
