@@ -19,6 +19,8 @@
     var cta = hd.querySelector('.dre-brandcta');
 
     if (shellOn()) {
+      var vn = document.getElementById('smr-vn');
+      if (vn && vn.dataset.h7hid !== '1') { vn.dataset.h7hid = '1'; vn.dataset.h7d = vn.style.display || ''; vn.style.display = 'none'; }
       if (!dsr && line) {
         var b = document.createElement('button');
         b.type = 'button';
@@ -55,6 +57,8 @@
         cta.textContent = CTA;
       }
     } else {
+      var vn2 = document.getElementById('smr-vn');
+      if (vn2 && vn2.dataset.h7hid === '1') { vn2.style.display = vn2.dataset.h7d || ''; delete vn2.dataset.h7hid; }
       if (dsr && dsr.dataset.h7 === '1') dsr.remove();
       if (smr && smr.dataset.h7 === '1') smr.remove();
       if (cta && cta.dataset.h7 === '1') {
