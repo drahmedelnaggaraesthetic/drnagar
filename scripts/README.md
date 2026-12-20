@@ -20,6 +20,11 @@ Full run: 16 routes + 2 homes, about 35 s. `--quick` covers 6 routes, about 15 s
 `scripts/watchdog.py` — checks the live site at 390x844 and 393x852, plus `/en/` and
 `/samar-desk/`, and rolls `main` back to the stable tag when a break is confirmed twice.
 
+**Cadence: every 30 minutes** (monitoring wake), so a broken edit from Muse is caught and
+reverted inside half an hour. Each fire runs `--auto`: the light check (2 loads: the Arabic
+home at 390x844 and `/face/`, about 10 s) every 30 minutes, and the full sweep (7 loads) in
+the first quarter of each hour. The full sweep can also be run by hand at any time.
+
 ## 3. Known-good point
 Git tag `stable-20261220k` = commit `4a3289d9`, the build the user reviewed and approved.
 `scripts/rollback.sh` returns `main` to it (`git reset --hard` + force push).

@@ -254,3 +254,5 @@ header.dre-masthead .dre-brandcta,a.dre-brandcta{font-size:12.5px !important}
 /* Hero CTA font: Readex Pro, Arabic only (Dr. Elnagar approved Dec 10 2026 - Cairo's "ونلا" cluster reads as "ول" at 13-14px).
    12px keeps both hero buttons on one line at 390px (13px Readex is 217px wide and wraps the row); the pill keeps its size. */
 html[dir="rtl"] .dre5-hero-ctas .dre5-btn-gold span{ font-family:"Readex Pro",Cairo,sans-serif !important; font-size:12px !important; }
+
+@media (prefers-reduced-motion: reduce){body .dre-masthead.dre-masthead,body header.dre-masthead.dre-masthead{transition:none!important;animation:none!important}}

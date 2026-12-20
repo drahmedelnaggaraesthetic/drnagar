@@ -30,6 +30,12 @@ PAGES = [
     ('samar-desk/', 390, 844, 'desk'),
 ]
 
+# The two loads that matter most: the Arabic home at the reviewed width, and one route.
+QUICK = [
+    ('', 390, 844, 'arhome'),
+    ('face/', 390, 844, 'route'),
+]
+
 TITLE_390 = [17, 429, 353, 171]
 CARDS_390 = [[14, 1240], [14, 1424], [14, 1608]]
 
@@ -96,12 +102,13 @@ def judge(path, w, h, kind, resp, st, errs, bad):
     return f, st.get('build')
 
 
-def sweep():
+def sweep(pages=None):
     from playwright.sync_api import sync_playwright
     fails, builds = [], []
+    pages = pages or PAGES
     with sync_playwright() as p:
         br = p.webkit.launch()
-        for path, w, h, kind in PAGES:
+        for path, w, h, kind in pages:
             ctx = br.new_context(viewport={'width': w, 'height': h}, has_touch=True, is_mobile=True)
             pg = ctx.new_page()
             try:
@@ -134,17 +141,26 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--rollback', action='store_true')
     ap.add_argument('--expect-build', default=None)
+    ap.add_argument('--quick', action='store_true', help='two essential loads only (~10s)')
+    ap.add_argument('--auto', action='store_true', help='quick every run, full sweep in the first quarter of each hour')
     args = ap.parse_args()
 
-    stamp = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
-    fails, builds = sweep()
+    now = datetime.datetime.now()
+    stamp = now.strftime('%Y-%m-%d %H:%M')
+    pages = QUICK if args.quick else None
+    label = 'quick' if args.quick else 'full'
+    if args.auto:
+        full = now.minute < 15
+        pages = None if full else QUICK
+        label = 'full' if full else 'quick'
+    fails, builds = sweep(pages)
     if fails and args.rollback:
         print(f'[{stamp}] watchdog: {len(fails)} problem(s), re-checking in 25s before acting')
         for f in fails:
             print('  -', f)
         import time
         time.sleep(25)
-        again, builds = sweep()
+        again, builds = sweep(pages)
         if not again:
             print(f'[{stamp}] WATCHDOG OK on re-check (first pass was a false alarm)')
             return 0
@@ -161,7 +177,7 @@ def main():
     if args.expect_build and builds and any(b != args.expect_build for b in builds):
         print(f'[{stamp}] WATCHDOG FAILED: live build {sorted(set(builds))} != {args.expect_build}')
         return 1
-    print(f'[{stamp}] WATCHDOG OK  ({len(PAGES)} live loads, build {sorted(set(builds))})')
+    print(f'[{stamp}] WATCHDOG OK  ({label}, {len(pages or PAGES)} live loads, build {sorted(set(builds))})')
     return 0
 
 
