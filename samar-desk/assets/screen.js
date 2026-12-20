@@ -6,24 +6,6 @@ const tParam=qs.get('t');
    viewport size instead of floating outside it. */
 const pts=[[13,42],[20,36],[27,40],[34,35]];
 let d='';
-st.innerHTML=`
-<div class="scene" id="scene"><div class="photo" id="photo"></div><div class="dim"></div>
-<svg class="sky" id="sky" preserveAspectRatio="none">
-<path class="thread" id="thread" d=""/>
-${pts.map((p,i)=>`<circle class="star ${i%2?'cool':''}" data-i="${i}" r="3"/>`).join('')}
-<circle class="halo" id="halo" r="17"/>
-</svg>
-<div class="glass" id="glass"><div class="refl" id="refl">التورّم ده طبيعي؟</div></div></div>
-<div class="chrome"><b>مكتب سمر</b><span id="closeBtn">اسحبي ✕</span></div>
-<div class="bottom">
-  <div class="q fade" data-at=".68" id="qTitle">التورّم ده <em>طبيعي؟</em></div>
-  <div class="rows">
-    <div class="row fade" data-at=".76"><span class="lbl" id="lbl1">الطبيعي</span><span class="body" id="line1">تورّم يزيد أول ٣ أيام، ويهدى من الخامس.</span></div>
-    <div class="row fade" data-at=".83"><span class="lbl w" id="lbl2">انتبهي</span><span class="body" id="line2">حرارة، أو ألم بيزيد مش بيقلّ.</span></div>
-  </div>
-  <div class="askrow fade" data-at=".88"><input id="qInput" type="text" aria-label="سؤالك" autocomplete="off"><button id="askBtn" type="button">اسألي</button></div>
-  <div class="foot fade" data-at=".92"><span id="backBtn"><svg class="bk-arrow" width="48" height="12" viewBox="0 0 48 12" aria-hidden="true"><path d="M1 6h44M39 1.5 45.5 6 39 10.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>من هنا مكتب سمر</span></span><span class="src" id="srcLine">المصدر ظاهر · المكتبة الطبية</span></div>
-</div>`;
 function layout(){
  /* replicate background: url 18% 20%/cover on the 900x1125 hero photo */
  const W=st.clientWidth,H=st.clientHeight;
