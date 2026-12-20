@@ -50,4 +50,23 @@ path.innerHTML=labels.map(([t,i],n)=>`<div class="row"><b>0${n+1}</b><h3>${t}</h
 const msg=`مرحباً فريق عيادات د. أحمد النجار، دخلت غرفة القرار واخترت: ${D[cur][0]}. أسئلتي: ${D[cur][4]} أرغب في ترتيب استشارة.`;
 cta.href="https://wa.me/201210304060?text="+encodeURIComponent(msg);}
 render();
-</script></body></html>
+</script><script id="h7-homeguard">(function(){
+  var p=location.pathname;
+  if(p==='/'||p==='/index.html'||p==='/en/'||p==='/en/index.html') return;
+  if(document.getElementById('h7-shell')) return;
+  var done=false;
+  function isHome(){ var h=(location.hash||'').replace(/^#/,'').replace(/^\/en(?=\/|$)/,'').replace(/\/+$/,''); return h===''||h==='/'; }
+  function go(){
+    if(done||!isHome()) return;
+    if(document.getElementById('h7-shell')) return;
+    done=true;
+    var en=(document.documentElement.lang==='en')||/^\/en(\/|$)/.test(p);
+    try{ location.replace((en?'/en/':'/')+location.hash); }catch(e){ location.replace(en?'/en/':'/'); }
+  }
+  try{ ['pushState','replaceState'].forEach(function(k){ var o=history[k]; if(typeof o!=='function') return;
+    history[k]=function(){ var r=o.apply(this,arguments); setTimeout(go,0); return r; }; }); }catch(e){}
+  addEventListener('popstate', function(){ setTimeout(go,0); setTimeout(go,120); });
+  addEventListener('hashchange', function(){ setTimeout(go,0); });
+})();
+</script>
+</body></html>

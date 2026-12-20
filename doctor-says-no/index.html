@@ -64,4 +64,23 @@ document.querySelectorAll("audio").forEach(x=>{if(x!==a){x.pause();x.currentTime
 document.querySelectorAll(".play").forEach(x=>x.textContent="▶");
 if(a.paused){a.play();b.textContent="❚❚"}else{a.pause();b.textContent="▶"}});
 document.querySelectorAll("audio").forEach(a=>a.onended=()=>a.closest(".card").querySelector(".play").textContent="▶");
-</script></body></html>
+</script><script id="h7-homeguard">(function(){
+  var p=location.pathname;
+  if(p==='/'||p==='/index.html'||p==='/en/'||p==='/en/index.html') return;
+  if(document.getElementById('h7-shell')) return;
+  var done=false;
+  function isHome(){ var h=(location.hash||'').replace(/^#/,'').replace(/^\/en(?=\/|$)/,'').replace(/\/+$/,''); return h===''||h==='/'; }
+  function go(){
+    if(done||!isHome()) return;
+    if(document.getElementById('h7-shell')) return;
+    done=true;
+    var en=(document.documentElement.lang==='en')||/^\/en(\/|$)/.test(p);
+    try{ location.replace((en?'/en/':'/')+location.hash); }catch(e){ location.replace(en?'/en/':'/'); }
+  }
+  try{ ['pushState','replaceState'].forEach(function(k){ var o=history[k]; if(typeof o!=='function') return;
+    history[k]=function(){ var r=o.apply(this,arguments); setTimeout(go,0); return r; }; }); }catch(e){}
+  addEventListener('popstate', function(){ setTimeout(go,0); setTimeout(go,120); });
+  addEventListener('hashchange', function(){ setTimeout(go,0); });
+})();
+</script>
+</body></html>
