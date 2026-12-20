@@ -1098,12 +1098,19 @@
        to the nearest spot that is clear of every glyph, shrinking only if the screen leaves no
        room for the full size. */
     function fabInk() {
-      var cover = document.querySelector('#h7-shell .dre7-cover') || document.querySelector('#root .dre7-cover');
-      if (!cover) return [];
-      var els = cover.querySelectorAll('h1, .h7-cairo, .dre7-lead, .h7-quiet span, .h7-scroll span, .dre5-btn-gold span, .dre5-btn-line span, .dre7-overline');
+      /* every line of text on the page, not just the hero: the entry must never sit on a word */
+      var els = [document.body];
       var out = [];
       for (var i = 0; i < els.length; i++) {
-        var w = document.createTreeWalker(els[i], NodeFilter.SHOW_TEXT, null, false), n;
+        var w = document.createTreeWalker(els[i], NodeFilter.SHOW_TEXT, {
+          acceptNode: function (nd) {
+            var p = nd.parentElement;
+            if (!p || p.closest('.dre-desk-fab')) return NodeFilter.FILTER_REJECT;
+            var cs = getComputedStyle(p);
+            if (cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.opacity) === 0) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        }, false), n;
         while ((n = w.nextNode())) {
           if (!n.nodeValue || !n.nodeValue.trim()) continue;
           var rng = document.createRange();
