@@ -13,6 +13,7 @@ Other widths and the English home are checked for structure, not pixel equality.
 """
 import argparse
 import datetime
+import json
 import os
 import subprocess
 import sys
@@ -124,6 +125,27 @@ def sweep(pages=None):
     return fails, builds
 
 
+def perf_probe():
+    """Speed on the live home. Reported, never a reason to roll back on its own."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, here)
+    try:
+        from perfcheck import measure
+        budget = json.load(open(os.path.join(here, 'perf-budget-live.json')))
+        m = measure(LIVE + '/?wd=1')
+    except Exception as exc:  # noqa: BLE001
+        return [], None
+    over = [f'perf {k}: {m.get(k)} over ceiling {v}' for k, v in budget.items() if k in m and m.get(k, 0) > v]
+    line = (f'{datetime.datetime.now():%Y-%m-%d %H:%M} '
+            + ' '.join(f'{k}={m[k]}' for k in ('fcp_ms', 'lcp_ms', 'jank_ms', 'jank_n', 'js_kb', 'req_n') if k in m))
+    try:
+        with open(os.path.join(here, 'watchdog-perf.log'), 'a') as fh:
+            fh.write(line + '\n')
+    except OSError:
+        pass
+    return over, m
+
+
 def rollback(reason):
     here = os.path.dirname(os.path.abspath(__file__))
     tag = open(os.path.join(here, 'stable-tag.txt')).read().strip()
@@ -154,6 +176,7 @@ def main():
         pages = None if full else QUICK
         label = 'full' if full else 'quick'
     fails, builds = sweep(pages)
+    perf_over, perf_m = perf_probe()
     if fails and args.rollback:
         print(f'[{stamp}] watchdog: {len(fails)} problem(s), re-checking in 25s before acting')
         for f in fails:
@@ -173,11 +196,21 @@ def main():
         print(f'[{stamp}] WATCHDOG FAILED ({len(fails)})')
         for f in fails:
             print('  -', f)
+        for f in perf_over:
+            print('  -', f)
+        return 1
+    if perf_over:
+        print(f'[{stamp}] WATCHDOG SLOW ({len(perf_over)}) - reported only, no rollback for speed')
+        for f in perf_over:
+            print('  -', f)
         return 1
     if args.expect_build and builds and any(b != args.expect_build for b in builds):
         print(f'[{stamp}] WATCHDOG FAILED: live build {sorted(set(builds))} != {args.expect_build}')
         return 1
-    print(f'[{stamp}] WATCHDOG OK  ({label}, {len(pages or PAGES)} live loads, build {sorted(set(builds))})')
+    speed = ''
+    if perf_m:
+        speed = f' | perf fcp {perf_m.get("fcp_ms")}ms lcp {perf_m.get("lcp_ms")}ms jank {perf_m.get("jank_ms")}ms/{perf_m.get("jank_n")} js {perf_m.get("js_kb")}KB'
+    print(f'[{stamp}] WATCHDOG OK  ({label}, {len(pages or PAGES)} live loads, build {sorted(set(builds))}){speed}')
     return 0
 
 

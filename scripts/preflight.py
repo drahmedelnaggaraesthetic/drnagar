@@ -74,6 +74,22 @@ def static_checks(root):
     return fails
 
 
+def perf_check(base):
+    """Performance gate: the home must stay as fast as the approved build, measured locally."""
+    import json
+    here = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, here)
+    from perfcheck import measure
+    budget = json.load(open(os.path.join(here, 'perf-budget.json')))
+    try:
+        m = measure(base + '/?perf=1')
+    except Exception as exc:  # noqa: BLE001
+        return [f'perf: could not measure ({str(exc)[:80]})'], None
+    over = {k: (m.get(k), v) for k, v in budget.items() if k in m and m[k] > v}
+    fails = [f'perf {k}: {got} over budget {lim}' for k, (got, lim) in over.items()]
+    return fails, m
+
+
 def browser_checks(base, quick):
     from playwright.sync_api import sync_playwright
     fails = []
@@ -161,6 +177,10 @@ def main():
     try:
         bfails, notes = browser_checks(f'http://127.0.0.1:{port}', args.quick)
         fails.extend(bfails)
+        pfails, pm = perf_check(f'http://127.0.0.1:{port}')
+        fails.extend(pfails)
+        if pm:
+            notes.append('perf ' + ' '.join(f'{k}={pm[k]}' for k in ('fcp_ms', 'lcp_ms', 'jank_ms', 'js_kb', 'req_n') if k in pm))
     finally:
         httpd.shutdown()
 
@@ -170,6 +190,7 @@ def main():
             print('  -', f)
         return 1
     print(f'PREFLIGHT OK  ({len(notes)} routes, title and cards in place, shell only on the home)')
+    print('  ' + notes[-1] if notes and notes[-1].startswith('perf ') else '')
     return 0
 
 
