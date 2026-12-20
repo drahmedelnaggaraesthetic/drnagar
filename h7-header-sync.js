@@ -19,9 +19,13 @@
     var cta = hd.querySelector('.dre-brandcta');
 
     if (shellOn()) {
+      /* the shell carries its own #smr-vn inside the cover frame (it is part of the figure's
+         layout); only the app's copy outside the shell is the dock that has to step aside */
+      var S0 = document.getElementById('h7-shell');
       var vns = document.querySelectorAll('#smr-vn');
       for (var vi = 0; vi < vns.length; vi++) {
         var vn = vns[vi];
+        if (S0 && S0.contains(vn)) continue;
         if (vn.dataset.h7hid !== '1') { vn.dataset.h7hid = '1'; vn.dataset.h7d = vn.style.display || ''; vn.style.setProperty('display','none','important'); }
       }
       if (!dsr && line) {
