@@ -25,7 +25,11 @@
       var vns = document.querySelectorAll('#smr-vn');
       for (var vi = 0; vi < vns.length; vi++) {
         var vn = vns[vi];
-        if (S0 && S0.contains(vn)) continue;
+        if (S0 && S0.contains(vn)) {
+          /* the shell's own copy: hide it without collapsing the figure it sits in */
+          if (vn.dataset.h7vis !== '1') { vn.dataset.h7vis = '1'; vn.style.setProperty('visibility','hidden','important'); }
+          continue;
+        }
         if (vn.dataset.h7hid !== '1') { vn.dataset.h7hid = '1'; vn.dataset.h7d = vn.style.display || ''; vn.style.setProperty('display','none','important'); }
       }
       if (!dsr && line) {
@@ -68,6 +72,7 @@
       for (var vj = 0; vj < vns2.length; vj++) {
         var vn2 = vns2[vj];
         if (vn2.dataset.h7hid === '1') { vn2.style.removeProperty('display'); if (vn2.dataset.h7d) vn2.style.display = vn2.dataset.h7d; delete vn2.dataset.h7hid; }
+        if (vn2.dataset.h7vis === '1') { vn2.style.removeProperty('visibility'); delete vn2.dataset.h7vis; }
       }
       if (dsr && dsr.dataset.h7 === '1') dsr.remove();
       if (smr && smr.dataset.h7 === '1') smr.remove();
