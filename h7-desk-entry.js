@@ -159,7 +159,7 @@
         setTimeout(check, 150);
       })();
     });
-    frame.src = '/samar-desk/index.html?v=20261220a';
+    frame.src = '/samar-desk/index.html?v=20261220d';
   }
 
   function open() {
