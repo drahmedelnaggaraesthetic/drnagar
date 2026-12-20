@@ -31,33 +31,7 @@ function once(){
 addEventListener("pageshow",function(e){
   if(e.persisted){once();return}
   try{sessionStorage.removeItem("dreBf")}catch(x){}
-  if(navType()==="back_forward")once()})}catch(x){}})();</script><script id="h7-homeguard">(function(){
-  function isHome(){ var h=(location.hash||'').replace(/^#/,'').replace(/^\/en(?=\/|$)/,'').replace(/\/+$/,'')||'/'; return h==='/'; }
-  function go(){
-    if(!isHome()) return;
-    if(document.getElementById('h7-shell')) return;
-    var en=document.documentElement.lang==='en'||/^\/en(\/|$)/.test(location.pathname);
-    var home=(en?'/en/':'/');
-    if(/[?&]h7home=1/.test(location.search)){
-      if(!window.__h7retry){ window.__h7retry=1; try{ location.replace(home+location.hash); }catch(e){ location.reload(); } }
-      return;
-    }
-    try{ location.replace(home+'?h7home=1'+location.hash); }catch(e){ location.reload(); }
-  }
-  try{
-    ['pushState','replaceState'].forEach(function(k){
-      var orig=history[k]; if(typeof orig!=='function') return;
-      history[k]=function(){ var r=orig.apply(this,arguments); setTimeout(go,0); return r; };
-    });
-  }catch(e){}
-  if(document.readyState==='loading'){ addEventListener('DOMContentLoaded',go); } else { go(); }
-  addEventListener('hashchange', go);
-  addEventListener('popstate', function(){ go(); setTimeout(go,60); setTimeout(go,300); });
-  var iv=setInterval(function(){ if(document.getElementById('h7-shell')){ clearInterval(iv); return; } go(); }, 300);
-  setTimeout(function(){ clearInterval(iv); }, 20000);
-})();
-</script>
-</head><body>
+  if(navType()==="back_forward")once()})}catch(x){}})();</script></head><body>
 <div class="photo"><img src="team.webp" alt="الفريق الجراحي"></div>
 <main class="wrap"><div class="kicker">قرار واعٍ · حدود واضحة</div><h1>غرفة القرار</h1>
 <p class="sub">قرارك يُدرس مع فريقك الطبي، بهدوء، قبل أي خطوة. اختر ما يشغلك، وسنراجع معاً البدائل وحدودها.</p>
