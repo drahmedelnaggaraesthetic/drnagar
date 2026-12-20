@@ -1,0 +1,746 @@
+/* ==== h7-cards.css ==== */
+/* journey cards (01/02/03). One source: this file owns the look, h7-cards.js owns the behaviour, and the markup is a <template id="h7-cards"> in each document. Nothing here refers to the hero, the cover or the app's home render. */
+@font-face{font-family:'Kufi8b';src:url(/assets/kufi8b-light.woff2) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Kufi8b';src:url(/assets/kufi8b-medium.woff2) format('woff2');font-weight:500;font-display:swap}
+.dre-m3{padding:8px 0 4px}
+.dre-m3-head{font-family:'Kufi8b',Cairo,sans-serif;font-weight:300;font-size:22px;color:#1A1510;margin:0 4px 14px}
+.dre-m3-card{position:relative;margin:0 0 16px;overflow:hidden;background:#e9e0cf;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s}
+.dre-m3-card:active{transform:scale(.988)}
+.dre-m3-card.open{box-shadow:0 18px 44px rgba(60,45,25,.20)}
+.dre-m3-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.dre-m3-card.open .dre-m3-bg{transform:scale(1.05)}
+.dre-m3-veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(246,241,231,.97) 8%,rgba(246,241,231,.55) 42%,rgba(246,241,231,.08) 72%)}
+.dre-m3-top{position:relative;padding:18px 22px 22px;min-height:168px;display:flex;flex-direction:column;justify-content:flex-end}
+.dre-m3-num{position:absolute;top:12px;left:16px;color:#8a6838;font-family:Georgia,serif;font-size:14px;letter-spacing:.14em}
+.dre-m3-word{font-family:'Kufi8b',Cairo,sans-serif;font-weight:300;font-size:42px;line-height:1.5;margin:0;padding-bottom:2px;color:#261e14}
+.dre-m3-sub{color:#695840;font-family:Cairo,sans-serif;font-size:14px;line-height:1.7;margin:12px 0 0;max-width:78%}
+.dre-m3-seal{position:absolute;left:20px;bottom:20px;width:34px;height:34px;border:1px solid rgba(168,132,78,.75);border-radius:50%;background:rgba(255,253,247,.9);color:#8a6838;transition:background .3s}
+.dre-m3-seal::before,.dre-m3-seal::after{content:'';position:absolute;left:50%;top:50%;background:#8a6838;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.dre-m3-seal::before{width:13px;height:1.5px;transform:translate(-50%,-50%)}
+.dre-m3-seal::after{width:1.5px;height:13px;transform:translate(-50%,-50%)}
+.dre-m3-card.open .dre-m3-seal{background:#f0e0c0}
+.dre-m3-card.open .dre-m3-seal::after{transform:translate(-50%,-50%) scaleY(0)}
+.dre-m3-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .65s cubic-bezier(.22,1,.36,1)}
+.dre-m3-card.open .dre-m3-body{grid-template-rows:1fr}
+.dre-m3-inner{overflow:hidden;position:relative;padding:0 14px}
+.dre-m3-card.open .dre-m3-inner{padding-bottom:16px}
+.dre-m3-tile{display:block;text-decoration:none;color:#261e14;background:rgba(255,253,247,.86);border:1px solid rgba(168,132,78,.38);box-shadow:0 8px 22px rgba(60,45,25,.13);padding:18px 18px 16px;margin-bottom:12px;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .55s cubic-bezier(.22,1,.36,1),background .25s}
+.dre-m3-card.open .dre-m3-tile{opacity:1;transform:none}
+.dre-m3-card.open .dre-m3-tile:nth-child(1){transition-delay:.06s}
+.dre-m3-card.open .dre-m3-tile:nth-child(2){transition-delay:.13s}
+.dre-m3-card.open .dre-m3-tile:nth-child(3){transition-delay:.20s}
+.dre-m3-card.open .dre-m3-tile:nth-child(4){transition-delay:.27s}
+.dre-m3-tile.w1{width:76%;margin-inline-start:auto}.dre-m3-tile.w2{width:62%}
+.dre-m3-tile.w3{width:68%;margin-inline-start:auto}.dre-m3-tile.w4{width:72%}
+.dre-m3-tile strong{display:block;font-family:'Kufi8b',Cairo,sans-serif;font-weight:500;font-size:21px;line-height:1.5}
+.dre-m3-tile small{display:block;color:#695840;font-family:Cairo,sans-serif;font-size:14px;line-height:1.7;margin-top:8px}
+.dre-m3-tile:active{background:rgba(240,224,192,.94)}
+@media(prefers-reduced-motion:reduce){.dre-m3 *{transition:none!important}}
+
+/* ==== hero.css ==== */
+/* The hero's own faces. The build ships these declarations in hero-en.css / hero-ar.css, but
+   neither file is linked from index.html or en/index.html, so every Hero* family was missing
+   and every line that asked for one fell back to the page's GT America. They are declared
+   here, in the one stylesheet both documents load, against the same font files. */
+@font-face{font-family:'HeroAref';src:url('/assets/hero/fonts/ArefRuqaa_400_ar.woff2') format('woff2');font-display:block}
+@font-face{font-family:'HeroAref7';src:url('/assets/hero/fonts/ArefRuqaa_700_ar.woff2') format('woff2');font-display:block}
+@font-face{font-family:'HeroTj4';src:url('/assets/hero/fonts/site_Tajawal_400.woff2') format('woff2');font-display:block}
+@font-face{font-family:'HeroTj5';src:url('/assets/hero/fonts/site_Tajawal_500.woff2') format('woff2');font-display:block}
+@font-face{font-family:'HeroTj7';src:url('/assets/hero/fonts/site_Tajawal_700.woff2') format('woff2');font-display:block}
+@font-face{font-family:'HeroTj8';src:url('/assets/hero/fonts/site_Tajawal_800.woff2') format('woff2');font-display:block}
+@font-face{font-family:'HeroSeason';src:url('/assets/hero/fonts/site_SeasonMix_400.woff2') format('woff2');font-display:block}
+@font-face{font-family:'HeroSeason5';src:url('/assets/hero/fonts/site_SeasonMix_500.woff2') format('woff2');font-display:block}
+@font-face{font-family:'HeroKMR';src:url('/assets/hero/fonts/site_KMRMelangeGrotesk_400.woff2') format('woff2');font-display:block}
+@font-face{font-family:'HeroKMR5';src:url('/assets/hero/fonts/site_KMRMelangeGrotesk_500.woff2') format('woff2');font-display:block}
+@font-face{font-family:'HeroPlex';src:url('/assets/hero/fonts/site_PlexArabicDisplay_500.woff2') format('woff2');font-display:block}
+@font-face{font-family:'HeroPlex4';src:url('/assets/hero/fonts/site_PlexArabicDisplay_400.woff2') format('woff2');font-display:block}
+@font-face{font-family:'HeroGTA5';src:url('/assets/hero/fonts/site_GTAmerica_500.woff2') format('woff2');font-display:block}
+@font-face{font-family:'HeroGTA7';src:url('/assets/hero/fonts/site_GTAmerica_700.woff2') format('woff2');font-display:block}
+@font-face{font-family:'HeroKat';src:url('/assets/hero/fonts/Katibeh_400_ar.woff2') format('woff2');font-display:block}
+@font-face{font-family:'HeroNN7';src:url('/assets/hero/fonts/NotoNaskhArabic_700_ar.woff2') format('woff2');font-display:block}
+@font-face{font-family:'HeroNN4';src:url('/assets/hero/fonts/NotoNaskhArabic_400_ar.woff2') format('woff2');font-display:block}
+
+/* hero.css — restyles the app's own .dre7-cover to the approved 393 frame.
+   Loaded from index.html and en/index.html only, and scoped to the cover.
+
+   Two notes on specificity:
+   - Everything is scoped html body .dre7-cover… and, where the app's own rule is
+     class-heavy, the element's class is repeated (.dre5-btn-gold.dre5-btn-gold)
+     so the override wins on specificity, not on !important.
+   - !important appears only where the app's own stylesheet declares that exact
+     property !important (.dre7-lead margins/line-height/max-width, .dre-wafab
+     right/bottom). Nothing else on the page can override those. */
+
+/* the cover now ends just under the «ابدأ من حالتك» button: with the branches line and the
+   search bar gone the 920px box only held empty black. The height is set per language below,
+   because the Arabic lead runs one line lower than the English one. */
+html body .dre7-cover{position:relative;z-index:1;height:711px;overflow:visible}
+html body .dre7-cover .dre7-cover-inner{position:static;width:auto;height:auto;margin:0;padding:0}
+html body .dre7-cover .dre7-cover-inner > div{position:absolute;left:0;top:0;width:393px;height:0;margin:0;padding:0}
+
+/* ---------- headline ----------
+   The app paints the headline through its aria-hidden motion layer (.dre-mo-title)
+   and keeps the real h1 transparent underneath. The h1 keeps the text for screen
+   readers and sets the box; the layer paints it. */
+html body .dre7-cover .dre7-cover-inner h1{margin:0;position:relative;width:100%}
+html body .dre7-cover .dre7-cover-inner h1 .dre-mo-title{position:absolute;left:0;top:0;width:100%;
+  display:block;letter-spacing:0}
+html body .dre7-cover .dre-mo-title .dre-mo-line{display:block;overflow:visible;height:auto}
+html body .dre7-cover .dre-mo-title .dre-mo-in{display:block}
+html body .dre7-cover .dre7-title{letter-spacing:0}
+html body .dre7-cover .dre7-title em{display:block;font-style:normal}
+
+/* ---------- clinic block ---------- */
+html body .dre7-cover .dre7-overline.dre7-overline{display:block;position:relative;border:0;background:none;padding:0;
+  letter-spacing:0;text-transform:none;white-space:normal;animation:none}
+html body .dre7-cover .dre7-overline .h7-l1,
+html body .dre7-cover .dre7-overline .h7-l2{display:block}
+
+
+/* ---------- lead ---------- */
+html body .dre7-cover .dre7-lead{margin:0!important;max-width:none!important}
+
+/* ---------- ctas ---------- */
+html body .dre7-cover .dre5-hero-ctas{position:absolute;left:0;top:0;width:393px;height:0;display:block;margin:0}
+html body .dre7-cover .dre5-hero-ctas > a.dre5-btn{position:absolute;display:flex;align-items:center;
+  text-decoration:none;border-radius:15px;min-height:0;gap:0;transition:none}
+html body .dre7-cover .dre5-btn.dre5-btn-gold{background:linear-gradient(180deg,#f8ecc4 0%,#ecd39b 40%,#d2ac68 76%,#b0863f 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,244,214,.55),0 10px 26px -10px rgba(0,0,0,.8);border:0}
+html body .dre7-cover .dre5-btn.dre5-btn-gold b{display:flex;align-items:center;justify-content:center;
+  background:#171008;color:#f4e3b6;border-radius:9px;font-weight:400;line-height:1}
+html body .dre7-cover .dre5-btn.dre5-btn-line{border:1px solid rgba(211,175,109,.45);background:rgba(18,14,10,.4)}
+
+/* ---------- the branches line and the search bar: not in the hero any more ----------
+   main.css already hides the branches line inside the cover (.dre7-cover .dre5-hero-meta
+   {display:none!important}); this sheet used to force it back to flex, which is what put the
+   branches and the number under the CTA. That override is gone, so the app's own rule stands.
+   #dsr-bar is the app's own search trigger (search.js); the cover no longer shows it. */
+html body .dre7-cover #dsr-bar{display:none}
+
+/* ---------- portrait figure: kept, just under the fold ---------- */
+html body .dre7-cover .dre7-cover-figure{position:absolute;left:14px;top:720px;width:365px;margin:0}
+html body .dre7-cover .dre7-cover-frame{border-radius:14px;overflow:visible}
+html body .dre7-cover .dre7-cover-frame > img{border-radius:14px}
+
+/* ---------- nodes the app does not have ---------- */
+html body .dre7-cover .h7-rule{position:absolute;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(227,207,159,.06),rgba(227,207,159,.78) 2%,rgba(227,207,159,.78) 98%,rgba(227,207,159,.06))}
+html body .dre7-cover .h7-dia{position:absolute;width:7px;height:7px;border:1px solid rgba(227,207,159,.85);
+  transform:rotate(45deg);pointer-events:none}
+html body .dre7-cover .h7-cairo{position:absolute;font:400 6.73px/1 'KMR','GT America',sans-serif;
+  color:#e3cf9f;letter-spacing:.75em;pointer-events:none;white-space:nowrap}
+/* the quiet line: the tick sits in a hairline gold ring, the sentence in warm ivory
+   (his pick out of three) */
+html body .dre7-cover .h7-quiet{position:absolute;left:0;width:393px;display:flex;align-items:center;justify-content:center;
+  gap:9px;font:400 11.6px/1 'KMR','GT America',sans-serif;color:#efe3c9;pointer-events:none}
+html body .dre7-cover .h7-quiet svg{flex:0 0 auto;width:16px;height:16px;padding:4.5px;box-sizing:border-box;
+  border-radius:50%;border:1px solid rgba(211,175,109,.6);
+  background:radial-gradient(circle at 50% 28%,rgba(211,175,109,.2),rgba(211,175,109,.04))}
+html body .dre7-cover .h7-quiet svg path{stroke:#e6d2a4}
+html body .dre7-cover .h7-scroll{position:absolute;width:39px;text-align:center;
+  font:500 10px/1 'KMR5','GT America',sans-serif;color:#c8b592;letter-spacing:.1em;pointer-events:none}
+html body .dre7-cover .h7-scroll i{position:absolute;left:50%;top:4px;width:1px;height:78px;margin-left:-.5px;
+  background:linear-gradient(180deg,rgba(201,166,99,.9),rgba(201,166,99,.28) 46%,rgba(201,166,99,.05))}
+html body .dre7-cover .h7-scroll span{position:absolute;left:0;right:0;top:55px;display:block}
+html body .dre7-cover .h7-scroll i:before{content:'';position:absolute;left:-2px;top:-2px;width:5px;height:5px;
+  border-radius:50%;background:#e8cf94;box-shadow:0 0 7px rgba(232,207,148,.95);
+  animation:h7-dot 2.6s cubic-bezier(.45,0,.55,1) infinite}
+/* the scroll hint's dot travels the hairline and fades out above the word «مرر», so it never
+   crosses the word: it starts at the line's top and is gone by 46px, where the word begins at 55px. */
+@keyframes h7-dot{0%{transform:translateY(0);opacity:0}12%{opacity:1}64%{transform:translateY(34px);opacity:1}88%{transform:translateY(46px);opacity:0}100%{transform:translateY(46px);opacity:0}}
+
+/* ---------- dock: the app's own Quick booking link and Samar bubble, fixed in place ---------- */
+html body .dre-wafab{position:fixed;right:auto!important;bottom:auto!important;z-index:60;
+  width:145px!important;height:44px!important;max-width:none!important;
+  display:flex;align-items:center;justify-content:center;gap:8px;width:145px;height:44px;
+  padding:0;border-radius:999px;border:1px solid rgba(211,175,109,.45);background:rgba(18,14,10,.62);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);text-decoration:none;font-size:0}
+html body .dre-wafab svg{width:16px;height:16px;flex:0 0 auto;color:#e3cf9f}
+html body .dre-wafab span{font:500 13px/1 'KMR5','GT America',sans-serif;color:#efe6d6}
+html body .dre-wafab>span{display:inline!important}
+html body #smr-vn{position:fixed;z-index:60;width:208px;height:49px;
+  display:flex!important;flex-direction:row!important;direction:rtl;
+  align-items:center;justify-content:space-between;padding:0 14px;box-sizing:border-box;
+  border-radius:999px;border:1px solid rgba(211,175,109,.45);background:rgba(18,14,10,.62);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+html body #smr-vn .rw{position:static;left:auto;top:auto;display:flex;align-items:center;gap:7px;order:0;margin:0}
+html body #smr-vn .rw .av{position:static;display:block;width:30px;height:30px;flex:0 0 auto}
+html body #smr-vn .rw .av img{width:30px;height:30px;border-radius:50%;object-fit:cover;display:block}
+html body #smr-vn .rw .bub{display:flex;align-items:center;gap:7px;background:none;border:0!important;box-shadow:none!important;padding:0;cursor:pointer}
+html body #smr-vn .rw .bub .p{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;background:linear-gradient(140deg,#f4dfae,#cfa662);flex:0 0 auto}
+html body #smr-vn .rw .bub .d{display:none}
+/* the app wraps the waveform in its own rounded chip; the frame has the bars bare */
+html body #smr-vn .rw .bub .w{border:0;background:none;box-shadow:none;border-radius:0;padding:0}
+/* the app pins the label's font-size at 12.5px from a rule this sheet cannot outrank, so the
+   caption is scaled to the frame's size instead of fighting that rule */
+html body #smr-vn a.lb{position:static;left:auto;right:auto;top:auto;order:1;margin:0;zoom:.73;
+  font:400 12.5px/1 'KMR','GT America',sans-serif;
+  color:#cbbba0;text-decoration:none;white-space:nowrap}
+
+/* =================== ENGLISH =================== */
+html[lang^="en"] body .dre7-cover .dre7-cover-inner > div:has(> .dre7-overline){left:20px;top:226px;width:auto}
+html[lang^="en"] body .dre7-cover .dre7-overline.dre7-overline{text-align:left}
+html[lang^="en"] body .dre7-cover .dre7-overline .h7-l1{font:500 13.2px/17px 'HeroKMR5','GT America',sans-serif;color:#fbf6ec;text-align:left}
+html[lang^="en"] body .dre7-cover .dre7-overline .h7-l2{font:400 13px/16px 'HeroKMR5','GT America',sans-serif;text-align:left;color:#e3cf9f;
+  text-shadow:0 1px 2px rgba(0,0,0,.35)}
+html[lang^="en"] body .dre7-cover .dre7-cover-inner > div:has(> h1){left:21px;top:270px;width:372px}
+html[lang^="en"] body .dre7-cover .dre-mo-title .dre-mo-in,
+html[lang^="en"] body .dre7-cover .dre7-title em{white-space:nowrap}
+html[lang^="en"] body .dre7-cover .dre7-title{font:400 36.32px/35.71px 'HeroSeason','GT America',Georgia,serif;color:#f8f2e6;}
+html[lang^="en"] body .dre7-cover .dre7-title em{font:400 30.38px/35px 'HeroSeason','GT America',Georgia,serif;color:#e9cd8f}
+html[lang^="en"] body .dre7-cover .dre-mo-title{font:400 36.32px/35.71px 'HeroSeason','GT America',Georgia,serif;color:#f8f2e6;}
+html[lang^="en"] body .dre7-cover .dre-mo-title .dre-mo-line:nth-child(2) .dre-mo-in{
+  font:400 30.38px/35px 'Season','GT America',Georgia,serif;color:#e9cd8f}
+html[lang^="en"] body .dre7-cover .dre7-cover-inner > div:has(> .dre7-lead){left:20px;top:406px;width:305px}
+html[lang^="en"] body .dre7-cover .dre7-lead{font:400 14.6px/23.6px 'HeroKMR','GT America',sans-serif;color:#e6ddcd;line-height:23.6px!important}
+html[lang^="en"] body .dre7-cover .h7-cairo{left:204px;top:390px}
+html[lang^="en"] body .dre7-cover .h7-rule{left:26px;top:394px;width:176px}
+html[lang^="en"] body .dre7-cover .h7-dia{left:14px;top:392px}
+html[lang^="en"] body .dre7-cover .h7-quiet{top:558px;height:16px}
+html[lang^="en"] body .dre7-cover .h7-scroll{left:340px;top:380px}
+html[lang^="en"] body .dre7-cover .h7-scroll i{top:4px;height:78px}
+html[lang^="en"] body .dre7-cover .dre5-btn-gold.dre5-btn-gold{left:19px;top:495px;width:355px;height:54px;padding:0 24px 0 12px}
+html[lang^="en"] body .dre7-cover .dre5-btn-gold.dre5-btn-gold span{flex:1;font:500 15.13px/1 'HeroKMR5','GT America',sans-serif;color:#241a0c;
+  -webkit-text-stroke:.32px #241a0c;paint-order:stroke fill}
+html[lang^="en"] body .dre7-cover .dre5-btn-gold b{width:30px;height:28px;font-size:13px;margin-left:0}
+html[lang^="en"] body .dre7-cover .dre5-btn-line.dre5-btn-line{left:19px;top:594px;width:355px;height:48px;padding:0 24px}
+html[lang^="en"] body .dre7-cover .dre5-btn-line span{font:500 14.28px/1 'HeroKMR5','GT America',sans-serif;color:#efe6d6}
+html[lang^="en"] body .dre-wafab{left:20px!important;top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;width:143px!important;height:52px!important}
+html[lang^="en"] body #smr-vn{left:170px;top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:223px;height:52px;direction:ltr;padding:0 12px}
+html[lang^="en"] body #smr-vn .rw{order:0}
+html[lang^="en"] body #smr-vn a.lb{position:absolute;right:12px;bottom:6px;order:0;margin:0}
+html[lang^="en"] body .dre7-cover{height:652px}
+/* 2026-12-20: the wall's photograph is gone in both languages (hero.js removes the node);
+   only the wall's warm radials stay, so the hero ends where the frame does. */
+
+/* =================== ARABIC =================== */
+html[lang^="ar"] body .dre7-cover .dre7-cover-inner > div:has(> .dre7-overline){left:auto;right:20px;top:226px;width:auto;text-align:right}
+html[lang^="ar"] body .dre7-cover .dre7-overline.dre7-overline{text-align:right}
+html[lang^="ar"] body .dre7-cover .dre7-overline .h7-l1{font:700 12.23px/17px 'Tj7','Tajawal',sans-serif;color:#fbf6ec;text-align:right}
+html[lang^="ar"] body .dre7-cover .dre7-overline .h7-l2{font:400 11.81px/16px 'Tj4','Tajawal',sans-serif;text-align:right;color:#e3cf9f;
+  text-shadow:0 1px 2px rgba(0,0,0,.35)}
+html[lang^="ar"] body .dre7-cover .dre7-cover-inner > div:has(> h1){left:auto;right:20px;top:269px;width:353px;text-align:right}
+html[lang^="ar"] body .dre7-cover .dre-mo-title .dre-mo-in,
+html[lang^="ar"] body .dre7-cover .dre7-title em{white-space:nowrap}
+html[lang^="ar"] body .dre7-cover .dre7-title{font:700 46px/57px 'HeroNN7','Noto Naskh Arabic',serif;color:#f7efe0;}
+html[lang^="ar"] body .dre7-cover .dre7-title em{font:700 50px/57px 'HeroNN7','Noto Naskh Arabic',serif;color:#e9cd8f}
+html[lang^="ar"] body .dre7-cover .dre-mo-title{font:700 46px/57px 'HeroNN7','Noto Naskh Arabic',serif;color:#f7efe0;;text-align:right}
+html[lang^="ar"] body .dre7-cover .dre-mo-title .dre-mo-line:nth-child(2) .dre-mo-in{
+  font:700 50px/57px 'HeroNN7','Noto Naskh Arabic',serif;color:#e9cd8f}
+html[lang^="ar"] body .dre7-cover .dre7-cover-inner > div:has(> .dre7-lead){left:auto;right:22px;top:501px;width:349px;text-align:right}
+html[lang^="ar"] body .dre7-cover .dre7-lead{font:400 15px/28px 'Tj4','Tajawal',sans-serif;color:#e6ddcd;line-height:28px!important}
+html[lang^="ar"] body .dre7-cover .h7-cairo{left:33px;top:466px;letter-spacing:.14em;font-size:12.13px}
+html[lang^="ar"] body .dre7-cover .h7-rule{left:189px;top:470px;width:166px}
+html[lang^="ar"] body .dre7-cover .h7-dia{left:366px;top:468px}
+html[lang^="ar"] body .dre7-cover .h7-quiet{top:617px;height:16px;
+  font:400 11.6px/1 'Tj4','Tajawal',sans-serif}
+html[lang^="ar"] body .dre7-cover .h7-scroll{left:10px;top:380px}
+html[lang^="ar"] body .dre7-cover .h7-scroll i{top:4px;height:78px}
+html[lang^="ar"] body .dre7-cover .dre5-btn-gold.dre5-btn-gold{left:17px;top:558px;width:356px;height:54px;padding:0 24px 0 27px}
+html[lang^="ar"] body .dre7-cover .dre5-btn-gold span{flex:1;text-align:right;font:700 13.9px/1 'Tj7','Tajawal',sans-serif;color:#241a0c}
+html[lang^="ar"] body .dre7-cover .dre5-btn-gold b{width:30px;height:28px;font-size:13px;order:0;margin:0}
+html[lang^="ar"] body .dre7-cover .dre5-btn-line.dre5-btn-line{left:19px;top:653px;width:355px;height:48px;padding:0 24px}
+html[lang^="ar"] body .dre7-cover .dre5-btn-line span{font:500 13.9px/1 'Tj7','Tajawal',sans-serif;color:#efe6d6}
+html[lang^="ar"] body .dre-wafab{left:auto!important;right:14px!important;top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;width:116px!important;height:52px!important}
+html[lang^="ar"] body #smr-vn{left:14px;top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:231px;height:52px}
+
+/* ---------- the 2027 card: giftbox's own knobs, set to the frame ---------- */
+html[lang^="en"] body .gb-wrap{left:305px!important;right:auto!important}
+html[lang^="en"] body .gb-thread{height:230px!important}
+html[lang^="en"] body .gb-pin{top:226px!important}
+html[lang^="en"] body .gb-swing{top:230px!important}
+/* the 2027 tag used to be fixed to the viewport, so it slid over the gold CTA and over the
+   «ابدأ من حالتك» button as the page scrolled. It is anchored to the hero photograph instead:
+   the same ornament, hanging from the document top, scrolling with the cover. It cannot reach
+   the CTA or the button now, at any scroll position. The opened card and its veil stay fixed,
+   which is what a modal needs. */
+html body .gb-wrap{position:absolute!important;top:0!important}
+html[lang^="ar"] body .gb-wrap{left:13px!important;right:auto!important}
+html[lang^="ar"] body .gb-thread{height:233px!important}
+html[lang^="ar"] body .gb-pin{top:229px!important}
+html[lang^="ar"] body .gb-swing{top:233px!important}
+
+/* ---------- masthead row 2: the frame puts the language chips on the right in English ---------- */
+html[lang^="en"] body header.dre-masthead .dre-chips{left:auto!important;right:20px;top:49px}
+html[lang^="ar"] body header.dre-masthead .dre-chips{left:20px;right:auto;top:49px}
+
+/* ---------- dock companion ----------
+   The app's own pill (#smr-vn) now paints at the dock in this layout, complete with its own
+   avatar, play button, waveform and label: measured at 17,753 231x52, visible, hit-testable.
+   The mirror that used to stand in for it is therefore off, because both painting at the same
+   spot drew two pills, two avatars and the label twice. The app's node is untouched and still
+   carries the tap; the mirror is kept in hero.js, hidden, so nothing else changes. */
+html body #h7-dock{display:none!important}
+/* ---------- dock companion (mirror, now off) ----------
+   The app's own Samar pill cannot be painted outside its figure: with position:fixed it is
+   still neither painted nor hit-testable at the dock, and no ancestor reports a transform,
+   contain or clipping overflow. So the dock carries a mirror of that pill whose play button
+   forwards the tap to the app's real one. The app's node is left untouched. */
+html body #h7-dock{position:fixed;z-index:60;width:208px;height:49px}
+html[lang^="en"] body #h7-dock{left:172px;top:753px;width:200px;height:52px}
+html[lang^="ar"] body #h7-dock{left:17px;top:804px;width:231px;height:52px}
+html body #h7-dock .h7-comp{position:absolute;inset:0;width:208px;height:49px;border-radius:999px;
+  border:1px solid rgba(211,175,109,.45);background:rgba(18,14,10,.62);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);cursor:pointer;animation:none;transform:none}
+html body #h7-dock .h7-comp .rw{position:absolute;left:11px;top:9px;display:flex;align-items:center;gap:6px}
+html body #h7-dock .h7-comp .rw .av{position:static;display:block;width:30px;height:30px}
+html body #h7-dock .h7-comp .rw .av img{width:30px;height:30px;border-radius:50%;object-fit:cover;display:block}
+html body #h7-dock .h7-comp .rw .bub{display:flex;align-items:center;gap:6px;background:none;border:0;padding:0}
+html body #h7-dock .h7-comp .rw .bub .p{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;background:linear-gradient(140deg,#f4dfae,#cfa662)}
+html body #h7-dock .h7-comp .d{display:none}
+html body #h7-dock .h7-comp .lb{position:absolute;right:12px;top:31px;font:400 8.8px/1 'KMR','GT America',sans-serif;
+  color:#cbbba0;text-decoration:none;white-space:nowrap}
+html[lang^="ar"] body #h7-dock .h7-comp .lb{left:14px;right:auto}
+
+/* ---------- the portrait, in the fold ----------
+   The app keeps the doctor's photo in .dre7-cover-figure (JGDZ6EXT.webp) and parks it below
+   the fold inside a masked, shadowed card. The frame has it filling the upper hero, so the
+   card chrome is removed and the same node is placed full-bleed behind the text. No scrim,
+   gradient, mask or shadow is added over it; the app's own are removed. */
+html body .dre7-cover .dre7-cover-inner > div{z-index:4}
+html body .dre7-cover #dsr-bar{z-index:2}
+html body .dre7-cover .dre7-cover-inner > div:has(> .dre7-cover-figure){position:absolute;left:0;top:-35px;
+  width:393px;height:341px;z-index:0}
+html body .dre7-cover .dre7-cover-figure{position:absolute;left:0;top:-40px;width:393px;height:341px;margin:0}
+html body .dre7-cover .dre7-cover-frame{width:393px;height:341px;padding:0;background:none;box-shadow:none;
+  outline:0;border-radius:0;overflow:visible;-webkit-mask-image:none;mask-image:none;-webkit-mask-composite:add;
+  mask-composite:add}
+/* object-position is the crop window. 1280x714 scaled to 852 high renders 1527 wide, so a 393
+   window shows 329 source px, 26% of the frame width. 56.8% is source x 540..869: his whole figure
+   with the Egyptian flag in frame on his right. No filter, no mask, no shadow, nothing over it. */
+/* the live page's own rendering of this photograph: 365x204, object-fit fill, 50% 50%, saturate(.88) */
+/* the 4:00pm reference: 393 wide, 425 tall, cover at 50% 50% (height-limited: 425/714 = 0.595,
+   head 95px, flag cut at the right edge), and the photograph's own bottom fading into the page
+   colour over its last quarter. No filter, no overlay, nothing drawn behind the copy. */
+html body .dre7-cover .dre7-cover-frame > img{width:393px;height:341px;object-fit:fill;object-position:50% 0%;
+  border-radius:0;filter:none;transform:none;
+  -webkit-mask-image:none;mask-image:none}
+/* 2026-12-20: the Luxor wall texture used to be switched on here. It is removed, not hidden. */
+/* the ground the frames sit on: warm dark, not flat black. The app's own wall carries the
+   warmth in the top half; this keeps the lower ground at the same warm dark the frame has,
+   and the photograph's fade runs into it. Behind the photograph, never over it. */
+html body .dre7-cover{background:linear-gradient(180deg,rgba(20,13,8,0) 0%,#140d08 22%,#140d08 100%)}
+html body .dre7-cover .h7-rule,html body .dre7-cover .h7-dia,html body .dre7-cover .h7-cairo,
+html body .dre7-cover .h7-quiet,html body .dre7-cover .h7-scroll{z-index:5}
+
+/* ---------- the halo on the type ----------
+   His instruction stands: the photograph stays whole with nothing over it. So the darkening lives on
+   the glyphs themselves, a few pixels around each letter, and the coat between the letters stays his
+   coat. Nothing behind the block: no pool, no band, no wash. The doubled class on the clinic lines is
+   there because the language rules set their own text-shadow and win on specificity. */
+html body .dre7-cover .dre7-lead{}
+html body .dre7-cover .dre7-overline .h7-l1.h7-l1{}
+html body .dre7-cover .dre7-overline .h7-l2.h7-l2{}
+html[lang^="en"] body .dre7-cover .dre7-overline .h7-l2.h7-l2{}
+html body .dre7-cover .h7-cairo{}
+html body .dre7-cover .h7-rule{box-shadow:0 0 1px rgba(6,5,4,.99),0 0 2px rgba(6,5,4,.98),0 0 4px rgba(6,5,4,.92),0 0 9px rgba(6,5,4,.7)}
+html body .dre7-cover .h7-dia{box-shadow:0 0 3px rgba(6,5,4,.98),0 0 7px rgba(6,5,4,.8)}
+html body .dre7-cover .h7-quiet{}
+html body .dre7-cover .h7-scroll{}
+
+/* the design's gold ring, from the 4:00pm reference: centre (206,330), radius 166, 1px, drawn over
+   the photograph and under the copy. The app has no such element; the live hero has no ring. */
+html body .dre7-cover:before{content:'';position:absolute;left:26.25px;top:79.55px;width:340.3px;height:340.3px;
+  border:1px solid rgba(212,178,112,.23);border-radius:50%;z-index:3;pointer-events:none}
+
+/* the clinic block's green status dot: the app's own .dre7-disc, which hero.js now keeps as the
+   first child of the clinic line, so it reads before the words with the app's own gap, look and
+   its own live-dot animation (dreMoPulse 2.2s, the blink every dot on the site uses). Nothing here
+   restyles it beyond taking it out of the absolute position it used to be parked in. */
+html body .dre7-cover .dre7-overline .h7-l1 .dre7-disc{position:static;left:auto;right:auto;top:auto;
+  display:inline-block;vertical-align:middle;margin:0;margin-inline-end:9px;margin-inline-start:-12px;flex:none}
+/* the -12px on the inline start is not a nudge of my own: the clinic block's content box in this build
+   ends at 363 where the live page's ends at 375, so the dot has to sit 12px into the block's padding
+   to land on the same pixel column the live page and the design frame put it on (365.7 to 375). */
+
+html body .gb-swing{zoom:.78}
+html[lang^="ar"] body .gb-pin{top:352px!important}
+html[lang^="ar"] body .gb-swing{top:354px!important}
+html[lang^="ar"] body .gb-thread{height:352px!important}
+
+/* ---------- compact masthead: the reference's header is two tight rows and ends at 125 ---------- */
+html body header.dre-masthead{height:125px!important;min-height:0!important;padding-bottom:0!important}
+/* the small gold arrow at the photo's top left, from the reference at 31..37 x 142..149.
+   Drawn as an inline SVG so it does not depend on a font having U+2197. */
+html body .dre7-cover .dre7-cover-figure:after{content:'';position:absolute;left:29px;top:2px;width:9px;height:9px;
+  z-index:3;pointer-events:none;opacity:.8;
+  background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2.5 7.5 7.5 2.5M3.4 2.5h4.1v4.1' fill='none' stroke='%23c39a5c' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/9px 9px no-repeat}
+
+/* the doctor's new photograph (22:21): the app loads its own copy straight from the live host,
+   so the build paints the new file as the frame's own background and hides the app's img.
+   No filter, no mask, no overlay: the file's pixels, whole frame, filling 393x341. */
+html body .dre7-cover .dre7-cover-frame{position:relative}
+html body .dre7-cover .dre7-cover-frame:after{content:'';position:absolute;inset:0;z-index:2;
+  background:url("/assets/h7-photo.jpg") center center/100% 100% no-repeat;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 78%,rgba(0,0,0,.52) 90%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 78%,rgba(0,0,0,.52) 90%,rgba(0,0,0,0) 100%)}
+html body .dre7-cover .dre7-cover-frame > img{visibility:hidden}
+
+/* the app's own stage glow (#dre-stage-glow, a warm radial at 0.9) sits over the photograph and
+   warms it: +12 to +19 on red across the whole upper half. The reference has no such layer, so
+   it is off in the hero build. It is the app's node, untouched; only its paint is removed. */
+html body #dre-stage-glow{display:none!important}
+
+
+/* The English page's real faces. The build declares the display faces under the isolated Hero*
+   names (HeroSeason, HeroKMR, HeroKMR5); the bare names these rules used before - 'Season',
+   'KMR', 'KMR5' - are not declared anywhere in this build, so every English line fell back to
+   GT America. That is why the headline lost its serif and the gold CTA's label came out light.
+   The Arabic page keeps the faces the doctor approved and is not touched here. */
+html[lang^="en"] body .dre7-cover .h7-cairo{font-family:'HeroKMR','GT America',sans-serif}
+html[lang^="en"] body .dre7-cover .h7-scroll{font-family:'HeroKMR5','GT America',sans-serif}
+html[lang^="en"] body #h7-dock .h7-comp .lb{font-family:'HeroKMR','GT America',sans-serif}
+html[lang^="en"] body .dre7-cover .dre-wafab span{font-family:'HeroKMR5','GT America',sans-serif}
+
+/* Footer social links + disclaimer removed at the doctor's request (2026-12-19) */
+.dre5-social,.dre-clinical-note{display:none!important}
+
+/* headline paints from the real h1; the motion clone is off (it could stick and hide the title) */
+html body .dre7-cover .dre-mo-title{display:none!important}
+
+/* 2026-12-20 headline: real h1 only */
+html body .dre7-cover .dre7-title,
+html body .dre7-cover .dre7-title.mo-src{opacity:1!important;visibility:visible!important;animation:none!important;color:#f7efe0!important}
+html body .dre7-cover .dre7-title.mo-src>*:not(.dre-mo-title){color:#e9cd8f!important;-webkit-text-fill-color:currentColor!important}
+html[lang^="en"] body .dre7-cover .dre7-title,
+html[lang^="en"] body .dre7-cover .dre7-title.mo-src{color:#f8f2e6!important}
+html[lang^="en"] body .dre7-cover .dre7-title.mo-src>*:not(.dre-mo-title){color:#e9cd8f!important}
+
+/* ==== assets/clinic-fixes-20261215.css ==== */
+/* clinic-fixes-20261215.css · development-report items 3, 9, 8 (layout layer)
+   Loaded after main.css on every page. Additive only: no existing rule is overridden
+   except the floating elements this batch is meant to fix. */
+
+/* ── 9 · floating elements must never sit on top of content ───────────────── */
+
+/* The 2027 hanging card stays on the home canvas, exactly as it shipped: it was
+   hidden in batch 1 and the doctor asked for it back. Only the veil behind it is
+   made inert while the card is closed. */
+html body .gb-veil:not(.gb-show) { pointer-events: none !important; }
+
+/* WhatsApp bubble: icon-only disc, clear of the safe area, and it steps aside
+   whenever the patient is typing in a field. */
+.dre-wafab {
+  width: 52px !important;
+  height: 52px !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+  inset-inline-end: 14px !important;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.dre-wafab > span { display: none !important; }
+.dre-wafab > svg { width: 22px !important; height: 22px !important; }
+html.dre-typing .dre-wafab { opacity: 0; transform: translateY(10px) scale(.9); pointer-events: none; }
+/* floating WhatsApp must stay visible on every viewport height (2026-12-19) */
+.dre-wafab { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+html.dre-typing .dre-wafab { opacity: 0 !important; pointer-events: none !important; }
+
+/* Nothing may end up underneath the floating bubble. */
+body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; }
+
+/* The mini player strip, when present, gets the same clearance. */
+.smr-ln { margin-bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important; }
+
+/* ── 9 · tap targets under 44px and 10–11.6px gold text ───────────────────── */
+.dre-masthead .dre-brandname { min-height: 44px; display: inline-flex; align-items: center; }
+.dre-masthead .dre-brandcta { min-height: 44px; display: inline-flex; align-items: center; }
+.dre6-foot a, .cfx-foot a { min-height: 44px; }
+.dre-navigation > summary { min-height: 44px; display: flex; align-items: center; }
+.smr-hbtn { width: 40px !important; height: 40px !important; }
+
+/* ── 3 · contact block in the footer ──────────────────────────────────────── */
+.cfx-foot {
+  width: 100%;
+  margin: 4px 0 2px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(211, 175, 109, .22);
+  display: grid;
+  gap: 18px;
+  direction: inherit;
+  text-align: start;
+}
+.cfx-foot-title {
+  font-size: 13px;
+  letter-spacing: .04em;
+  color: #d3af6d;
+  margin: 0 0 2px;
+}
+.cfx-foot-quick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.cfx-foot-quick a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 52px;
+  padding: 9px 12px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(211, 175, 109, .3);
+  border-radius: 14px;
+  color: #f1e9dd;
+  font-size: 14px;
+  text-decoration: none;
+  line-height: 1.35;
+}
+.cfx-foot-quick a:active { background: rgba(211, 175, 109, .1); }
+.cfx-foot-quick a svg { flex: none; color: #d3af6d; }
+.cfx-foot-quick a b { font-weight: 600; display: block; overflow-wrap: anywhere; word-break: break-word; }
+.cfx-foot-quick a:last-child { grid-column: 1 / -1; }
+.cfx-foot-quick a span { min-width: 0; }
+.cfx-foot-quick a b { font-size: 13.5px; }
+.cfx-foot-quick a small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cfx-foot-quick a small { display: block; font-size: 12px; color: #9aa0ab; margin-top: 2px; }
+.cfx-foot-branches { display: grid; gap: 9px; }
+.cfx-foot-branch {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #cfd4dc;
+  text-decoration: none;
+  min-height: 44px;
+  padding: 2px 0;
+}
+.cfx-foot-branch b { display: block; color: #f1e9dd; font-weight: 600; margin-bottom: 2px; }
+.cfx-foot-branch span { display: block; color: #9aa0ab; font-size: 12.5px; }
+.cfx-foot-hours {
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: #9aa0ab;
+  margin: 0;
+}
+.cfx-foot-hours b { color: #cfd4dc; font-weight: 600; }
+@media (min-width: 720px) {
+  .cfx-foot-quick { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cfx-foot-branches { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+}
+
+/* 2027 card entry, moved from the page canvas into the menu */
+.cfx-nav-2027 { display: inline-flex; align-items: center; min-height: 44px; font-size: 13.5px; color: #d3af6d; text-decoration: none; letter-spacing: .02em; }
+.dre-desktop-nav .cfx-nav-2027 { padding: 0 10px; }
+
+/* type scale inside the contact chips */
+.cfx-foot .cfx-foot-quick a b { font-size: 13.5px; line-height: 1.3; }
+.cfx-foot .cfx-foot-quick a[href^="tel:"] b { font-size: 15.5px; letter-spacing: .01em; }
+.cfx-foot .cfx-foot-quick a[href^="mailto:"] b { font-size: 12.5px; font-weight: 500; }
+
+/* ── 1·2·5 · consultation intake: identity, submission, confirmation ───────── */
+.cfx-phone { margin-top: 12px; }
+.cfx-phone-row { display: flex; gap: 8px; align-items: stretch; }
+.cfx-phone-row .cfx-cc {
+  width: 108px; flex: none; padding-inline: 8px; text-align: center;
+  font-variant-numeric: tabular-nums; font-size: 13.5px;
+}
+.cfx-phone-row input { flex: 1 1 auto; min-width: 0; letter-spacing: .06em; }
+.cfx-hint { font-size: 12.5px; line-height: 1.7; color: #6f6450; margin: 7px 0 0; }
+.cfx-hint-warn { color: #a4442f; font-weight: 600; }
+.dre-btn[disabled] { opacity: .45; cursor: not-allowed; }
+.cfx-send-wrap { display: grid; gap: 9px; width: 100%; }
+.cfx-sent {
+  width: 100%; border: 1px solid rgba(120, 200, 170, .5); border-radius: 16px;
+  background: rgba(32, 74, 61, .92); padding: 14px 15px; display: grid; gap: 8px;
+}
+.cfx-sent b { font-size: 15px; color: #7fd3b4; letter-spacing: .01em; }
+.cfx-sent p { margin: 0; font-size: 13px; line-height: 1.8; color: #d7e4dd; }
+.cfx-err {
+  margin: 0; font-size: 12.5px; line-height: 1.7; color: #8d2f1f;
+  background: rgba(196, 90, 62, .09); border: 1px solid rgba(196, 90, 62, .35);
+  border-radius: 12px; padding: 10px 12px;
+}
+html[dir="ltr"] .cfx-hint, html[dir="ltr"] .cfx-err { text-align: left; }
+
+/* phone numbers always read left-to-right in Latin digits, in any paragraph */
+.cfx-num {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  font-family: "GT America", "Helvetica Neue", Arial, system-ui, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+  opacity: 1 !important;
+}
+a.cfx-tel { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; white-space: nowrap; }
+
+.cfx-consent { margin: 2px 0 0; font-size: 11.5px; line-height: 1.7; color: #6f6450; }
+/* the mini strip steps out of the way while scrolling down; the WhatsApp
+   bubble stays visible at all times (doctor asked for it back, 2026-12-19) */
+.dre-wafab, .smr-ln { transition: opacity .22s ease, transform .26s ease; }
+/* link to the 2027 card from the symbols page, which has no site navigation */
+.cfx-card-link {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: 18px auto 0;
+  padding: 0 16px; border: 1px solid rgba(211, 175, 109, .45); border-radius: 999px;
+  color: #d3af6d; font-size: 13.5px; text-decoration: none;
+}
+
+/* Booking CTA in the footer contact block (item 3: a booking button on every page). */
+.cfx-foot .cfx-book {
+  display: flex; align-items: center; gap: 10px; min-height: 50px;
+  margin: 2px 0 12px; padding: 11px 14px; border-radius: 12px;
+  background: linear-gradient(180deg, #d9b878 0%, #c39a55 100%);
+  color: #201a10; text-decoration: none; font-weight: 700;
+}
+.cfx-foot .cfx-book:active { transform: scale(.99); }
+.cfx-foot .cfx-book svg { flex: none; color: #201a10; }
+.cfx-foot .cfx-book span { min-width: 0; display: block; }
+.cfx-foot .cfx-book b { display: block; font-size: 14.5px; font-weight: 700; }
+.cfx-foot .cfx-book small { display: block; font-size: 12px; color: #4a3d26; margin-top: 1px; }
+
+/* Standalone pages (no site footer): a single booking route, always reachable. */
+.cfx-fab-book {
+  position: fixed; z-index: 60; inset-inline-start: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 16px; border-radius: 999px; min-height: 46px;
+  background: linear-gradient(180deg, #d9b878 0%, #c39a55 100%);
+  color: #201a10; font-weight: 700; font-size: 13.5px;
+  text-decoration: none; box-shadow: 0 10px 24px rgba(0, 0, 0, .38);
+}
+.cfx-fab-book svg { flex: none; color: #201a10; }
+html.dre-typing .cfx-fab-book { opacity: 0; pointer-events: none; }
+
+/* The floating contact buttons must never sit on the last line of a page. */
+@media (max-width: 767px) {
+  .dre6-foot { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  .dre6-foot-meta { padding-bottom: 4px; }
+  [data-cfx="foot"] { margin-bottom: 8px; }
+}
+
+/* Breadcrumbs and the all-topics link (item 10). */
+.cfx-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--ds-ink-2); margin: 2px 0 14px; }
+.cfx-crumbs a { color: var(--dre-gold); text-decoration: none; }
+.cfx-crumbs .here { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60%; }
+.cfx-all-topics { display: block; margin: 18px 0 8px; padding: 15px 16px; border: 1px solid rgba(211,175,109,.35); border-radius: 14px; text-decoration: none; color: inherit; background: rgba(211,175,109,.06); }
+.cfx-all-topics b { display: block; font-size: 15px; color: var(--dre-gold); }
+.cfx-all-topics small { display: block; font-size: 12.5px; color: var(--ds-ink-2); margin-top: 2px; }
+.cfx-all-topics { align-self: start; }
+.cfx-all-topics small { color: #cfc7b8; }
+.cfx-crumbs { position: relative; z-index: 1; padding: 6px 0 2px; }
+
+/* Service pages: booking block before the footer (item 13). */
+.cfx-svc-book { margin: 26px 0 10px; padding: 20px 18px; border-radius: 18px; background: linear-gradient(160deg,#161310 0%,#0f0d0a 100%); border: 1px solid rgba(211,175,109,.28); }
+.cfx-svc-book .cfx-svc-k { margin: 0 0 6px; font-size: 11.5px; letter-spacing: .08em; color: var(--dre-gold); }
+.cfx-svc-book h2 { margin: 0 0 6px; font-size: 20px; line-height: 1.35; }
+.cfx-svc-book .cfx-svc-s { margin: 0 0 14px; font-size: 13.5px; color: #b9b2a6; line-height: 1.7; }
+.cfx-svc-book .cfx-svc-actions { display: grid; gap: 9px; }
+.cfx-svc-book a { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 14.5px; }
+.cfx-svc-book .cfx-svc-primary { background: linear-gradient(180deg,#d9b878,#c39a55); color: #201a10; }
+.cfx-svc-book .cfx-svc-wa { background: #1f7a4d; color: #fff; }
+.cfx-svc-book .cfx-svc-tel { border: 1px solid rgba(211,175,109,.4); color: var(--dre-gold); }
+@media (min-width: 700px) { .cfx-svc-book .cfx-svc-actions { grid-template-columns: 1fr 1fr 1fr; } }
+
+/* Service pages + consultation: pricing reassurance note (item 14). */
+.cfx-price-note { position: relative; margin: 34px 0 6px; padding: 30px 14px 26px; }
+.cfx-price-note::before { content: ""; display: block; width: 46px; height: 2px; margin: 0 0 20px; border-radius: 2px; background: linear-gradient(90deg,#d8b76a,#b08a4f); }
+.cfx-price-note h2 { margin: 0; font-family: Cairo, "Readex Pro", system-ui, "Segoe UI", Tahoma, sans-serif; font-size: 24px; line-height: 1.5; font-weight: 600; color: #d8b76a; }
+.cfx-price-note h2::before, .cfx-price-note h2:before { content: none !important; display: none !important; }
+.cfx-price-note .cfx-price-rule { width: 46px; height: 2px; margin: 14px 0 18px; border-radius: 2px; background: linear-gradient(90deg,#d8b76a,#b08a4f); }
+.cfx-price-note p { margin: 0 0 6px; font-size: 15px; line-height: 1.9; font-weight: 350; color: #efe8da; text-wrap: pretty; }
+.cfx-price-note p.cfx-price-promise { margin: 24px 0 0; font-size: 16.5px; line-height: 1.85; font-weight: 500; color: #d8b76a; }
+
+/* Item 5: home links straight to real topic pages. */
+.cfx-home-topics { margin: 30px 0 6px; padding: 24px 14px 20px; border-top: 1px solid rgba(211,175,109,.22); }
+.cfx-home-topics-h { margin: 0; font-family: Cairo, "Readex Pro", system-ui, "Segoe UI", Tahoma, sans-serif; font-size: 22px; line-height: 1.5; font-weight: 600; color: #d8b76a; }
+.cfx-home-topics-rule { width: 46px; height: 2px; margin: 12px 0 14px; border-radius: 2px; background: linear-gradient(90deg,#d8b76a,#b08a4f); }
+.cfx-home-topics-sub { margin: 0 0 14px; font-size: 13.5px; line-height: 1.8; color: #b9b2a6; }
+.cfx-home-topics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.cfx-home-topics-grid a.cfx-home-topic { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 46px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(211,175,109,.26); color: #efe8da; text-decoration: none; font-size: 13.5px; line-height: 1.5; }
+.cfx-home-topics-grid a.cfx-home-topic span { color: var(--dre-gold); }
+.cfx-home-topics-all { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; color: var(--dre-gold); font-weight: 600; font-size: 14px; text-decoration: none; }
+
+/* Item 13 polish: the existing before/after slider. */
+.dre-compare, .dre-compare-frame { width: 100%; max-width: 100%; margin-inline: 0; }
+.dre-compare-frame .dre5-ba { width: 100%; max-width: 100%; display: block; }
+.dre-compare-frame .dre5-ba-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dre-compare-frame .dre5-ba-top { position: absolute; top: 0; bottom: 0; overflow: hidden; }
+.dre-compare-frame .dre5-ba-top .dre5-ba-img { position: absolute; top: 0; bottom: 0; height: 100%; }
+.dre-compare-frame .dre5-ba-tag { position: absolute; top: 10px; z-index: 3; font-size: 12px; padding: 3px 9px; border-radius: 999px; }
+.dre-compare-frame .dre5-ba-grip { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; min-width: 38px; }
+.dre-compare-frame .dre5-ba-line { touch-action: none; }
+.dre-compare-frame .dre5-ba { touch-action: pan-y; }
+
+/* Batch 2, item 2: the "unfinished file" line. In flow, one line, never over content. */
+.cfx-resume{display:flex;align-items:center;gap:8px;margin:10px auto;padding:9px 13px;max-width:var(--dre-max,880px);width:calc(100% - 32px);box-sizing:border-box;
+  border:1px solid rgba(211,175,109,.34);border-radius:12px;background:rgba(211,175,109,.07);color:inherit;text-decoration:none;
+  font-size:13px;line-height:1.5}
+.cfx-resume:hover{border-color:rgba(211,175,109,.6);background:rgba(211,175,109,.11)}
+.cfx-resume-dot{width:7px;height:7px;min-width:7px;border-radius:50%;background:#d3af6d;box-shadow:0 0 0 3px rgba(211,175,109,.18)}
+.cfx-resume span:nth-child(2){flex:1}
+.cfx-resume-go{opacity:.75;font-size:13px}
+
+/* 15 Dec 2026 - before/after slider (bug: both sides showed one image).
+   The "before" layer was an <img> sized to the clip box, so it rendered a
+   centre-cropped zoom of the same frame instead of the full photo clipped at
+   the handle. The layer is now a full-size copy of the frame, cut with
+   clip-path at the handle position (--ba-p, set by the component and by
+   fixCompare). Direction-aware: RTL reveals the before photo from the right. */
+.dre5-ba-top{width:100%!important;clip-path:inset(0 0 0 calc(100% - var(--ba-p,50%)));-webkit-clip-path:inset(0 0 0 calc(100% - var(--ba-p,50%)))}
+html[dir="ltr"] .dre5-ba-top{clip-path:inset(0 calc(100% - var(--ba-p,50%)) 0 0);-webkit-clip-path:inset(0 calc(100% - var(--ba-p,50%)) 0 0)}
+.dre5-ba-top .dre5-ba-img{width:100%;height:100%;inset:0;object-fit:cover}
+
+/* ── Samar desk (2026-12-19): one floating icon replaces the two old bars ── */
+/* [class] lifts specificity above main.css .dre-wafab.reading-icon{display:flex!important},
+   which resurrected the old booking pill as a black oval behind the icon on scroll. */
+html body .dre-wafab[class], html body #smr-vn#smr-vn, html body #h7-dock#h7-dock { display: none !important; }
+/* 2026-12-20 the companion sits in the lower corner opposite the text alignment:
+   Arabic headlines are right-aligned, so the icon goes bottom-left where it cannot
+   cover the last line of the title; English keeps bottom-right for the same reason.
+   It never hides on scroll. */
+html[dir="rtl"] body .dre-desk-fab{right:auto;left:18px}
+html[dir="ltr"] body .dre-desk-fab{left:auto;right:18px}
+.dre-desk-fab{position:fixed;right:18px;bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:2147483000;
+ width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(232,205,151,.9);cursor:pointer;padding:0;
+ background:url(/samar-desk/assets/samar-icon.jpg) center/cover #14100a;
+ box-shadow:0 4px 14px rgba(0,0,0,.35),0 0 0 4px rgba(220,191,141,.14);
+ transition:transform .45s cubic-bezier(.22,.8,.24,1),opacity .35s ease}
+.dre-desk-fab:active{transform:scale(.94)}
+html.dre-typing .dre-desk-fab, html.dre-desk-open .dre-desk-fab{opacity:0;pointer-events:none;transform:scale(.7) translateY(14px)}
+/* 2026-12-20: no html/body scroll lock for the desk - the overlay scrolls itself */
+.dre-desk-overlay{position:fixed;inset:0;z-index:2147483001;background:rgba(5,3,1,.72);
+ overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+ opacity:0;pointer-events:none;transition:opacity .32s ease}
+.dre-desk-overlay.on{opacity:1;pointer-events:auto}
+.dre-desk-overlay iframe{width:100%;height:100%;border:0;display:block}
+@media(prefers-reduced-motion:reduce){.dre-desk-fab,.dre-desk-overlay{transition:none}}
+/* Scroll smoothness: skip painting heavy below-fold sections until near viewport (mobile). */
+@media (max-width:767px){
+  .dre7-doctor-sec{content-visibility:auto;contain-intrinsic-size:auto 2541px}
+  .dre7-cases-sec{content-visibility:auto;contain-intrinsic-size:auto 1344px}
+}
+
+/* 2026-12-20: the desk is loaded on demand, so the overlay shows a themed loading state,
+   hides the frame until it is really ready, and shows a clear failure with a close button. */
+.dre-desk-frame{opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+.dre-desk-overlay.ready .dre-desk-frame{opacity:1;visibility:visible}
+.dre-desk-load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  color:#e6c98c;font:600 15px/1.7 -apple-system,system-ui,"Noto Kufi Arabic",sans-serif;text-align:center;padding:0 24px;
+  background:rgba(5,3,1,.55);transition:opacity .25s ease;z-index:2}
+.dre-desk-overlay.ready .dre-desk-load{opacity:0;pointer-events:none}
+.dre-desk-spin{width:26px;height:26px;border-radius:50%;border:2px solid rgba(230,201,140,.22);border-top-color:#e6c98c;
+  animation:dre-desk-spin .9s linear infinite}
+@keyframes dre-desk-spin{to{transform:rotate(360deg)}}
+.dre-desk-esc{display:none;margin-top:6px;padding:9px 22px;border-radius:999px;border:1px solid rgba(230,201,140,.5);
+  background:transparent;color:#e6c98c;font:600 14px/1 inherit;cursor:pointer}
+.dre-desk-overlay.err .dre-desk-esc,.dre-desk-overlay.slow .dre-desk-esc{display:inline-block}
+@media(prefers-reduced-motion:reduce){.dre-desk-spin{animation:none}.dre-desk-frame,.dre-desk-load{transition:none}}
+
+/* 2026-12-20: the hero title is the real markup, always visible and three lines as authored.
+   The motion clone is a second copy: it dropped the <br> inside <em> (so it drew two lines)
+   and its line boxes clipped the Arabic descenders. The title must not depend on it. */
+html body .dre7-cover h1.dre7-title{color:#f7efe0!important;opacity:1!important;visibility:visible!important}
+html body .dre7-cover h1.dre7-title>*{color:inherit!important;-webkit-text-fill-color:currentColor!important}
+html body .dre7-cover h1.dre7-title em{color:#e9cd8f!important}
+html[lang^="en"] body .dre7-cover h1.dre7-title{color:#f8f2e6!important}
+html body .dre7-cover .dre-mo-title{display:none!important}
+html body .dre7-cover h1.dre7-title br{display:block}
+
+/* 2026-12-20 boot background: no shell markup, the page just starts on the site's dark ground */
+html,body{background-color:#0a0805}
+
+/* 2026-12-20: the icon no longer fades out to dodge the CAIRO line; it steps sideways. */
