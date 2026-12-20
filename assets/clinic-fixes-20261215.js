@@ -1179,9 +1179,6 @@
     var fabQueued = false;
     function fabTick() {
       if (fabQueued) return;
-      var nowT = Date.now();
-      if (nowT - (window.__fabAt || 0) < 120) return;
-      window.__fabAt = nowT;
       fabQueued = true;
       requestAnimationFrame(function () { fabQueued = false; fabClearOfHero(); });
     }
