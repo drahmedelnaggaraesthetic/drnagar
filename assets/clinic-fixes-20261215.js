@@ -1097,7 +1097,22 @@
        fade out whenever the CAIRO line came near it. Now it measures the hero's text and steps
        to the nearest spot that is clear of every glyph, shrinking only if the screen leaves no
        room for the full size. */
+    var fabInkCache = null, fabInkAt = 0;
     function fabInk() {
+      var now = Date.now();
+      if (!fabInkCache || now - fabInkAt > 400) {
+        var raw = fabInkRaw();
+        fabInkCache = raw.map(function (r) {
+          return {left: r.left + scrollX, right: r.right + scrollX, top: r.top + scrollY, bottom: r.bottom + scrollY};
+        });
+        fabInkAt = now;
+      }
+      var sx = scrollX, sy = scrollY;
+      return fabInkCache.map(function (r) {
+        return {left: r.left - sx, right: r.right - sx, top: r.top - sy, bottom: r.bottom - sy};
+      });
+    }
+    function fabInkRaw() {
       /* every line of text on the page, not just the hero: the entry must never sit on a word */
       var els = [document.body];
       var out = [];
