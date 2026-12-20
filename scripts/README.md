@@ -32,6 +32,16 @@ Git tag `stable-20261220k` = commit `4a3289d9`, the build the user reviewed and 
 ## 4. One-command publish
 `scripts/publish.sh "message"` = pre-flight -> commit -> push -> wait -> watchdog (-> rollback).
 
+## Who is protected by what
+- Our own publishes: `publish.sh` runs the pre-flight, so nothing of ours reaches main broken.
+- Anything pushed straight to main by someone else (Muse) never runs the pre-flight: the
+  watchdog is the net for those, every 30 minutes, and it also guards weight and speed:
+  JS over 1800 KB, CSS over 460 KB, more than 95 requests, FCP over 1000 ms or LCP over
+  1600 ms on the live home are all reported. Only a confirmed break rolls main back;
+  speed alone never does.
+- Verified 20 Dec: a simulated direct push (bundle +1.2 MB, shell id broken) was caught by
+  the watchdog with six failures, including `perf js_kb: 2081 over ceiling 1800`.
+
 ## Notes
 - The git `pre-push` hook in `scripts/hooks/pre-push` does the same gate for anyone whose
   checkout has hooks enabled; in an environment with `core.hooksPath=/dev/null` it does not
