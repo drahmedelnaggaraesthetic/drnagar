@@ -10,7 +10,17 @@
     return !!S && getComputedStyle(S).display !== 'none';
   }
 
+  function mark() {
+    /* the shell being on screen is the only state in which the home is drawn inside a
+       route document; the route document still carries the old home stack, which must
+       not come back in that state (it shifted the page by 331px after a back navigation) */
+    var on = shellOn();
+    var root = document.documentElement;
+    if (root.getAttribute('data-h7shell') !== (on ? 'on' : 'off')) root.setAttribute('data-h7shell', on ? 'on' : 'off');
+  }
+
   function ensure() {
+    mark();
     var hd = document.querySelector('header.dre-masthead');
     if (!hd) return;
     var line = hd.querySelector('.dre-brandline');
