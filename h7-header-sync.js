@@ -1,0 +1,70 @@
+/* In a route document the app draws its own masthead, without the search button and the
+   Samar avatar that the home document has, and with the shorter CTA label. While the shell
+   is on screen (the route is the home) this puts the home's three pieces back, wired to the
+   app's own openers. When the shell is hidden everything it added is removed again. */
+(function () {
+  var CTA = 'احجز استشارة ↗';
+
+  function shellOn() {
+    var S = document.getElementById('h7-shell');
+    return !!S && getComputedStyle(S).display !== 'none';
+  }
+
+  function ensure() {
+    var hd = document.querySelector('header.dre-masthead');
+    if (!hd) return;
+    var line = hd.querySelector('.dre-brandline');
+    var dsr = document.getElementById('dsr-ico');
+    var smr = document.getElementById('smr-hbtn');
+    var cta = hd.querySelector('.dre-brandcta');
+
+    if (shellOn()) {
+      if (!dsr && line) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.id = 'dsr-ico';
+        b.className = 'dsr-ico';
+        b.setAttribute('aria-label', 'ابحث عن إجراء أو سؤال');
+        b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>';
+        b.dataset.h7 = '1';
+        b.addEventListener('click', function () {
+          if (window.DreSearch && typeof window.DreSearch.open === 'function') window.DreSearch.open();
+        });
+        line.insertBefore(b, line.querySelector('.dre-chips') || null);
+        dsr = b;
+      }
+      if (!smr && line) {
+        var s = document.createElement('button');
+        s.type = 'button';
+        s.id = 'smr-hbtn';
+        s.className = 'dsr-ico smr-hbtn';
+        s.setAttribute('aria-label', 'افتح سمر، مرافقتك الذكية');
+        s.setAttribute('aria-expanded', 'false');
+        s.innerHTML = '<img src="/samar/samar.png" alt=""><span class="smr-dot"></span>';
+        s.dataset.h7 = '1';
+        s.addEventListener('click', function () {
+          if (typeof window.__samarToggle === 'function') window.__samarToggle();
+        });
+        if (dsr && dsr.parentNode === line) line.insertBefore(s, dsr.nextSibling);
+        else line.insertBefore(s, line.querySelector('.dre-chips') || null);
+        smr = s;
+      }
+      if (cta && cta.dataset.h7 !== '1') {
+        cta.dataset.h7 = '1';
+        cta.dataset.h7t = cta.textContent;
+        cta.textContent = CTA;
+      }
+    } else {
+      if (dsr && dsr.dataset.h7 === '1') dsr.remove();
+      if (smr && smr.dataset.h7 === '1') smr.remove();
+      if (cta && cta.dataset.h7 === '1') {
+        if (cta.dataset.h7t) cta.textContent = cta.dataset.h7t;
+        delete cta.dataset.h7;
+      }
+    }
+  }
+
+  setInterval(ensure, 250);
+  if (document.readyState !== 'loading') ensure();
+  else document.addEventListener('DOMContentLoaded', ensure);
+})();
