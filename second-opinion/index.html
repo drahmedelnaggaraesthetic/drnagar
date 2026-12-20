@@ -124,23 +124,546 @@ document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("c
  document.querySelectorAll(".progress i").forEach(function(p,i){p.classList.toggle("on",i<Number(n))});
  window.scrollTo({top:0,behavior:"smooth"});
 })});
-</script><script id="h7-homeguard">(function(){
-  var p=location.pathname;
-  if(p==='/'||p==='/index.html'||p==='/en/'||p==='/en/index.html') return;
-  if(document.getElementById('h7-shell')) return;
-  var done=false;
-  function isHome(){ var h=(location.hash||'').replace(/^#/,'').replace(/^\/en(?=\/|$)/,'').replace(/\/+$/,''); return h===''||h==='/'; }
-  function go(){
-    if(done||!isHome()) return;
-    if(document.getElementById('h7-shell')) return;
-    done=true;
-    var en=(document.documentElement.lang==='en')||/^\/en(\/|$)/.test(p);
-    try{ location.replace((en?'/en/':'/')+location.hash); }catch(e){ location.replace(en?'/en/':'/'); }
-  }
-  try{ ['pushState','replaceState'].forEach(function(k){ var o=history[k]; if(typeof o!=='function') return;
-    history[k]=function(){ var r=o.apply(this,arguments); setTimeout(go,0); return r; }; }); }catch(e){}
-  addEventListener('popstate', function(){ setTimeout(go,0); setTimeout(go,120); });
-  addEventListener('hashchange', function(){ setTimeout(go,0); });
-})();
 </script>
+<style id="h7-shell-route">html body #h7-shell{display:none!important}
+
+
+.h7-home .dre5-hero,.h7-home #root .dre7-cover .dre-hero{display:none!important}
+
+/* 2026-12-20 boot shell built from the live hero markup itself: the photo, the three-line
+   title, the CAIRO line, the ink CTA, the privacy line and the secondary link. No search bar,
+   no branch line, no phone. Never fixed, never above the header, never takes a tap. */
+#h7-shell{position:absolute;top:0;left:0;width:100%;z-index:1;pointer-events:none;background:#0a0805;overflow:hidden}
+#h7-shell .dre7-title{color:#f7efe0!important;opacity:1!important;visibility:visible!important}
+#h7-shell .dre7-title em{color:#e9cd8f!important}
+#h7-shell .dre-mo-title{display:none!important}
+html[lang^="en"] #h7-shell .dre7-title{color:#f8f2e6!important}
+#h7-shell .dre5-btn-gold{background:#171410!important;background-image:none!important;color:#F6F1E7!important;border:1px solid #171410!important;border-radius:0!important;box-shadow:none!important}
+#h7-shell .dre5-btn-gold *{color:#F6F1E7!important}
+/* 2026-12-20: one hero. The boot shell is it, permanently: it is static markup, so a back gesture or an SPA re-render cannot produce an older version of it. The app keeps running underneath; its own cover is simply not painted. */
+/* the app cover keeps its place in the flow so the page below it does not slide up under
+   the hero; only its own hero parts are not painted. The journey cards live outside it. */
+html.h7-live body #root .dre7-cover > .dre7-cover-inner,
+html.h7-live body #root .dre7-cover > .dre7-cover-figure,
+html.h7-live body #root .dre7-cover > .dre7-cover-wall{display:none!important}
+html.h7-live body #root .dre7-cover{background:transparent!important}
+html body #h7-shell{z-index:auto!important}html.h7-live body #h7-shell{display:block!important;visibility:visible!important;opacity:1!important;padding-top:160px;height:calc(100% + 160px)}
+/* 2026-12-20: the app cover was 393px wide on a 390px phone; the 2027 card is positioned
+   from the cover width, so the shell keeps the same width at phone sizes. */
+@media (max-width:430px){html body #h7-shell .dre7-cover{width:393px}}
+#h7-shell .dre5-reveal,#h7-shell .dre5-reveal>*{opacity:1!important;transform:none!important;animation:none!important;visibility:visible!important}
+
+/* 2026-12-20: the app still renders its old hero for a moment on this route;
+   it is never shown. The real cover replaces it. */
+.dre-hero{display:none!important}
+
+/* 2026-12-20: on the home the app root stays invisible until the real cover is painted,
+   so the old hero can never flash. The shell above it is the correct hero and stays
+   visible from the first frame. A 3s fallback below unhides the root no matter what. */
+
+
+/* 2026-12-20: the shell's own feathering (h7 classes, no old-cover rules). The photo dissolves
+   on all four edges and finishes above the first line of the title; the ground behind the
+   title is one continuous gradient from the photo's fade into the page colour. */
+html body #h7-shell{background:linear-gradient(180deg,rgba(20,13,8,0) 0%,#140d08 22%,#140d08 100%)!important}
+html body #h7-shell .dre7-cover{background:transparent!important}
+html.h7-live #root .dre7-cover{z-index:0!important}
+html body #h7-shell .dre7-cover-frame img{display:none!important}
+html body #h7-shell .dre7-cover-figure,html body #h7-shell .dre7-cover-frame{background:none!important;background-image:none!important;box-shadow:none!important}
+html body #h7-shell .dre7-cover-figure::before,html body #h7-shell .dre7-cover-figure::after,html body #h7-shell .dre7-cover-frame::before,html body #h7-shell .dre7-cover-frame::after{display:none!important;content:none!important}
+
+html body #h7-shell .dre7-cover-frame{padding:0!important;background:none!important;box-shadow:none!important;outline:0!important}
+html body #h7-shell .dre7-cover-frame img{
+ -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 8%,#000 70%,transparent 90%)!important;
+ mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 8%,#000 70%,transparent 90%)!important;
+ -webkit-mask-composite:source-in!important;mask-composite:intersect!important;
+ -webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important}
+</style>
+<div id="h7-shell" aria-hidden="true"><section class="dre7-cover" id="top"><div class="dre7-cover-inner"><div class="dre5-reveal " style="animation-delay: 0ms;"><span class="dre7-overline"><span class="h7-l1"><b class="dre7-disc" aria-hidden="true"></b>عيادات القاهرة</span><span class="h7-l2">جراحة التجميل والإصلاح وتنسيق القوام</span></span></div><div class="dre5-reveal " style="animation-delay: 90ms;"><h1 class="dre7-title" style="-webkit-text-fill-color: currentcolor !important; opacity: 1 !important;">قرار تجميلي واعٍ،<br><em style="">يبدأ من فهم<br>الإجراء.</em></h1></div><div class="dre5-reveal " style="animation-delay: 180ms;"><p class="dre7-lead">قارن التقنيات وافهم البدائل وحدودها، وحضّر أسئلتك قبل أن تقابل الطبيب.</p></div><div class="dre5-reveal dre5-hero-ctas" style="animation-delay: 250ms;"><a class="dre5-btn dre5-btn-gold" href="/consultation/" data-discover="true"><span>رتّب استشارتك الأونلاين</span><b aria-hidden="true">↗</b></a><a class="dre5-btn dre5-btn-line" href="#journeys"><span>ابدأ من حالتك</span></a></div><div class="dre5-reveal " style="animation-delay: 320ms;"></div></div><div class="dre5-reveal " style="animation-delay: 200ms;"><figure class="dre7-cover-figure"><div class="dre7-cover-frame"><img loading="eager" fetchpriority="high" src="/assets/JGDZ6EXT.webp" alt="د. أحمد النجار بالبالطو الأبيض أمام علم مصر، الصورة الرسمية للبوابة" loading="eager" style="visibility: visible !important; opacity: 1 !important;"><div id="smr-vn"><div class="rw"><a class="av" href="/samar/" aria-label="افتح محادثة سمر"><img loading="eager" fetchpriority="high" src="/samar/samar.png" alt=""></a><button type="button" class="bub" aria-label="اسمع سمر"><span class="p"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path class="ic" d="M8 5v14l11-7z" fill="#141a24"></path></svg></span><span class="w" aria-hidden="true"><i style="height:45%"></i><i style="height:75%"></i><i style="height:100%"></i><i style="height:60%"></i><i style="height:85%"></i><i style="height:50%"></i><i style="height:95%"></i><i style="height:65%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:60%"></i></span><span class="d">0:20</span></button></div><a class="lb" href="/samar/">مرافقتك الذكية · 0:20</a></div></div><figcaption><span>د. أحمد النجار · جراح التجميل والإصلاح</span><a href="#journeys">استكشف الرحلات ↓</a></figcaption></figure></div><div class="h7-cairo">CAIRO · EST. CLINICS</div><div class="h7-rule"></div><div class="h7-dia"></div><div class="h7-quiet"><svg width="9" height="8" viewBox="0 0 12 10" fill="none" stroke="#a3947b" stroke-width="1.5"><path d="M1 5l3.5 3.5L11 1.5"></path></svg><span>بدون مشاركة أي بيانات</span></div><div class="h7-scroll"><i></i><span>مرر</span></div></section></div><div id="root"></div><script>const configuration={"documents":["assets/27EPABUW.webp","assets/2GDO4YZL.webp","assets/2L3TNOC4.woff2","assets/2RRSHES5.svg","assets/2UZGGN5X.ttf","assets/3LQJYGTT.webp","assets/3OKKLIJI.webp","assets/3VLUUZVW.webp","assets/4PMA2CVD.webp","assets/4QQHBH5X.webp","assets/4QQUEGWD.ttf","assets/6HBTCF3E.woff2","assets/6I7JDOLB.webp","assets/6SKFFXOF.webp","assets/74XCYRBK.webp","assets/7FJDSO3H.woff2","assets/7NYFVZGT.webp","assets/7UAGB34N.woff2","assets/7UOL75YJ.webp","assets/AHYMMAWC.woff2","assets/ATEWAVQ3.svg","assets/AX4RHTO6.webp","assets/BKOM2CL3.webp","assets/CR2CLQFW.webp","assets/DCUCO6EG.woff2","assets/E34RMFMI.woff2","assets/EDUFJISK.woff2","assets/EGJVQ6VC.webp","assets/ESVYJHOG.woff2","assets/EUUK2S3I.mp4","assets/EYXGVZ5N.webp","assets/FAN2PI5J.webp","assets/FLOLJUTR.webp","assets/FO4ZPK5E.webp","assets/G3OI5XRX.mp4","assets/GUFYKJ2S.woff2","assets/GWBPHQBQ.woff2","assets/GXLED5QY.webp","assets/HF33D6CY.webp","assets/I27ZNCHR.webp","assets/IAZKFRIH.webp","assets/IIHSRNNZ.webp","assets/JGDZ6EXT.webp","assets/JJ5L2PH5.webp","assets/KYX3IO2Q.webp","assets/KZYIEKM3.woff2","assets/LDDSMR47.woff2","assets/LXBYC3LU.webp","assets/M4SQ7PEA.webp","assets/M7E3UDJ5.ttf","assets/MOJBB5CB.webp","assets/N6UYPSOR.webp","assets/NWB6OIJB.webp","assets/O3ILYMRB.webp","assets/O5E42XG2.webp","assets/ONL4XYAY.webp","assets/ORU7V7KF.webp","assets/OT3O3CZF.webp","assets/PQNVRRKH.otf","assets/PRYIPN2R.webp","assets/PSTPBQX3.webp","assets/QAMMJAKP.webp","assets/QFEI37A2.webp","assets/QLS63EYT.webp","assets/RK4X2PXO.woff2","assets/RQLJW4SI.mp4","assets/SK3TDOSZ.webp","assets/SQ2TYPB3.webp","assets/TAJGXRMF.webp","assets/TIRZ4HI3.webp","assets/TVTZVQI3.webp","assets/UW2MGOG6.webp","assets/VEGU7V2H.webp","assets/VHIEOLEH.webp","assets/WBTVGCQI.webp","assets/WM77GZQE.ttf","assets/X2DT36O3.webp","assets/XR36YW2X.webp","assets/XWOIYYX7.woff2","assets/YFHS7PRD.webp","assets/ZDDRCLEL.webp","assets/ZITNQAWX.woff2","assets/ZLWKNQWL.webp"],"hasStyles":true,"host":"https://drelnajar.online","lease":"","origin":"https://files.instinct.com"};
+(() => {
+ let lease = configuration.lease;
+ const started = performance.now();
+ let leaseReceived = started;
+ let renewed = [];
+ const media = new WeakMap();
+ const imageStyle = document.createElement('style');
+ imageStyle.textContent = 'img[data-instinct-loading]{background:linear-gradient(90deg,var(--ds-hairline,#eae9ea) 25%,var(--ds-page,#fbfafa) 50%,var(--ds-hairline,#eae9ea) 75%);background-size:200% 100%;animation:instinct-image-loading 1.6s ease-in-out infinite;color:transparent}@keyframes instinct-image-loading{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){img[data-instinct-loading]{animation:none}}';
+ document.head.append(imageStyle);
+ // The shared app-shell stylesheet pins html, body and #root to a fixed viewport-height scroller; a File is a page whose root must grow with its content so the shell can size the frame to it. Its width is the frame's, so anything wider is clipped rather than scrolling the File sideways into blank space.
+ const frameStyle = document.createElement('style');
+ frameStyle.textContent = 'html,body,#root{position:static!important;height:auto!important;overflow:visible!important;overflow-x:clip!important;overscroll-behavior:auto!important}';
+ document.head.append(frameStyle);
+ const modalStyle = document.createElement('style');
+ modalStyle.textContent = 'html[data-instinct-modal-viewport] dialog:modal{position:fixed!important;top:var(--instinct-modal-top)!important;bottom:var(--instinct-modal-bottom)!important;max-height:var(--instinct-modal-height)!important;margin-top:auto!important;margin-bottom:auto!important}html[data-instinct-modal-ack][data-instinct-modal-pending] dialog:modal,html[data-instinct-modal-ack][data-instinct-modal-pending] dialog:modal::backdrop{opacity:0!important;pointer-events:none!important}';
+ document.head.append(modalStyle);
+ const staticHost = location.origin === configuration.host;
+ const channel = crypto.randomUUID();
+ const send = (type, value, details) => { if (staticHost) return; try { parent.postMessage({...details, source:'instinct-file', channel, type, value}, configuration.origin); } catch (e) {} };
+ const requests = new Map();
+ const request = (method, params) => new Promise(resolve => {
+   if (requests.size >= 32) { resolve({status:'unavailable'}); return; }
+   const id = crypto.randomUUID();
+   const timer = setTimeout(() => { requests.delete(id); resolve({status:'unknown'}); }, 20000);
+   requests.set(id, result => { clearTimeout(timer); requests.delete(id); resolve(result); });
+   send('request', {id, method, params});
+ });
+ const assetURL = value => {
+   const url = new URL(value, configuration.host + '/');
+   if (url.origin === configuration.host) url.searchParams.set('lease', lease);
+   return url.href;
+ };
+ // A link to one of the File's own files (an imported PDF, a copied public/ file) rather than a route; the gateway lists them, since a route can have a dot too, such as /day/11.05.
+ const documents = new Set(configuration.documents);
+ const fileLink = anchor => {
+   try {
+     const url = new URL(anchor.getAttribute('href') || '', configuration.host + '/');
+     return url.origin === configuration.host && documents.has(decodeURIComponent(url.pathname.slice(1))) ? url : null;
+   } catch { return null; }
+ };
+ const fetchOriginal = window.fetch.bind(window);
+ // detail is a runtime error's message, base64url-encoded into the path: the content edge and the API drop query strings before the gateway.
+ const metric = (event, detail) => {
+   return; // static-host deploy: no platform telemetry endpoint
+   let path = '/_instinct/' + event + '/' + Math.min(300000, Math.round(performance.now() - started));
+   if (detail) path += '/' + btoa(String.fromCharCode(...new TextEncoder().encode(detail.slice(0, 200)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+   void fetchOriginal(assetURL(path), {credentials:'omit'}).catch(() => {});
+ };
+ const waitForLease = () => new Promise(resolve => {
+   const timer = setTimeout(() => { renewed = renewed.filter(callback => callback !== done); resolve(); }, 10000);
+   const done = () => { clearTimeout(timer); resolve(); };
+   renewed.push(done); send('renew', null);
+ });
+ window.fetch = async (input, init) => {
+   const value = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+   const url = new URL(value, configuration.host + '/');
+   if (url.origin !== configuration.host) return fetchOriginal(input, init);
+   const request = new Request(assetURL(url.href), input instanceof Request ? input : init);
+   const options = {...init, credentials:'omit'};
+   const response = await fetchOriginal(new Request(request.clone(), options));
+   if (response.status !== 401) return response;
+   await waitForLease();
+   return fetchOriginal(new Request(assetURL(url.href), new Request(request, options)));
+ };
+ const styleAssets = new Map();
+ const inlineStyles = new WeakMap();
+ const materializeStyle = async css => {
+   const replacements = new Map();
+   await Promise.all([...css.matchAll(/url\(["']?([^)'"\s]+)["']?\)/g)].map(async ([, value]) => {
+     const url = new URL(value, configuration.host + '/');
+     // Static site fonts load on actual CSS use, not eagerly with every declared face.
+     if (/\.(woff2?|ttf|otf)(?:[?#]|$)/i.test(value)) return;
+     if (value.startsWith('#') || url.origin !== configuration.host) return;
+     const fragment = url.hash; url.hash = ''; url.searchParams.delete('lease');
+     if (!styleAssets.has(url.href)) {
+       styleAssets.set(url.href, window.fetch(url.href).then(response => {
+         if (!response.ok) throw new Error('Style asset unavailable');
+         return response.blob();
+       }).then(blob => URL.createObjectURL(blob)));
+     }
+     replacements.set(value, await styleAssets.get(url.href) + fragment);
+   }));
+   return css.replace(/url\(["']?([^)'"\s]+)["']?\)/g, (match, value) => replacements.has(value) ? 'url("' + replacements.get(value) + '")' : match);
+ };
+ // Reused images (for example a product photo in a newly opened dialog) have no intrinsic size until they decode again.
+ const imageSizes = new Map(), imageRatioHints = new WeakMap();
+ const reserveImageSpace = element => {
+   const source = element.getAttribute('src');
+   const hint = imageRatioHints.get(element);
+   if (hint && hint.source === source && element.style.aspectRatio === hint.ratio && !element.complete && !element.srcset && element.parentElement?.tagName !== 'PICTURE' && element.closest('dialog')) return;
+   if (hint && element.style.aspectRatio === hint.ratio) element.style.setProperty('aspect-ratio', hint.previous, hint.priority);
+   imageRatioHints.delete(element);
+   if (!source || element.srcset || element.parentElement?.tagName === 'PICTURE') return;
+   const url = new URL(source, configuration.host + '/');
+   if (url.origin !== configuration.host) return;
+   url.searchParams.delete('lease');
+   if (element.complete && element.naturalWidth > 0) {
+     imageSizes.set(url.href, element.naturalWidth + ' / ' + element.naturalHeight);
+     return;
+   }
+   const size = imageSizes.get(url.href);
+   if (!size || !element.closest('dialog') || element.hasAttribute('width') || element.hasAttribute('height') || getComputedStyle(element).aspectRatio !== 'auto') return;
+   const ratio = 'auto ' + size;
+   const previous = element.style.aspectRatio, priority = element.style.getPropertyPriority('aspect-ratio');
+   element.style.setProperty('aspect-ratio', ratio, priority);
+   imageRatioHints.set(element, {source, ratio: element.style.aspectRatio, previous, priority});
+ };
+ const rewrite = element => {
+   if (staticHost) return;
+   if (!element.isConnected || element instanceof HTMLScriptElement) return;
+   // The shell sizes this frame to its content, so native lazy loading waits for the parent page to scroll each image into view and it pops in late.
+   if (element instanceof HTMLImageElement) { if (!staticHost && element.loading === 'lazy') element.loading = 'eager'; reserveImageSpace(element); element.toggleAttribute('data-instinct-loading', !element.complete); }
+   if (element instanceof HTMLAnchorElement) {
+     try {
+       const url = new URL(element.getAttribute('href') || '', configuration.host + '/');
+       if ((url.origin !== configuration.host && ['https:', 'http:', 'mailto:', 'tel:'].includes(url.protocol)) || fileLink(element)) {
+         element.target = '_blank';
+         element.rel = 'noopener noreferrer';
+       }
+     } catch {}
+   }
+   for (const attribute of ['src', 'href', 'poster']) {
+     if (element instanceof HTMLAnchorElement && attribute === 'href') continue;
+     const value = element.getAttribute(attribute);
+     const current = media.get(element);
+     if (attribute === 'src' && current && value !== current.url && value !== current.source) {
+       if (current.url) URL.revokeObjectURL(current.url); media.delete(element);
+     }
+     if (!value || value.startsWith('#')) continue;
+     const url = new URL(value, configuration.host + '/');
+     if (url.origin !== configuration.host || element instanceof HTMLAnchorElement) continue;
+     if (!staticHost && attribute === 'src' && (element instanceof HTMLMediaElement || element instanceof HTMLSourceElement && element.parentElement instanceof HTMLMediaElement)) {
+       if (current?.source === value) {
+         if (current.url) element.setAttribute('src', current.url);
+         continue;
+       }
+       const pending = {source:value}; media.set(element, pending);
+       void window.fetch(value).then(response => { if (!response.ok) throw new Error('Media unavailable'); return response.blob(); }).then(blob => {
+         if (media.get(element) !== pending || !element.isConnected) return;
+         pending.url = URL.createObjectURL(blob); element.setAttribute('src', pending.url);
+         if (element instanceof HTMLSourceElement) element.parentElement.load();
+       }).catch(() => send('load-failed', null));
+       continue;
+     }
+     const next = assetURL(value);
+     if (value !== next) element.setAttribute(attribute, next);
+   }
+   const srcset = element.getAttribute('srcset');
+   if (srcset && !srcset.includes('data:')) {
+     const next = srcset.split(',').map(candidate => { const [url, ...descriptor] = candidate.trim().split(/\s+/); return [assetURL(url), ...descriptor].join(' '); }).join(', ');
+     if (srcset !== next) element.setAttribute('srcset', next);
+   }
+   const style = element.getAttribute('style');
+   if (style && inlineStyles.get(element)?.style !== style) {
+     const pending = {style}; inlineStyles.set(element, pending);
+     void materializeStyle(style).then(next => {
+       if (inlineStyles.get(element) !== pending || element.getAttribute('style') !== style || !element.isConnected) return;
+       pending.style = next;
+       if (style !== next) element.setAttribute('style', next);
+     }).catch(() => send('load-failed', null));
+   }
+ };
+ // A file link carries the lease only while it is followed: leases expire within a minute, so one written at render time would fail later, and a copied address would hand it on.
+ for (const type of ['click', 'auxclick']) document.addEventListener(type, event => {
+   if (!(event.target instanceof Element)) return;
+   const anchor = event.target.closest('a[href]');
+   if (!anchor) return;
+   rewrite(anchor);
+   const url = fileLink(anchor);
+   if (!url || event.button > 1) return;
+   // The sandbox blocks downloads, so the shell starts them, under the link's download name since an imported file is served under a hashed one.
+   if (/\.(?:csv|zip)$/i.test(url.pathname)) {
+     event.preventDefault();
+     send('download', url.pathname, {name: anchor.getAttribute('download') || null});
+     return;
+   }
+   // The shell renews every forty seconds, so an older lease means renewal stalled, for example while the tab was hidden.
+   // The shell opens the tab and loads it once it holds a fresh lease: under its same-origin opener policy a tab this frame opened would come back without a handle to load it.
+   if (performance.now() - leaseReceived > 45000) {
+     event.preventDefault();
+     send('open', url.pathname + url.hash);
+     return;
+   }
+   // An SVG link has no rewritten target, so it would load the file into this frame.
+   if (!(anchor instanceof HTMLAnchorElement)) {
+     event.preventDefault();
+     window.open(assetURL(url.href), '_blank', 'noopener,noreferrer');
+     return;
+   }
+   const original = anchor.getAttribute('href'), leased = assetURL(url.href);
+   anchor.setAttribute('href', leased);
+   setTimeout(() => { if (anchor.getAttribute('href') === leased) anchor.setAttribute('href', original); });
+ }, true);
+ const releaseMedia = node => {
+   if (!(node instanceof Element) || node.isConnected) return;
+   for (const element of [node, ...node.querySelectorAll('audio,video,source')]) {
+     const current = media.get(element);
+     if (current?.url) {
+       if (element.getAttribute('src') === current.url) element.setAttribute('src', current.source);
+       URL.revokeObjectURL(current.url);
+     }
+     media.delete(element);
+   }
+ };
+ const observer = new MutationObserver(changes => {
+   for (const change of changes) {
+     if (change.type === 'attributes') rewrite(change.target);
+     for (const node of change.addedNodes) if (node instanceof Element) { rewrite(node); node.querySelectorAll('[src],[href],[poster],[srcset],[style]').forEach(rewrite); }
+     change.removedNodes.forEach(releaseMedia);
+   }
+ });
+ observer.observe(document.documentElement, {subtree:true,childList:true,attributes:true,attributeFilter:['src','href','poster','srcset','style']});
+ const imageRetries = new WeakMap();
+ document.addEventListener('load', event => { if (event.target instanceof HTMLImageElement) { reserveImageSpace(event.target); imageRetries.delete(event.target); event.target.removeAttribute('data-instinct-loading'); } }, true);
+ document.addEventListener('error', event => {
+   if (!(event.target instanceof HTMLImageElement)) return;
+   const element = event.target;
+   element.removeAttribute('data-instinct-loading');
+   const failed = new URL(element.currentSrc || element.src, configuration.host + '/');
+   if (failed.origin !== configuration.host) return;
+   const source = new URL(failed); source.searchParams.delete('lease');
+   if (imageRetries.get(element) === source.href) return;
+   imageRetries.set(element, source.href);
+   void (failed.searchParams.get('lease') === lease ? waitForLease() : Promise.resolve()).then(() => {
+     if (!element.isConnected || (element.currentSrc || element.src) !== failed.href || failed.searchParams.get('lease') === lease) return;
+     if (element.parentElement instanceof HTMLPictureElement) element.parentElement.querySelectorAll('source').forEach(rewrite);
+     rewrite(element);
+   });
+ }, true);
+ window.addEventListener('message', event => {
+   const message = event.data;
+   if (event.source !== parent || event.origin !== configuration.origin || !message || message.source !== 'instinct-shell' || message.channel !== channel) return;
+   if (message.type === 'modal-viewport' && message.value && ['top','bottom','height'].every(key => typeof message.value[key] === 'number' && Number.isFinite(message.value[key]))) {
+     modalViewport = null;
+     for (const key of ['top','bottom','height']) document.documentElement.style.setProperty('--instinct-modal-' + key, message.value[key] + 'px');
+     document.documentElement.setAttribute('data-instinct-modal-viewport', '');
+     if (typeof message.value.open === 'boolean') document.documentElement.setAttribute('data-instinct-modal-ack', '');
+     if (!modalOpen || message.value.open !== false) document.documentElement.removeAttribute('data-instinct-modal-pending');
+   }
+   if (message.type === 'response' && message.value && typeof message.value.id === 'string') {
+     requests.get(message.value.id)?.(message.value.result);
+   }
+   if (message.type === 'lease' && typeof message.value === 'string' && message.value.length <= 2048) {
+     lease = message.value; leaseReceived = performance.now();
+     const callbacks = renewed; renewed = []; callbacks.forEach(callback => callback());
+   }
+   if (message.type === 'route' && typeof message.value === 'string' && message.value.length <= 2048 && message.value.startsWith('/') && !message.value.startsWith('//')) {
+     window.dispatchEvent(new CustomEvent('instinct-route', {detail:message.value}));
+   }
+   if (message.type === 'live' && message.value && typeof message.value === 'object' && typeof message.value.kind === 'string') {
+     for (const listener of [...liveListeners]) listener(message.value);
+   }
+ });
+ // Live Files: the shell holds the stream and forwards each op and focus, and resync when the File must read its live data again; this frame never sees the stream or its ticket. The kit's live store subscribes. For a focus the kit finds the element and reveal reports where it is, so the shell can scroll its page, which is the one scroller.
+ const liveListeners = new Set();
+ // A File that reads its live data gives its first read here while it renders, and ready waits for it, so the first paint already has the data.
+ const liveHolds = [];
+ const live = Object.freeze({
+   subscribe: listener => { liveListeners.add(listener); return () => { liveListeners.delete(listener); }; },
+   hold: read => { if (read && typeof read.then === 'function' && liveHolds.length < 8) liveHolds.push(Promise.resolve(read).catch(() => {})); },
+   reveal: (request, element) => {
+     if (typeof request !== 'number' || !(element instanceof Element)) return;
+     const bounds = element.getBoundingClientRect();
+     send('live-reveal', {request, top: Math.max(0, bounds.top + window.scrollY), bottom: Math.max(0, bounds.bottom + window.scrollY)});
+   },
+ });
+ let errorCount = 0;
+ const rejectionMessage = reason => { try { return 'Unhandled rejection: ' + (reason instanceof Error ? reason.message : String(reason)); } catch { return 'Unhandled rejection'; } };
+ window.addEventListener('error', event => { if (++errorCount <= 20) { const message = String(event.message).slice(0,1024); send('diagnostic', message); metric('error', message); } });
+ window.addEventListener('unhandledrejection', event => { if (++errorCount <= 20) { send('diagnostic','Unhandled application promise rejection'); metric('error', rejectionMessage(event.reason)); } });
+ window.instinctFile = Object.freeze({initialRoute: decodeURIComponent(location.hash.slice(1) || '/'), route: path => {if (typeof path === 'string' && path.startsWith('/') && !path.startsWith('//') && path.length <= 2048) send('route',path);}, asset: assetURL, request, live});
+ const loadStyles = async () => {
+   if(staticHost){var link=document.querySelector('link[rel="stylesheet"][href*="main.css"]');if(link){if(!link.sheet)await new Promise((resolve,reject)=>{link.addEventListener('load',resolve,{once:true});link.addEventListener('error',reject,{once:true})});link.media='all';var crit=document.getElementById('crit');if(crit)crit.remove();return;}}
+
+   if (!configuration.hasStyles) return;
+   const response = await window.fetch('main.css?v=20261221c');
+   if (!response.ok) throw new Error('Styles unavailable');
+   const css = await materializeStyle(await response.text());
+   const stylesheet = document.createElement('style');
+   stylesheet.textContent = css + '\nbody:has(> #root > .artifact-card){background:transparent}body:has(> #root > .artifact-card)>#root{padding:0}#root>.artifact-card{border-radius:0;box-shadow:none;background:transparent}'; document.head.append(stylesheet);
+ };
+ const waitForContent = async () => {
+   const root = document.getElementById('root');
+   if (!root.hasChildNodes()) await new Promise((resolve, reject) => {
+     const mounted = new MutationObserver(() => {
+       if (root.hasChildNodes()) { clearTimeout(deadline); mounted.disconnect(); resolve(); }
+     });
+     const deadline = setTimeout(() => {
+       mounted.disconnect(); reject(new Error('File did not render within 30 seconds'));
+     }, 30000);
+     mounted.observe(root, {childList:true});
+   });
+   // The wait is short: a slow or lost read must not keep the rest of the File hidden, and its data still arrives when the read returns. The extra turn lets the File render what the read brought.
+   if (liveHolds.length) {
+     await Promise.race([Promise.all(liveHolds), new Promise(resolve => setTimeout(resolve, 1500))]);
+     await new Promise(resolve => setTimeout(resolve));
+   }
+   // Layout starts font loading even while the parent keeps this frame offscreen.
+   root.getBoundingClientRect();
+   const images = [...root.querySelectorAll('img')].filter(image => {
+     const bounds = image.getBoundingClientRect();
+     return bounds.width > 0 && bounds.height > 0 && bounds.bottom > 0 && bounds.top < innerHeight && bounds.right > 0 && bounds.left < innerWidth;
+   });
+   const assets = Promise.all([...styleAssets.values(), document.fonts.ready, ...images.map(image => {
+     image.loading = 'eager';
+     // A missing image must not hide the rest of the file indefinitely.
+     return image.decode().catch(() => {});
+   })]);
+   // Slow media must not keep already-rendered content hidden.
+   await Promise.race([assets, new Promise(resolve => setTimeout(resolve, 500))]);
+ };
+ // A native dialog needs the visible viewport, not the full document height of the expanded frame.
+ let modalOpen = false, modalViewport = null;
+ const reportModal = () => {
+   const open = document.querySelector('dialog:modal') !== null;
+   if (open === modalOpen) return;
+   modalOpen = open;
+   document.documentElement.toggleAttribute('data-instinct-modal-pending', open);
+   if (open && modalViewport === null) modalViewport = window.innerHeight;
+   send('modal', open);
+   if (!open) reportHeight();
+ };
+ new MutationObserver(reportModal).observe(document.documentElement, {subtree:true,childList:true,attributes:true,attributeFilter:['open']});
+ // The trusted shell sizes this frame to its content so one page scroll carries the hero, the card and the file together.
+ let reportedHeight = 0, lastViewport = window.innerHeight, lastHeight = 0, mutated = false, lastSettled = 0, coincidences = 0;
+ // Images, media and fonts that finished, so growth they cause can be told from growth that only follows the viewport.
+ const settledResources = () => {
+   let count = 0;
+   for (const image of document.images) if (image.complete) count++;
+   for (const media of document.querySelectorAll('video, audio')) if (media.readyState > 0) count++;
+   document.fonts.forEach((font) => { if (font.status === 'loaded') count++; });
+   return count;
+ };
+ const reportHeight = () => {
+   // Closing posts across frames; wait for the shell to restore our viewport before measuring viewport-sized content.
+   if (modalOpen || (modalViewport !== null && window.innerHeight !== modalViewport)) return;
+   const restoring = modalViewport !== null;
+   modalViewport = null;
+   const height = Math.ceil(document.getElementById('root').getBoundingClientRect().bottom + window.scrollY);
+   const viewportDelta = window.innerHeight - lastViewport, heightDelta = height - lastHeight;
+   const settled = settledResources(), contentChanged = !restoring && (mutated || settled !== lastSettled);
+   lastViewport = window.innerHeight; lastHeight = height; mutated = false; lastSettled = settled;
+   // Content sized in viewport units grows with the frame the shell just resized; reporting that would resize it again without end.
+   // Growth that lands with a change of the File's own, such as a DOM change or a finished image, font or video, is reported, up to
+   // three resizes in a row so content that changes on every frame cannot keep growing the frame.
+   const tracksViewport = viewportDelta > 0 && heightDelta > 0 && heightDelta <= viewportDelta;
+   if (viewportDelta !== 0 && !tracksViewport) coincidences = 0;
+   if (tracksViewport && (!contentChanged || ++coincidences > 3)) { reportedHeight = height; return; }
+   if (height === reportedHeight) return;
+   reportedHeight = height;
+   send('height', height);
+ };
+ const watchHeight = () => {
+   new MutationObserver(() => { mutated = true; }).observe(document.getElementById('root'), {subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','style','hidden']});
+   new ResizeObserver(reportHeight).observe(document.getElementById('root'));
+   window.addEventListener('resize', reportHeight);
+   reportHeight();
+ };
+ let scriptAttempts = 0;
+ const loadScript = () => {
+   const script = document.createElement('script');
+   script.type='module'; script.src = '/startup/main.js?v=20261221c'; script.crossOrigin = 'anonymous';
+   script.onload = () => { var rt=(location.hash.slice(1)||location.pathname).replace(/^\/en(?=\/|$)/,'').replace(/\/$/,'');if(rt==='/facelift'){var v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.autoplay=true;v.loop=true;v.preload='auto';v.src='/assets/facelift-procedure-lite-01.mp4';window.__dreWarmFilm=v;v.load()}var a=document.createElement('script');a.src='/startup-addons.js?v=20261221c';a.onload=()=>window.__dreStartReact();document.body.append(a);void waitForContent().then(() => { if (document.documentElement.hasAttribute('data-instinct-full-screen')) send('full-screen', null); send('ready', null); metric('ready'); watchHeight(); }).catch(() => send('load-failed', null)); };
+   script.onerror = () => { script.remove(); if (++scriptAttempts < 3) setTimeout(loadScript, 1000 * scriptAttempts); else send('load-failed', null); };
+   document.body.append(script);
+ };
+ const preload = document.createElement('link');
+ preload.rel = 'modulepreload'; preload.crossOrigin = 'anonymous'; preload.href = '/startup/main.js?v=20261221c';
+ document.head.append(preload);
+ loadScript(); void loadStyles().catch(() => send('load-failed', null));
+ /* 2026-12-20: motion.js is not loaded on the home page; the hero must not depend on a motion layer. */
+ send('handshake', null);
+ send('modal-viewport', null);
+})();</script><script defer src="/clinic-tracker.js" data-endpoint="https://clinic-analytics-production.drahmedelnaggar90.workers.dev/collect"></script><script defer src="/search.js"></script><script src="/samar/samar-embed.js" defer></script><script src="/assets/giftbox.js?v=20261221c"></script>
+<script defer src="/hero.js?v=20261221c"></script><script defer src="/inject2-final-fe1338c1-f83ca2cd.js?v=20261221c"></script><script defer src="/voice-fix-ae47766a.js?v=20261221c"></script><script defer src="/assets/clinic-fixes-20261215.js?v=20261221c"></script><!-- decision-room + doctor-says-no links (additive) -->
+<nav dir="rtl" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:26px 18px;background:#0a0908;font-family:inherit">
+<a href="/decision-room/" style="border:1px solid #c9a86a;color:#f3ead9;border-radius:999px;padding:12px 22px;text-decoration:none;font-size:14px">غرفة القرار</a>
+<a href="/doctor-says-no/" style="border:1px solid #4a3f2c;color:#e8dcc2;border-radius:999px;padding:12px 22px;text-decoration:none;font-size:14px">الدكتور اللي بيقول لأ</a>
+<a href="/second-opinion/" style="border:1px solid #4a3f2c;color:#e8dcc2;border-radius:999px;padding:12px 22px;text-decoration:none;font-size:14px">قبل ما تقرر… رأي تاني</a>
+<a href="/recovery-passport/" aria-label="جواز التعافي" style="flex:1 1 100%;max-width:357px;text-decoration:none;display:flex;border-radius:22px;background:linear-gradient(135deg,#171410,#100e0a);border:1px solid #3a2f1d;padding:18px 20px;gap:16px;align-items:center;overflow:hidden;box-sizing:border-box">
+  <span style="flex:0 0 auto;width:86px;height:86px;border:2px solid #c9a86a;border-radius:50%;transform:rotate(-8deg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e9d5a8;text-align:center;box-shadow:inset 0 0 0 4px #14110c,inset 0 0 0 5.5px rgba(201,168,106,.5);box-sizing:border-box">
+    <span style="font-size:8.5px;letter-spacing:.22em;color:#a98f5c">RECOVERY</span>
+    <span style="font-size:14px;font-weight:800;line-height:1.25">جواز<br>التعافي</span>
+    <span style="font-size:8.5px;letter-spacing:.22em;color:#a98f5c">PASSPORT</span>
+  </span>
+  <span style="flex:1;min-width:0;text-align:right">
+    <span style="display:block;font-family:Cairo,sans-serif;font-size:20px;font-weight:300;color:#f6eeda;line-height:1.3;white-space:nowrap">مرحلتك اليوم، يوم بيوم</span>
+    <span style="display:block;font-size:12.5px;color:#b8a888;line-height:1.7">اعرف إيه الطبيعي وإمتى تراجعنا</span>
+    <span style="display:flex;align-items:center;margin-top:10px;direction:ltr">
+      <i style="width:7px;height:7px;border-radius:50%;background:#c9a86a;flex:0 0 auto"></i><small style="font-size:9.5px;color:#a98f5c;margin:0 5px">1</small><em style="flex:1;height:1px;background:#4a3f2c"></em><i style="width:7px;height:7px;border-radius:50%;background:#c9a86a;flex:0 0 auto"></i><small style="font-size:9.5px;color:#a98f5c;margin:0 5px">7</small><em style="flex:1;height:1px;background:#4a3f2c"></em><i style="width:7px;height:7px;border-radius:50%;background:#4a3f2c;flex:0 0 auto"></i><small style="font-size:9.5px;color:#a98f5c;margin:0 5px">30</small><em style="flex:1;height:1px;background:#4a3f2c"></em><i style="width:7px;height:7px;border-radius:50%;background:#4a3f2c;flex:0 0 auto"></i><small style="font-size:9.5px;color:#a98f5c;margin:0 5px">90</small>
+    </span>
+  </span>
+</a>
+<style>@keyframes smrPulse{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.45)}50%{box-shadow:0 0 0 6px rgba(74,222,128,0)}}@keyframes smrWave{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}.smr-card:active{transform:scale(.985)}@media(prefers-reduced-motion:reduce){.smr-card *{animation:none!important}}</style>
+<a class="smr-card" href="/samar-voice/" aria-label="بصمة صوت سمر — احكي قلقك بهدوء" style="flex:1 1 100%;max-width:357px;text-decoration:none;display:flex;border-radius:24px;background:linear-gradient(135deg,#1b1610,#0f0d09);border:1px solid #57462a;padding:0;gap:0;align-items:stretch;overflow:hidden;box-sizing:border-box;transition:transform .18s ease;box-shadow:0 14px 34px rgba(0,0,0,.45)">
+  <span style="position:relative;flex:0 0 112px;min-height:158px">
+    <img src="/samar-voice/samar-button.jpg" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+    <span style="position:absolute;inset:0;background:linear-gradient(to left,rgba(15,13,9,0) 45%,rgba(15,13,9,.88))"></span>
+    <span style="position:absolute;bottom:10px;right:10px;display:flex;align-items:center;gap:6px;background:rgba(10,9,8,.72);border:1px solid rgba(201,168,106,.45);border-radius:999px;padding:4px 9px;font-size:10.5px;color:#f3ead9"><i style="width:7px;height:7px;border-radius:50%;background:#4ade80;animation:smrPulse 2.2s infinite"></i>سمر موجودة</span>
+  </span>
+  <span style="flex:1;min-width:0;text-align:right;padding:16px 16px 14px 14px">
+    <span style="display:block;font-size:10.5px;letter-spacing:1.6px;color:#c9a86a">بصمة صوت سمر</span>
+    <span style="display:block;font-family:Cairo,sans-serif;font-size:21px;font-weight:300;color:#f8f0dd;line-height:1.35;margin-top:3px">احكي قلقِك بهدوء</span>
+    <span style="display:inline-block;margin-top:8px;background:rgba(201,168,106,.12);border:1px solid rgba(201,168,106,.35);border-radius:999px;padding:4px 11px;font-size:12px;color:#e9d5a8">«هو الورم ده طبيعي؟»</span>
+    <span style="display:flex;align-items:center;gap:3px;height:16px;margin-top:10px;direction:ltr;justify-content:flex-end" aria-hidden="true">
+      <i style="width:3px;height:14px;border-radius:2px;background:#c9a86a;animation:smrWave 1.6s ease-in-out infinite"></i><i style="width:3px;height:14px;border-radius:2px;background:#c9a86a;animation:smrWave 1.6s .15s ease-in-out infinite"></i><i style="width:3px;height:14px;border-radius:2px;background:#e9d5a8;animation:smrWave 1.6s .3s ease-in-out infinite"></i><i style="width:3px;height:14px;border-radius:2px;background:#c9a86a;animation:smrWave 1.6s .45s ease-in-out infinite"></i><i style="width:3px;height:14px;border-radius:2px;background:#a98f5c;animation:smrWave 1.6s .6s ease-in-out infinite"></i>
+      <b style="font-size:13px;font-weight:700;color:#f3ead9;margin-left:10px">اسألي سمر دلوقتي &#8592;</b>
+    </span>
+    <span style="display:block;font-size:11px;color:#a99a7d;line-height:1.6;margin-top:7px">بمصدر ظاهر من مكتبة الدكتور · خصوصيتك محفوظة</span>
+  </span>
+</a>
+</nav>
+
+<!-- Interactive branch map v3 (approved) -->
+<style>
+.bm-wrap{max-width:720px;margin:26px auto 8px;padding:0 12px;box-sizing:border-box;font-family:inherit}
+.bm-hint{padding:10px 10px 12px;font-family:Cairo,system-ui,sans-serif;font-size:16px;font-weight:700;color:#7a5c14;text-align:center;line-height:1.7}.bm-hint b{color:#3d2c05;font-weight:900}
+.bm-stage{cursor:pointer;position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:#0a1830;border-radius:24px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.bm-stage>img{width:100%;height:100%;display:block;object-fit:cover}
+.bm-cover{position:absolute;pointer-events:none;transition:opacity 1.2s ease,transform 1.2s ease;will-change:opacity,transform;background:radial-gradient(ellipse at center,rgba(4,13,32,.92) 0 34%,rgba(4,13,32,.62) 55%,rgba(4,13,32,0) 76%)}
+.bm-cover.pyramids{left:-4%;top:29%;width:48%;height:24%}.bm-cover.newcairo{right:-8%;top:25%;width:52%;height:24%}.bm-cover.heliopolis{right:-10%;top:35%;width:48%;height:24%}
+.bm-stage.reveal-pyramids .bm-cover.pyramids,.bm-stage.reveal-newcairo .bm-cover.newcairo,.bm-stage.reveal-heliopolis .bm-cover.heliopolis{opacity:0;transform:scale(1.25)}
+.bm-route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1s;z-index:2}
+.bm-stage.routed .bm-route{opacity:1}
+.bm-route path{fill:none;stroke:#f3d58a;stroke-width:.55;stroke-linecap:round;stroke-dasharray:2.2 2.2}
+.bm-route .glow{fill:none;stroke:#fff3cf;stroke-width:1.15;stroke-linecap:round;stroke-dasharray:7 93;animation:bmTravel 3.6s linear infinite}
+@keyframes bmTravel{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.bm-pin{position:absolute;width:66px;height:66px;margin:-33px;border:0;background:transparent;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(14px) scale(.7);transition:.7s cubic-bezier(.2,1.4,.3,1);z-index:3;-webkit-tap-highlight-color:transparent}
+.bm-pin:before{content:"";position:absolute;inset:10px;border:2px solid #f3d58a;border-radius:50%;animation:bmPulse 2.2s infinite}
+.bm-pin:after{content:"";position:absolute;inset:28px;background:#ffe9ad;border-radius:50%;box-shadow:0 0 18px #f3d58a}
+@keyframes bmPulse{0%{transform:scale(.55);opacity:.9}70%{transform:scale(1.25);opacity:0}100%{opacity:0}}
+.bm-pin.pyramids{left:15.5%;top:40.5%}.bm-pin.newcairo{left:69.5%;top:36.5%}.bm-pin.heliopolis{left:82.5%;top:46.5%}
+.bm-stage.reveal-pyramids .bm-pin.pyramids,.bm-stage.reveal-newcairo .bm-pin.newcairo,.bm-stage.reveal-heliopolis .bm-pin.heliopolis{opacity:1;pointer-events:auto;transform:none}
+.bm-pin.active:before{border-color:#fff;background:rgba(243,213,138,.25)}
+.bm-glass{will-change:transform,opacity;position:absolute;left:12px;right:12px;bottom:12px;z-index:5;border-radius:26px;overflow:hidden;border:1px solid rgba(243,213,138,.45);box-shadow:0 26px 60px rgba(0,0,0,.8);transform:translateY(112%);opacity:0;transition:transform .65s cubic-bezier(.2,.95,.25,1),opacity .45s;pointer-events:none}
+.bm-glass.open{transform:none;opacity:1;pointer-events:auto}
+.bm-glass .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bm-glass .shade{position:absolute;inset:0;background:linear-gradient(200deg,rgba(5,14,32,.08),rgba(5,14,32,.72) 58%,rgba(4,10,24,.94))}
+.bm-glass .in{position:relative;padding:46px 18px 14px;text-align:right}
+.bm-close{position:absolute;top:10px;inset-inline-end:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.33);background:rgba(5,14,32,.65);color:#fff;font-size:18px;cursor:pointer}
+.bm-kicker{color:#f3d58a;font-size:12px;letter-spacing:.14em;font-weight:700}
+.bm-glass h3{margin:1px 0 0;font-size:25px;font-weight:900;line-height:1.15;text-shadow:0 2px 14px #000;color:#fff}
+.bm-goldline{width:54px;height:3px;border-radius:3px;background:linear-gradient(90deg,#f3d58a,#c9a24d);margin:9px 0}
+.bm-addr{color:#e6eefb;line-height:1.75;font-size:15.5px;margin:0}
+.bm-dist{display:none;margin-top:7px;color:#ffe9ad;font-size:14px;font-weight:700}.bm-dist.show{display:block}
+.bm-actions{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;margin-top:15px}
+.bm-actions a{text-align:center;text-decoration:none;padding:13px 8px;border-radius:16px;font-weight:800;font-size:15.5px}
+.bm-actions a:active{transform:scale(.97)}
+.bm-dir{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.44)}
+.bm-wa{background:linear-gradient(135deg,#f6dd9b,#c9a24d);color:#231806;box-shadow:0 10px 26px rgba(201,162,77,.33)}
+.bm-nearest{display:block;margin:12px auto 2px;border:1px solid rgba(243,213,138,.5);background:linear-gradient(160deg,#122a52,#081730);color:#ffe9ad;border-radius:999px;padding:9px 20px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.53)}
+.bm-nearmsg{min-height:22px;font-family:Cairo,system-ui,sans-serif;font-size:14.5px;font-weight:700;color:#7a5c14;padding:8px 16px 0;text-align:center;line-height:1.7}
+.bm-portals{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px;padding:5px;border-radius:20px;background:linear-gradient(180deg,rgba(18,41,78,.93),rgba(8,23,48,.95));border:1px solid rgba(217,185,108,.27);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 18px 38px rgba(0,0,0,.6)}
+.bm-portal{position:relative;border:0;cursor:pointer;font:inherit;color:#eaf1fd;background:transparent;padding:9px 4px 8px;border-radius:15px;transition:background .3s,color .3s,transform .25s;display:flex;flex-direction:column;align-items:center;gap:1px;-webkit-tap-highlight-color:transparent}
+.bm-portal+.bm-portal:before{content:"";position:absolute;inset-inline-start:-1px;top:18%;height:64%;width:1px;background:linear-gradient(180deg,transparent,rgba(217,185,108,.33),transparent)}
+.bm-portal .top{display:flex;align-items:center;gap:5px;color:#c9a24d}
+.bm-portal .num{font-size:10px;letter-spacing:.22em;font-weight:800}
+.bm-portal .ppin{width:14px;height:14px}
+.bm-portal .ar{font-size:16.5px;font-weight:900;line-height:1.25;white-space:nowrap}
+.bm-portal .en{font-size:8.5px;letter-spacing:.24em;color:#93a9c9;text-transform:uppercase;font-weight:700}
+.bm-portal .badge{display:none;position:absolute;top:-9px;inset-inline-end:6px;font-size:10px;font-weight:900;color:#231806;background:linear-gradient(135deg,#f6dd9b,#c9a24d);padding:2px 8px;border-radius:999px;box-shadow:0 6px 14px rgba(0,0,0,.47)}
+.bm-portal.nearest-branch .badge{display:block}
+.bm-portal:active{transform:scale(.97)}
+.bm-portal.active{background:linear-gradient(160deg,#f6dd9b,#d9b96c);color:#231806;box-shadow:0 10px 24px rgba(201,162,77,.25)}
+.bm-portal.active:before{opacity:0}
+.bm-portal.active .top{color:#7a5c14}.bm-portal.active .en{color:#6b5212}
+@media(prefers-reduced-motion:reduce){.bm-wrap *{animation:none!important;transition:none!important}}
+</style>
+<div class="bm-wrap" id="bmWrap" dir="rtl">
+<div class="bm-hint">ثلاث وجهات… <b>اضغط على أي فرع</b> لعرض بياناته</div>
+<div class="bm-stage" id="bmStage">
+<img src="/branches-map/design.jpg" alt="PYRAMIDA Wellness Clinic — ثلاث وجهات ومستوى واحد من الرعاية" loading="lazy" decoding="async">
+<svg class="bm-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M15.5,40.5 Q42,31 69.5,36.5 Q78,41 82.5,46.5"/><path class="glow" pathLength="100" d="M15.5,40.5 Q42,31 69.5,36.5 Q78,41 82.5,46.5"/></svg>
+<div class="bm-cover pyramids"></div><div class="bm-cover newcairo"></div><div class="bm-cover heliopolis"></div>
+<button class="bm-pin pyramids" data-bm="pyramids" aria-label="فرع الهرم"></button>
+<button class="bm-pin newcairo" data-bm="newcairo" aria-label="فرع التجمع الخامس"></button>
+<button class="bm-pin heliopolis" data-bm="heliopolis" aria-label="فرع مصر الجديدة"></button>
+<section class="bm-glass" id="bmGlass" aria-live="polite">
+<img class="bg" id="bmBg" alt="" loading="lazy" decoding="async"><div class="shade"></div>
+<button class="bm-close" id="bmClose" aria-label="إغلاق">×</button>
+<div class="in"><div class="bm-kicker" id="bmKicker"></div>
+<h3 id="bmName"></h3><div class="bm-goldline"></div>
+<p class="bm-addr" id="bmAddr"></p><div class="bm-dist" id="bmDist"></div>
+<div class="bm-actions"><a class="bm-dir" id="bmDir" target="_blank" rel="noopener">الاتجاهات ↗</a><a class="bm-wa" id="bmWa" target="_blank" rel="noopener">احجز على واتساب</a></div>
+</div>
+<script id="h7-shell-toggle">(function(){var S=document.getElementById('h7-shell');if(!S)return;function isHome(){var h=(location.hash||'').replace(/^#/,'').replace(/^\/en(?=\/|$)/,'').replace(/\/+$/,'');return h===''||h==='/';}function sync(){var on=isHome();document.documentElement.classList.toggle('h7-live',on);S.style.display=on?'block':'none';}sync();addEventListener('popstate',sync);addEventListener('hashchange',sync);try{['pushState','replaceState'].forEach(function(k){var o=history[k];if(typeof o!=='function')return;history[k]=function(){var r=o.apply(this,arguments);setTimeout(sync,0);return r;};});}catch(e){}setInterval(sync,400);})();</script>
 </body></html>
