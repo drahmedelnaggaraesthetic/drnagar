@@ -83,3 +83,19 @@ html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-
 .back,#backBtn,.foot .go{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:#f7f0e1!important;display:inline-flex!important;align-items:center;gap:10px;font-size:16.5px;line-height:1;padding:14px 4px;min-height:50px;cursor:pointer;white-space:nowrap;text-shadow:0 1px 10px rgba(0,0,0,.9)}
 .back:before,#backBtn:before{content:none!important}
 .bk-arrow{flex:none;color:#dcbf8d;filter:drop-shadow(0 1px 6px rgba(0,0,0,.8))}
+
+/* The time strip used to wrap onto two and three rows and landed on top of the date
+   line, the branch line and the WhatsApp button. It is one row now, scrolled sideways. */
+.times{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:2px;
+  gap:0 10px!important;left:12px!important;right:12px!important}
+.times::-webkit-scrollbar{display:none}
+.times span{flex:0 0 auto;padding:10px 8px 14px!important}
+.times.compact{gap:0 6px!important}
+/* the strip reads as a rail, not a cut-off row: soft edges + snapping */
+.times{scroll-snap-type:x proximity;padding-inline:10px!important;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%)}
+.times span{scroll-snap-align:center;min-width:56px;text-align:center}
+/* short screens: give the date line below the strip its own space */
+@media (max-height:680px){.times{top:446px!important}.times span{padding:8px 8px 12px!important}}
