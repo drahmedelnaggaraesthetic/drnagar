@@ -60,6 +60,8 @@ body{background:#04060a;font-family:KufiLight,sans-serif;color:var(--ivory);over
 .summary{position:absolute;left:14px;right:14px;bottom:118px;text-align:center;font-size:15.5px;color:#e9dcbc;line-height:1.8}
 .summary em{font-style:normal;color:var(--gold)}
 .summary .br{display:block;margin-top:5px;color:#d8c49a;letter-spacing:.2px}
+/* the separator stays visible so the wording reads exactly as before */
+.summary .sep{color:#8d7d5e}
 .confirm{position:absolute;left:0;right:0;bottom:70px;text-align:center}
 .confirm a{color:var(--ivory);text-decoration:none;font-size:17px;border-bottom:1px solid var(--gold);padding-bottom:5px}
 .back{position:absolute;right:26px;bottom:20px;font-size:12.5px;color:#b7a37c;border-bottom:1px solid rgba(216,189,138,.4);padding-bottom:3px;cursor:pointer;z-index:40}
@@ -94,9 +96,9 @@ html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-
 .times span{flex:0 0 auto;padding:10px 8px 14px!important}
 .times.compact{gap:0 6px!important}
 /* the strip reads as a rail, not a cut-off row: soft edges + snapping */
-.times{scroll-snap-type:x proximity;padding-inline:34px!important;gap:0 12px!important;
-  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%);
-  mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%)}
+.times{scroll-snap-type:x proximity;padding-inline:40px!important;gap:0 12px!important;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 44px,#000 calc(100% - 44px),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 44px,#000 calc(100% - 44px),transparent 100%)}
 .times span{scroll-snap-align:center;min-width:52px;text-align:center}
 /* the selected hour reads as a gold rule, not a floating dot */
 .times span.sel:after{content:"";position:absolute;left:50%;bottom:3px;width:26px;height:2px;margin-left:-13px;
