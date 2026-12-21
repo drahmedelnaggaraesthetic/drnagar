@@ -4,3 +4,31 @@
 2026-12-20 13:30 fcp_ms=267 lcp_ms=620 jank_ms=1459 jank_n=14 js_kb=1729 req_n=82
 2026-12-20 13:41 fcp_ms=235 lcp_ms=596 jank_ms=1355 jank_n=11 js_kb=1729 req_n=82
 2026-12-20 13:49 fcp_ms=215 lcp_ms=564 jank_ms=1447 jank_n=9 js_kb=2081 req_n=106
+2026-12-20 13:50 fcp_ms=579 lcp_ms=956 jank_ms=1223 jank_n=9 js_kb=1729 req_n=82
+2026-12-20 14:11 fcp_ms=223 lcp_ms=592 jank_ms=1539 jank_n=14 js_kb=1729 req_n=82
+2026-12-20 14:40 fcp_ms=220 lcp_ms=648 jank_ms=1448 jank_n=12 js_kb=1729 req_n=82
+2026-12-20 15:11 fcp_ms=197 lcp_ms=564 jank_ms=1301 jank_n=11 js_kb=1729 req_n=81
+2026-12-20 15:41 fcp_ms=341 lcp_ms=672 jank_ms=1376 jank_n=13 js_kb=1729 req_n=82
+2026-12-20 16:21 fcp_ms=227 lcp_ms=576 jank_ms=1467 jank_n=14 js_kb=1729 req_n=82
+2026-12-20 16:40 fcp_ms=264 lcp_ms=668 jank_ms=1795 jank_n=12 js_kb=1729 req_n=82
+2026-12-20 17:11 fcp_ms=198 lcp_ms=544 jank_ms=1280 jank_n=12 js_kb=1729 req_n=82
+2026-12-20 17:41 fcp_ms=221 lcp_ms=572 jank_ms=1517 jank_n=13 js_kb=1729 req_n=82
+2026-12-20 18:11 fcp_ms=256 lcp_ms=692 jank_ms=1716 jank_n=13 js_kb=1729 req_n=82
+2026-12-20 18:41 fcp_ms=249 lcp_ms=584 jank_ms=1346 jank_n=12 js_kb=1729 req_n=82
+2026-12-20 19:11 fcp_ms=230 lcp_ms=596 jank_ms=1543 jank_n=12 js_kb=1729 req_n=82
+2026-12-20 19:41 fcp_ms=198 lcp_ms=552 jank_ms=1356 jank_n=13 js_kb=1729 req_n=82
+2026-12-20 20:11 fcp_ms=217 lcp_ms=636 jank_ms=1567 jank_n=12 js_kb=1729 req_n=82
+2026-12-20 20:41 fcp_ms=345 lcp_ms=852 jank_ms=2573 jank_n=17 js_kb=1729 req_n=82
+2026-12-20 21:11 fcp_ms=336 lcp_ms=872 jank_ms=2444 jank_n=16 js_kb=1729 req_n=82
+2026-12-20 21:13 note: jank/fcp rise at 20:41-21:11 is measurement-side — bytes 1729KB, requests 82, commit 763f0c79 unchanged; live TTFB 55ms, slowest resource 169ms, DCL 947ms; blank-page control rendered 291 frames in the same window
+2026-12-20 21:41 fcp_ms=367 lcp_ms=888 jank_ms=2558 jank_n=18 js_kb=1729 req_n=82
+2026-12-20 22:11 fcp_ms=331 lcp_ms=812 jank_ms=2179 jank_n=15 js_kb=1729 req_n=82
+2026-12-20 22:41 fcp_ms=357 lcp_ms=860 jank_ms=2218 jank_n=14 js_kb=1729 req_n=82
+2026-12-20 23:11 fcp_ms=314 lcp_ms=788 jank_ms=2159 jank_n=15 js_kb=1729 req_n=82
+2026-12-20 23:41 fcp_ms=487 lcp_ms=1004 jank_ms=1816 jank_n=10 js_kb=1729 req_n=82
+2026-12-21 00:11 fcp_ms=293 lcp_ms=764 jank_ms=2170 jank_n=17 js_kb=1729 req_n=82
+2026-12-21 00:12 note: transient 503 on /assets/ONL4XYAY.webp during the 00:11 check; cleared on the 25s re-check, no rollback
+2026-12-21 00:41 fcp_ms=291 lcp_ms=744 jank_ms=1865 jank_n=12 js_kb=1729 req_n=81
+2026-12-21 01:11 fcp_ms=487 lcp_ms=996 jank_ms=2051 jank_n=12 js_kb=1729 req_n=82
+2026-12-21 01:41 fcp_ms=583 lcp_ms=980 jank_ms=1614 jank_n=10 js_kb=1729 req_n=82
+2026-12-21 02:11 fcp_ms=541 lcp_ms=928 jank_ms=1609 jank_n=10 js_kb=1729 req_n=82
