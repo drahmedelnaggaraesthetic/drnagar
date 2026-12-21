@@ -138,7 +138,7 @@ function renderMeta(){
  [...$('times').children].forEach(sp=>{
   if(sp.dataset.hour)sp.onclick=()=>{timeHour=+sp.dataset.hour;renderMeta()};
  });
- $('summary').innerHTML=`<em>${d.name} ${d.d} ${MN[d.m]}</em> · ${fmtH(timeHour)} ${period(timeHour,w?w[0]:undefined)} · ${BR[branch].n}`;
+ $('summary').innerHTML=`<em>${d.name} ${d.d} ${MN[d.m]}</em> · ${fmtH(timeHour)} ${period(timeHour,w?w[0]:undefined)}<span class="br">${BR[branch].n}</span>`;
  $('wa').href='https://wa.me/201210304060?text='+encodeURIComponent(
   `أهلاً، عاوزة أحجز استشارة: فرع ${BR[branch].n}، ${d.name} ${d.d} ${MN[d.m]} ${d.y}، الساعة ${fmtH(timeHour)} ${period(timeHour,w?w[0]:undefined)}.`);
  layout();

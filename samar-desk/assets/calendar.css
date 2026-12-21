@@ -59,6 +59,7 @@ body{background:#04060a;font-family:KufiLight,sans-serif;color:var(--ivory);over
 .times span.closed{color:#5d5138;text-decoration:line-through;text-decoration-thickness:1px;cursor:default;pointer-events:none;font-size:16px;padding-top:7px}
 .summary{position:absolute;left:14px;right:14px;bottom:118px;text-align:center;font-size:15.5px;color:#e9dcbc;line-height:1.8}
 .summary em{font-style:normal;color:var(--gold)}
+.summary .br{display:block;margin-top:5px;color:#d8c49a;letter-spacing:.2px}
 .confirm{position:absolute;left:0;right:0;bottom:70px;text-align:center}
 .confirm a{color:var(--ivory);text-decoration:none;font-size:17px;border-bottom:1px solid var(--gold);padding-bottom:5px}
 .back{position:absolute;right:26px;bottom:20px;font-size:12.5px;color:#b7a37c;border-bottom:1px solid rgba(216,189,138,.4);padding-bottom:3px;cursor:pointer;z-index:40}
@@ -93,9 +94,14 @@ html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-
 .times span{flex:0 0 auto;padding:10px 8px 14px!important}
 .times.compact{gap:0 6px!important}
 /* the strip reads as a rail, not a cut-off row: soft edges + snapping */
-.times{scroll-snap-type:x proximity;padding-inline:10px!important;
-  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);
-  mask-image:linear-gradient(to right,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%)}
-.times span{scroll-snap-align:center;min-width:56px;text-align:center}
+.times{scroll-snap-type:x proximity;padding-inline:34px!important;gap:0 12px!important;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 26px,#000 calc(100% - 26px),transparent 100%)}
+.times span{scroll-snap-align:center;min-width:52px;text-align:center}
+/* the selected hour reads as a gold rule, not a floating dot */
+.times span.sel:after{content:"";position:absolute;left:50%;bottom:3px;width:26px;height:2px;margin-left:-13px;
+  border-radius:2px;background:var(--gold);box-shadow:0 0 10px rgba(212,175,109,.55)}
 /* short screens: give the date line below the strip its own space */
 @media (max-height:680px){.times{top:446px!important}.times span{padding:8px 8px 12px!important}}
+/* the date line is two rows now (date + branch), so the strip sits higher on short screens */
+@media (max-height:680px){.times{top:424px!important}.times span{padding:6px 6px 10px!important;font-size:17px!important}}
