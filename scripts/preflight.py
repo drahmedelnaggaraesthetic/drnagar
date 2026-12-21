@@ -82,7 +82,10 @@ def perf_check(base):
     from perfcheck import measure
     budget = json.load(open(os.path.join(here, 'perf-budget.json')))
     try:
-        m = measure(base + '/?perf=1')
+        # a single run is noisy on a busy machine: the gate uses the median of three
+        runs = [measure(base + f'/?perf={i}') for i in range(3)]
+        keys = ('fcp_ms', 'lcp_ms', 'jank_ms', 'jank_n', 'js_kb', 'css_kb', 'req_n', 'transfer_kb')
+        m = {k: sorted(r[k] for r in runs)[1] for k in keys if all(k in r for r in runs)}
     except Exception as exc:  # noqa: BLE001
         return [f'perf: could not measure ({str(exc)[:80]})'], None
     over = {k: (m.get(k), v) for k, v in budget.items() if k in m and m[k] > v}
