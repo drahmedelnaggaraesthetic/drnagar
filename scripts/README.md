@@ -48,3 +48,9 @@ Git tag `stable-20261220k` = commit `4a3289d9`, the build the user reviewed and 
   run, so `publish.sh` is the reliable path.
 - Emergency bypass: `git push --no-verify`, or `git tag -f stable-<date>` to move the
   known-good point forward after a change has been reviewed.
+
+## Note on the jank ceiling
+The gate runs on a single-core shared machine, so `jank_ms` swings with whatever else is
+running: the unchanged build measured 1346–2573 ms in one evening. The ceiling is 2800 ms
+for that reason; the metrics that catch a real regression (JS bytes 1800 KB, requests 120,
+CSS 460 KB, FCP 900 ms, LCP 1100 ms) stay strict, and the gate uses the median of three runs.
