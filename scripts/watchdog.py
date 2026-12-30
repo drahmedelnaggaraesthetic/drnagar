@@ -125,19 +125,33 @@ def sweep(pages=None):
     return fails, builds
 
 
-def perf_probe():
-    """Speed on the live home. Reported, never a reason to roll back on its own."""
+def perf_probe(samples=3):
+    """Speed on the live home. Reported, never a reason to roll back on its own.
+
+    One cold sample on this box swings wide (jank 800-4000ms on an unchanged build),
+    so take three and judge the median: a real regression moves the median, noise does not.
+    The ceilings are untouched; only the measurement changes.
+    """
     here = os.path.dirname(os.path.abspath(__file__))
     sys.path.insert(0, here)
     try:
         from perfcheck import measure
         budget = json.load(open(os.path.join(here, 'perf-budget-live.json')))
-        m = measure(LIVE + '/?wd=1')
-    except Exception as exc:  # noqa: BLE001
+        runs = [measure(LIVE + '/?wd=1') for _ in range(max(1, samples))]
+    except Exception:  # noqa: BLE001
         return [], None
-    over = [f'perf {k}: {m.get(k)} over ceiling {v}' for k, v in budget.items() if k in m and m.get(k, 0) > v]
+    m = {}
+    for k in budget:
+        vals = sorted(r[k] for r in runs if isinstance(r.get(k), (int, float)))
+        if vals:
+            m[k] = vals[len(vals) // 2]
+    over = [f'perf {k}: median {m.get(k)} over ceiling {v} '
+            f'(samples {" / ".join(str(r.get(k)) for r in runs)})'
+            for k, v in budget.items() if k in m and m.get(k, 0) > v]
     line = (f'{datetime.datetime.now():%Y-%m-%d %H:%M} '
-            + ' '.join(f'{k}={m[k]}' for k in ('fcp_ms', 'lcp_ms', 'jank_ms', 'jank_n', 'js_kb', 'req_n') if k in m))
+            + ' '.join(f'{k}={m[k]}' for k in ('fcp_ms', 'lcp_ms', 'jank_ms', 'jank_n', 'js_kb', 'req_n') if k in m)
+            + ' | samples ' + ' ; '.join(
+                f'fcp {r.get("fcp_ms")} lcp {r.get("lcp_ms")} jank {r.get("jank_ms")}' for r in runs))
     try:
         with open(os.path.join(here, 'watchdog-perf.log'), 'a') as fh:
             fh.write(line + '\n')
