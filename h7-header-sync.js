@@ -4,7 +4,7 @@
    app's own openers. When the shell is hidden everything it added is removed again. */
 (function () {
   var CTA = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') === 0
-    ? 'CONSULTATION ↗' : 'احجز استشارة ↗';
+    ? 'Book a consultation ↗' : 'احجز استشارة ↗';
 
   function shellOn() {
     var S = document.getElementById('h7-shell');
