@@ -31,7 +31,7 @@
     'الوجه والرقبة': 'Face & Neck',
     '15 تقنية موثقة': '15 documented techniques',
     'تنسيق القوام': 'Body contouring',
-    'الفيزر 4D وشد البطن': '4D VASER and abdominoplasty',
+    'الفيزر 4D وشد البطن': '⁨4D VASER⁩ and abdominoplasty',
     'تجميل الأنف': 'Rhinoplasty',
     'التحفظي والبيزو': 'Preservation and piezo',
     'المكتبة الطبية': 'Medical library',
