@@ -3,7 +3,8 @@
    is on screen (the route is the home) this puts the home's three pieces back, wired to the
    app's own openers. When the shell is hidden everything it added is removed again. */
 (function () {
-  var CTA = 'احجز استشارة ↗';
+  var CTA = (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') === 0
+    ? 'CONSULTATION ↗' : 'احجز استشارة ↗';
 
   function shellOn() {
     var S = document.getElementById('h7-shell');
