@@ -160,6 +160,55 @@ def perf_probe(samples=3):
     return over, m
 
 
+BASELINE = 'watchdog-baseline.json'
+
+# A new build is rebaselined silently when it is healthy. These tolerances decide what
+# counts as "worse than the last baseline" on a build that already passed the ceilings:
+# bytes are deterministic, timings on this single-core box are not.
+BYTES_TOL = 1.05      # js_kb / css_kb / transfer_kb: +5% is real growth
+REQ_TOL = 5           # request count: +5 requests
+TIME_TOL = 1.50       # fcp / lcp / jank: only a 50% jump counts, below that it is the box
+
+
+def baseline_path():
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), BASELINE)
+
+
+def load_baseline():
+    try:
+        with open(baseline_path()) as fh:
+            b = json.load(fh)
+        return b if isinstance(b, dict) and b.get('build') else None
+    except (OSError, ValueError):
+        return None
+
+
+def save_baseline(build, m):
+    rec = {'build': build, 'at': f'{datetime.datetime.now():%Y-%m-%d %H:%M}'}
+    rec.update({k: m[k] for k in ('fcp_ms', 'lcp_ms', 'jank_ms', 'jank_n', 'js_kb', 'css_kb', 'req_n')
+                if k in m})
+    try:
+        with open(baseline_path(), 'w') as fh:
+            json.dump(rec, fh, indent=2)
+            fh.write('\n')
+    except OSError:
+        pass
+
+
+def worse_than_baseline(m, b):
+    """Metrics on the new build that are meaningfully worse than the last baseline."""
+    out = []
+    for k in ('js_kb', 'css_kb', 'transfer_kb'):
+        if k in m and k in b and b[k] and m[k] > b[k] * BYTES_TOL:
+            out.append(f'{k} {b[k]} -> {m[k]} ({100 * (m[k] - b[k]) / b[k]:+.0f}%)')
+    if 'req_n' in m and 'req_n' in b and m['req_n'] > b['req_n'] + REQ_TOL:
+        out.append(f'req_n {b["req_n"]} -> {m["req_n"]}')
+    for k in ('fcp_ms', 'lcp_ms', 'jank_ms'):
+        if k in m and k in b and b[k] and m[k] > b[k] * TIME_TOL:
+            out.append(f'{k} {b[k]} -> {m[k]} ({100 * (m[k] - b[k]) / b[k]:+.0f}%)')
+    return out
+
+
 def rollback(reason):
     here = os.path.dirname(os.path.abspath(__file__))
     tag = open(os.path.join(here, 'stable-tag.txt')).read().strip()
@@ -218,13 +267,33 @@ def main():
         for f in perf_over:
             print('  -', f)
         return 1
+    # A new build is not news by itself: rebaseline on it, and speak up only if the full
+    # sweep on that new build found a break or the numbers got worse than the last baseline.
+    base = load_baseline()
+    build_now = sorted(set(builds))[0] if builds else None
+    rebased = ''
+    if label == 'full' and build_now and perf_m:
+        if base is None:
+            save_baseline(build_now, perf_m)
+            rebased = f' | baseline set on {build_now}'
+        elif build_now != base.get('build'):
+            worse = worse_than_baseline(perf_m, base)
+            save_baseline(build_now, perf_m)
+            if worse:
+                print(f'[{stamp}] WATCHDOG DEGRADED on new build {build_now} '
+                      f'(baseline was {base.get("build")}, {base.get("at")})')
+                for w in worse:
+                    print('  -', w)
+                print(f'  - rebaselined to {build_now}; the next run compares against it')
+                return 1
+            rebased = f' | rebaselined {base.get("build")} -> {build_now}'
     if args.expect_build and builds and any(b != args.expect_build for b in builds):
         print(f'[{stamp}] WATCHDOG FAILED: live build {sorted(set(builds))} != {args.expect_build}')
         return 1
     speed = ''
     if perf_m:
         speed = f' | perf fcp {perf_m.get("fcp_ms")}ms lcp {perf_m.get("lcp_ms")}ms jank {perf_m.get("jank_ms")}ms/{perf_m.get("jank_n")} js {perf_m.get("js_kb")}KB'
-    print(f'[{stamp}] WATCHDOG OK  ({label}, {len(pages or PAGES)} live loads, build {sorted(set(builds))}){speed}')
+    print(f'[{stamp}] WATCHDOG OK  ({label}, {len(pages or PAGES)} live loads, build {sorted(set(builds))}){speed}{rebased}')
     return 0
 
 
