@@ -1,12 +1,13 @@
 /* PREVIEW ONLY - not for publishing.
-   Desktop hero A, built on the doctor's own photograph.
+   Desktop hero A.
 
-   The photo is the exact file the phone paints today: /assets/h7-photo.jpg, the same one
-   hero.css draws on .dre7-cover-frame::after at 393x341. Same file, same pixels, no copy,
-   no second export.
+   The phone's photograph is untouched: at 393 the cover still paints /assets/h7-photo.jpg.
+   This layer draws the doctor's wider-frame file, /assets/hero-desktop.webp (1600x893,
+   jpg fallback), and only at >=1024px. Below that nothing is rendered and nothing hidden.
 
-   Everything here lives at >=1024px. Below that nothing is rendered and nothing is hidden,
-   so the phone keeps today's cover byte for byte. */
+   No upscale: the file is drawn at or below 1600px wide everywhere. Above 1600px it sits
+   at its native 1600x893 against the right edge and the rest of the band is the same black
+   the file's own left edge is (RGB 1,1,1), so there is no seam and no stretched pixels. */
 
 .desk-hero { display: none; }
 
@@ -24,34 +25,20 @@
     min-height: 560px;
     margin: 0;
     overflow: hidden;
-    background: #0a0805;
+    background: #010101;
     font-family: var(--dre-font, "Cairo", sans-serif);
     isolation: isolate;
   }
 
-  /* The photograph is shown whole: full height, its own 1030x893 proportions, anchored to
-     the right edge and bleeding off it. No crop eats his shoulders, and at 1440x900 the
-     file is drawn at 829x719 - under its native size, so nothing is upscaled.
-     Its own left edge is dark wall (RGB 5,5,3 to 16,12,9), so the band's #0a0805 meets it
-     with no visible seam. */
-  .desk-hero-media { position: absolute; top: 0; right: 0; bottom: 0; }
-  .desk-hero-media img {
-    display: block;
-    height: 100%;
-    width: auto;
-    max-width: none;
-    object-fit: contain;
-    object-position: right center;
-    transform-origin: 100% 30%;
-  }
-  .desk-hero-media::before {
-    content: "";
+  .desk-hero-media {
     position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: clamp(60px, 9vw, 200px);
-    z-index: 1;
-    pointer-events: none;
-    background: linear-gradient(to right, #0a0805 0%, rgba(10,8,5,.72) 45%, rgba(10,8,5,0) 100%);
+    inset: 0;
+    background-repeat: no-repeat;
+    background-image: url("/assets/hero-desktop.jpg");
+    background-image: image-set(url("/assets/hero-desktop.webp") type("image/webp"),
+                                url("/assets/hero-desktop.jpg") type("image/jpeg"));
+    background-size: cover;
+    background-position: right 22%;
   }
 
   .desk-hero-copy {
@@ -111,7 +98,7 @@
   .dh-note i { width: 15px; height: 15px; border-radius: 50%; border: 1px solid rgba(211,175,109,.45); display: inline-block; position: relative; }
   .dh-note i::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: rgba(211,175,109,.55); }
 
-  /* Words: the same Arabic and the same English the phone shows today. */
+  /* The same Arabic and the same English the phone shows today. */
   html[lang^="en"] .desk-hero-copy { text-align: left; width: min(46vw, 720px); }
   html[lang^="en"] .dh-title { font-size: clamp(28px, 2.85vw, 56px); }
   html[lang^="en"] .dh-lead { margin-inline-start: 0; }
@@ -119,16 +106,28 @@
   html[lang^="ar"] .dh-ar, html:not([lang]) .dh-ar { display: inline; }
   html[lang^="en"] .dh-en { display: inline; }
 
-  /* The copy column narrows before the photograph can reach it. */
+  /* Short viewports (1024x576, 1280x720 laptops): the block tightens so nothing is cut. */
+  @media (min-width: 1024px) and (max-height: 720px) {
+    .dh-title { font-size: clamp(26px, 2.6vw, 42px); margin-top: 12px; }
+    .dh-lead { font-size: 13.5px; line-height: 1.7; margin-top: 12px; }
+    .dh-ctas { margin-top: 14px; }
+    .dh-btn, .dh-btn2 { padding: 11px 20px; font-size: 12.5px; }
+    .dh-note { margin-top: 10px; }
+    .dh-ov i { margin-top: 3px; }
+  }
+
   @media (min-width: 1024px) and (max-width: 1199px) {
     .desk-hero-copy { width: min(40vw, 430px); left: clamp(18px, 4vw, 56px); }
+    .desk-hero-media { background-position: right 20%; }
   }
   @media (min-width: 1200px) and (max-width: 1439px) {
     .desk-hero-copy { width: min(38vw, 500px); }
   }
-  /* Big screens: the type grows with the frame instead of staying phone-sized in a corner. */
-  @media (min-width: 1920px) {
-    .desk-hero-media img { height: 104%; margin-top: -2%; }
+
+  /* Big screens: the type grows with the frame, the file never does. */
+  @media (min-width: 1601px) {
+    .desk-hero { height: 893px; min-height: 893px; }
+    .desk-hero-media { background-size: 1600px 893px; background-position: right center; }
     .desk-hero-copy { width: min(36vw, 720px); }
     .dh-title { font-size: clamp(52px, 2.6vw, 74px); }
     .dh-lead { font-size: clamp(16px, .9vw, 20px); }
@@ -138,15 +137,14 @@
     .dh-note { font-size: clamp(12px, .6vw, 14px); }
   }
   @media (min-width: 2560px) {
-    .desk-hero-media img { height: 108%; margin-top: -4%; }
     .desk-hero-copy { left: clamp(80px, 6vw, 190px); width: min(34vw, 820px); }
     .dh-title { font-size: clamp(64px, 2.9vw, 96px); }
     .dh-lead { font-size: clamp(18px, .8vw, 24px); }
   }
 
-  @keyframes dh-zoom { from { opacity: 0; transform: scale(1.02); } }
-  .desk-hero-media img { animation: dh-zoom 1.2s cubic-bezier(.22,1,.36,1) both; }
+  @keyframes dh-fade { from { opacity: 0; } }
+  .desk-hero-media { animation: dh-fade 1.1s ease-out both; }
   @media (prefers-reduced-motion: reduce) {
-    .desk-hero-media img { animation: none !important; }
+    .desk-hero-media { animation: none !important; }
   }
 }
