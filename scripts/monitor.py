@@ -257,7 +257,7 @@ def media_checks():
     if not os.path.isfile(guard):
         return []
     try:
-        res = subprocess.run([sys.executable, guard, '--base', LIVE, '--widths', '393,1440'],
+        res = subprocess.run([sys.executable, guard, '--base', LIVE, '--widths', '393,1440', '--analytics'],
                              capture_output=True, text=True, timeout=900)
     except Exception as e:                                      # noqa: BLE001
         return [f'media guard did not run: {e}']
