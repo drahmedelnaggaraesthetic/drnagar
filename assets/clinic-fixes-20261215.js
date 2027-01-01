@@ -1232,8 +1232,14 @@
   /* The English app renders its own document, so a script tag in the static HTML is
      dropped on route pages. This sweep lives here because this file survives: on an
      English page every link that has an English route points at it. */
+  /* lang() lives in the first IIFE above; this one could not see it, so every page
+     threw ReferenceError here and the English link sweep never ran. */
+  function cfxLang() {
+    return (document.documentElement.lang || 'ar').toLowerCase().indexOf('en') === 0 ? 'en' : 'ar';
+  }
+
   function cfxEnglishLinks() {
-    if (lang() !== 'en') return;
+    if (cfxLang() !== 'en') return;
     var ROUTES = ['compass','body','library','face','facelift','rhino','assessment',
                   'consultation','travel','recovery','card','christmas','symbols','samar'];
     var links = document.querySelectorAll('a[href^="/"]');
