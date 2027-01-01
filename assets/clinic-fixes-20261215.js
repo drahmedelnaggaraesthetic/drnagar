@@ -6,6 +6,7 @@
   if (window.__clinicFixes) return;
   window.__clinicFixes = 1;
 
+
   // Deployment settings. Change them here only; nothing is hardcoded in the app.
   window.DRE_INTAKE_URL = window.DRE_INTAKE_URL || 'https://clinic-intake.drahmedelnaggar90.workers.dev/intake';
   window.DRE_CLINIC_EMAIL = window.DRE_CLINIC_EMAIL || 'nagaraesthetic@gmail.com'; // confirmed by the doctor 15 Dec 2026
@@ -177,7 +178,7 @@
       var old = nav.querySelector('[data-cfx="card"]');
       if (old) { if (old.textContent !== label) old.textContent = label; return; }
       var a = document.createElement('a');
-      a.href = '/card/';
+      a.href = (l === 'en' ? '/en/card/' : '/card/');
       a.setAttribute('data-cfx', 'card');
       a.className = 'cfx-nav-2027';
       a.textContent = label;
@@ -315,13 +316,14 @@
     if (!isStandalone() || document.querySelector('[data-cfx="foot"]')) { if (existing) existing.remove(); return; }
     var l = lang();
     var label = l === 'ar' ? 'احجز استشارة' : 'Book a consultation';
-    if (existing) { if (existing.textContent.indexOf(label) < 0) existing.innerHTML = ICON.cal + '<span>' + label + '</span>'; return; }
+    if (existing) { if (existing.textContent.indexOf(label) < 0) existing.innerHTML = ICON.cal + '<span>' + label + '</span>'; if (typeof cfxEnglishLinks === 'function') cfxEnglishLinks(); return; }
     var a = document.createElement('a');
     a.className = 'cfx-fab-book';
     a.setAttribute('data-cfx', 'fab-book');
     a.href = BOOK_HREF();
     a.innerHTML = ICON.cal + '<span>' + label + '</span>';
     document.body.appendChild(a);
+    if (typeof cfxEnglishLinks === 'function') cfxEnglishLinks();
   }
 
   // Item 8: the Arabic build prints some section eyebrows and pass labels in English.
@@ -1226,4 +1228,42 @@
   }, { passive: false });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
+
+  /* The English app renders its own document, so a script tag in the static HTML is
+     dropped on route pages. This sweep lives here because this file survives: on an
+     English page every link that has an English route points at it. */
+  function cfxEnglishLinks() {
+    if (lang() !== 'en') return;
+    var ROUTES = ['compass','body','library','face','facelift','rhino','assessment',
+                  'consultation','travel','recovery','card','christmas','symbols','samar'];
+    var links = document.querySelectorAll('a[href^="/"]');
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i], h = a.getAttribute('href');
+      if (!h || h.indexOf('/en') === 0) continue;
+      if (a.getAttribute('hreflang') === 'ar') continue;
+      if (a.classList && (a.classList.contains('dre-chip') || a.classList.contains('switch') || a.classList.contains('lg'))) continue;
+      if ((a.textContent || '').trim() === 'العربية') continue;
+      var route = null, q = '';
+      var m = h.match(/^\/#\/([a-z-]+)(.*)$/) || h.match(/^\/([a-z-]+)(\/|\?.*)?$/);
+      if (m) { route = m[1]; q = (m[2] || ''); }
+      if (!route || ROUTES.indexOf(route) < 0) continue;
+      if (q.charAt(0) !== '?') q = '';
+      a.setAttribute('href', '/en/' + route + '/' + q);
+    }
+  }
+  cfxEnglishLinks();
+  setTimeout(cfxEnglishLinks, 600);
+  setTimeout(cfxEnglishLinks, 2000);
+  try {
+    var cfxQueued = false;
+    new MutationObserver(function () {
+      if (cfxQueued) return;
+      cfxQueued = true;
+      (window.requestAnimationFrame || function (f) { setTimeout(f, 16); })(function () {
+        cfxQueued = false; cfxEnglishLinks();
+      });
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
+  setInterval(cfxEnglishLinks, 2000);
+
 })();

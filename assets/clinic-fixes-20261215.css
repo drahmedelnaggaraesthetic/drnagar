@@ -333,3 +333,25 @@ html body .dre7-cover h1.dre7-title br{display:block}
 html,body{background-color:#0a0805}
 
 /* 2026-12-20: the icon no longer fades out to dodge the CAIRO line; it steps sideways. */
+
+/* ---- Touch targets (Jan 2027 audit) -------------------------------------
+   The painted element keeps its exact size, colour and position. Each control
+   gets an invisible hit area of at least 44x44px around it, so a thumb lands on
+   the control it aims at. No visual property of the control itself changes. */
+@media (pointer: coarse), (max-width: 900px) {
+  .gd, .drexn-snd, .bk, .snd, .drex-voice-toggle, .dre-root .dre-chip,
+  a[href*="opengameart.org"], a[href*="freesound.org"], a[href*="creativecommons.org"] { position: relative; }
+  .drexn-snd::after, .bk::after, .snd::after, .drex-voice-toggle::after,
+  .dre-root .dre-chip::after,
+  a[href*="opengameart.org"]::after, a[href*="freesound.org"]::after, a[href*="creativecommons.org"]::after,
+  .ga::before, .fx-hotspot::before, .smr-hbtn::before, .bm-close::before {
+    content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: max(44px, 100%); height: max(44px, 100%); background: transparent;
+  }
+  /* The compass slide dots sit 13px apart. Their hit area takes the full slot
+     width and 44px of height: wider would take the neighbouring dot's tap. */
+  .gd::after {
+    content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 13px; height: 44px; background: transparent;
+  }
+}

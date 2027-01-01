@@ -8,19 +8,11 @@
 (function () {
   'use strict';
 
-  var MAP = {
-    '/#/': '/en/',
-    '/#/compass': '/en/compass/',
-    '/#/body': '/en/body/',
-    '/#/library': '/en/library/',
-    '/#/face': '/en/face/',
-    '/#/facelift': '/en/facelift/',
-    '/#/rhino': '/en/rhino/',
-    '/#/assessment': '/en/assessment/',
-    '/#/consultation': '/en/consultation/',
-    '/#/travel': '/en/travel/',
-    '/#/recovery': '/en/recovery/'
-  };
+  /* Routes that exist in both languages. A link to any of them on an English page
+     points at the English route: the header's hash routes (/#/face), the plain
+     paths the app draws inside the page (/face/), and both with a query string. */
+  var ROUTES = ['compass', 'body', 'library', 'face', 'facelift', 'rhino', 'assessment',
+                'consultation', 'travel', 'recovery', 'card', 'christmas', 'symbols', 'samar'];
 
   function english() {
     if (/^\/en(\/|$)/.test(location.pathname)) return true;
@@ -31,32 +23,67 @@
     return l.indexOf('en') === 0;
   }
 
+  /* The language switch itself must keep pointing at the Arabic page: it is the
+     one link on an English page that is meant to leave English. */
+  function isLanguageSwitch(a) {
+    if (a.getAttribute('hreflang') === 'ar') return true;
+    if (a.classList && (a.classList.contains('dre-chip') || a.classList.contains('switch') || a.classList.contains('lg'))) return true;
+    if ((a.textContent || '').trim() === 'العربية') return true;
+    if (a.hasAttribute('data-lang') && a.getAttribute('data-lang') !== 'en') return true;
+    var g = a.closest('[role="group"][aria-label="Language"], .dre-langswitch');
+    return !!g;
+  }
+
+  function toEnglish(h) {
+    if (!h || h.charAt(0) !== '/' || h.charAt(1) === '/') return null;
+    if (h.indexOf('/en/') === 0 || h === '/en') return null;
+    var route = null, rest = '';
+    var m = h.match(/^\/#\/([a-z-]+)(.*)$/);          /* /#/face?proc=endolift */
+    if (m) { route = m[1]; rest = m[2]; }
+    else {
+      m = h.match(/^\/([a-z-]+)(\/.*|\?.*)?$/);      /* /face/ , /face?x */
+      if (m) { route = m[1]; rest = m[2] || ''; }
+    }
+    if (!route || ROUTES.indexOf(route) < 0) return null;
+    if (rest.charAt(0) === '?') rest = rest;            /* keep the query */
+    else rest = '';
+    return '/en/' + route + '/' + rest;
+  }
+
   function fix() {
     if (!english()) return;
-    var scope = document.querySelectorAll('header.dre-masthead a[href], footer a[href]');
-    for (var i = 0; i < scope.length; i++) {
-      var a = scope[i];
+    var links = document.querySelectorAll('a[href^="/"]');
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      if (isLanguageSwitch(a)) continue;
       var h = a.getAttribute('href');
-      if (!h || h.charAt(0) !== '/') continue;
-      var path = h.replace(/^https?:\/\/[^/]+/, '');
-      var to = MAP[path] || MAP[path.replace(/\/$/, '')];
-      if (to && h !== to) a.setAttribute('href', to);
+      var to = toEnglish(h);
+      if (to && to !== h) a.setAttribute('href', to);
     }
   }
 
-  var t = null;
+  var queued = false;
   function soon() {
-    if (t) return;
-    t = setTimeout(function () { t = null; fix(); }, 60);
+    if (queued) return;
+    queued = true;
+    (window.requestAnimationFrame || function (f) { setTimeout(f, 16); })(function () {
+      queued = false;
+      fix();
+    });
   }
 
+  window.__enNavLinksLoaded = true;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix);
   fix();
   setTimeout(fix, 400);
   setTimeout(fix, 1500);
   addEventListener('hashchange', soon);
   addEventListener('popstate', soon);
-  try { new MutationObserver(soon).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
-  /* the app redraws the masthead on every route change; keep the sweep cheap and constant */
-  setInterval(fix, 1500);
+  /* React redraws the masthead and the page body after load, so the sweep has to
+     follow the DOM rather than run once. Batched on a frame: many mutations in
+     one paint cost one pass, and the pass only ever rewrites an href. */
+  try {
+    new MutationObserver(soon).observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
+  setInterval(fix, 2000);
 })();
