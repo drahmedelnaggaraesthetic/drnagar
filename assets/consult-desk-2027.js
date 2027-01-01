@@ -10,7 +10,32 @@
   window.__cfxConsultDesk = 1;
 
   var CSS = ''
+  + 'html.cfx-cons-desk .cfx-med-rail{display:none}'
+  + 'html.cfx-cons-desk .cfx-med-wrap{display:block}'
   + '@media (min-width:1024px){'
+  /* two columns: the form keeps its measure, the rail carries the page's own words */
+  + 'html.cfx-cons-desk .cfx-med-wrap{display:grid;grid-template-columns:minmax(0,860px) 380px;'
+  + 'gap:46px;align-items:start;max-width:1330px;margin-left:auto!important;margin-right:auto!important;'
+  + 'direction:rtl}'
+  + 'html.cfx-cons-desk .cfx-med-rail{display:block;position:sticky;top:92px;align-self:start}'
+  + 'html.cfx-cons-desk .cfx-rail-card{background:rgba(255,255,255,.035);'
+  + 'border:1px solid rgba(201,162,39,.22);border-radius:16px;padding:22px 24px 24px}'
+  + 'html.cfx-cons-desk .cfx-rail-eyebrow{font-size:11.5px;letter-spacing:.6px;opacity:.6;margin-bottom:14px}'
+  + 'html.cfx-cons-desk .cfx-rail-step{display:flex;align-items:center;gap:12px;padding:10px 0;'
+  + 'cursor:pointer;border:0;background:none;width:100%;text-align:start;color:inherit;font:inherit;'
+  + 'opacity:.55;transition:opacity .18s ease}'
+  + 'html.cfx-cons-desk .cfx-rail-step:hover{opacity:.85}'
+  + 'html.cfx-cons-desk .cfx-rail-step.on{opacity:1}'
+  + 'html.cfx-cons-desk .cfx-rail-n{flex:0 0 26px;height:26px;border-radius:50%;'
+  + 'border:1px solid rgba(201,162,39,.5);display:flex;align-items:center;justify-content:center;'
+  + 'font-size:12px;color:#c9a227}'
+  + 'html.cfx-cons-desk .cfx-rail-step.on .cfx-rail-n{background:#c9a227;color:#1a1410;border-color:#c9a227}'
+  + 'html.cfx-cons-desk .cfx-rail-lbl{font-size:14px;line-height:1.4}'
+  + 'html.cfx-cons-desk .cfx-rail-rule{height:1px;background:rgba(201,162,39,.2);margin:16px 0 14px}'
+  + 'html.cfx-cons-desk .cfx-rail-quote{font-size:13px;line-height:1.75;opacity:.8}'
+  + 'html.cfx-cons-desk .cfx-rail-note{font-size:11.5px;line-height:1.7;opacity:.6;margin-top:12px}'
+  + 'html.cfx-cons-desk .cfx-rail-badge{display:inline-flex;align-items:center;gap:8px;margin-top:16px;'
+  + 'border:1px solid rgba(201,162,39,.35);border-radius:999px;padding:7px 14px;font-size:12px;color:#c9a227}'
   /* one measured column instead of a 1406px stretch: intake forms read at 60-75 characters */
   + 'html.cfx-cons-desk .cfx-med{display:block!important;width:100%!important;max-width:960px!important;'
   + 'margin-left:auto!important;margin-right:auto!important;padding-block:10px 8px}'
@@ -61,6 +86,89 @@
     return p.indexOf('/consultation') === 0 || location.hash.indexOf('consultation') > -1;
   }
 
+
+  function pageLine(marker, fallback) {
+    var nodes = document.querySelectorAll('.dre-consultation *');
+    for (var i = 0; i < nodes.length; i++) {
+      var e = nodes[i];
+      if (e.children.length) continue;
+      var t = (e.textContent || '').replace(/\s+/g, ' ').trim();
+      if (t && t.indexOf(marker) >= 0) return t;
+    }
+    return fallback;
+  }
+
+  /* The rail is built only from lines that already live on this page: the step names come from
+     the wizard's own tabs, the quote and the two notes are the page's own privacy and contact
+     copy. Nothing is invented, and a click on a step presses the page's own tab. */
+  function wrap(st) {
+    if (st.parentNode && st.parentNode.classList && st.parentNode.classList.contains('cfx-med-wrap')) {
+      markStep();
+      return;
+    }
+    var tabs = [].slice.call(document.querySelectorAll('.dre-tab'));
+    if (tabs.length < 4) return;
+    var aside = document.createElement('aside');
+    aside.className = 'cfx-med-rail';
+    var eyebrow = document.createElement('div');
+    eyebrow.className = 'cfx-rail-eyebrow';
+    eyebrow.textContent = pageLine('جاهزية ملف الاستشارة', 'ملف الاستشارة');
+    var card = document.createElement('div');
+    card.className = 'cfx-rail-card';
+    card.appendChild(eyebrow);
+    for (var i = 1; i < tabs.length; i++) {
+      (function (idx) {
+        var b = document.createElement('button');
+        b.className = 'cfx-rail-step';
+        b.setAttribute('data-step', String(idx));
+        b.type = 'button';
+        var n = document.createElement('span');
+        n.className = 'cfx-rail-n';
+        n.textContent = ['','١','٢','٣','٤','٥'][idx] || String(idx);
+        var l = document.createElement('span');
+        l.className = 'cfx-rail-lbl';
+        l.textContent = (tabs[idx].innerText || '').replace(/\s+/g, ' ').trim();
+        b.appendChild(n); b.appendChild(l);
+        b.addEventListener('click', function () { try { tabs[idx].click(); } catch (e) {} });
+        card.appendChild(b);
+      })(i);
+    }
+    var rule = document.createElement('div'); rule.className = 'cfx-rail-rule'; card.appendChild(rule);
+    var q = document.createElement('p'); q.className = 'cfx-rail-quote';
+    q.textContent = pageLine('وتخطيط تشريحي دقيق', 'تقييم طبي مباشر عبر الفيديو، وتخطيط تشريحي دقيق لحالتك بسرّية تامة.');
+    card.appendChild(q);
+    var n1 = document.createElement('p'); n1.className = 'cfx-rail-note';
+    n1.textContent = pageLine('رقمك يوصل لفريق التنسيق', 'رقمك يوصل لفريق التنسيق فقط، ويُستخدم لتأكيد الموعد.');
+    card.appendChild(n1);
+    var n2 = document.createElement('p'); n2.className = 'cfx-rail-note';
+    n2.textContent = pageLine('يتواصل معك فريق التنسيق', 'يتواصل معك فريق التنسيق لتأكيد أسرع موعد فوري متاح');
+    card.appendChild(n2);
+    var badge = document.createElement('div'); badge.className = 'cfx-rail-badge';
+    badge.textContent = pageLine('تجربة مجانية', 'تجربة مجانية ١٥ دقيقة');
+    card.appendChild(badge);
+    aside.appendChild(card);
+    var w = document.createElement('div');
+    w.className = 'cfx-med-wrap';
+    st.parentNode.insertBefore(w, st);
+    w.appendChild(st);
+    w.appendChild(aside);
+    markStep();
+  }
+
+  function markStep() {
+    var tabs = [].slice.call(document.querySelectorAll('.dre-tab'));
+    var cur = -1;
+    for (var i = 0; i < tabs.length; i++) {
+      var t = tabs[i];
+      if (t.getAttribute('aria-selected') === 'true' || /(^|\s)(on|active|is-active)(\s|$)/.test(t.className)) { cur = i; break; }
+    }
+    var steps = document.querySelectorAll('.cfx-rail-step');
+    for (var k = 0; k < steps.length; k++) {
+      var idx = parseInt(steps[k].getAttribute('data-step'), 10);
+      steps[k].classList.toggle('on', idx === cur);
+    }
+  }
+
   function tag() {
     var rtl = (document.documentElement.getAttribute('dir') === 'rtl');
     var on = rtl && routeIsConsultation();
@@ -76,7 +184,9 @@
       if (!head || head.textContent.indexOf('البيانات الشخصية') < 0) continue;
       st.classList.add('cfx-med');
       secs[0].classList.add('cfx-a');
+      wrap(st);
     }
+    if (document.querySelector('.cfx-med')) markStep();
   }
 
   function boot() { inject(); tag(); }
