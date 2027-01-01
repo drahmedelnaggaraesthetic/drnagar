@@ -1,0 +1,108 @@
+/* desk-recovery-1.css — the /recovery/ hero on desktop only.
+
+   What was wrong (root cause, not a symptom):
+   film.js gives the hero media box a height derived from the viewport WIDTH
+   (`height: calc((100vw - 2px) * 16 / 9)`) with `object-fit: contain`. That is the
+   right frame for a phone (393 -> 699px) and the wrong one for a desktop: at 1440
+   the film becomes a 2560px portrait wall, three screens tall, upscaled 2x, with the
+   copy still set at mobile sizes (h1 30px) at the very top.
+
+   The fix keeps the mobile composition — film full-bleed, cream scrim, kicker + title
+   + paragraph at the top, caption along the bottom — and sizes it as a landscape band
+   on desktop. The media fills the band (`cover`) instead of being letterboxed inside a
+   portrait box, and the type moves to the desktop scale.
+
+   Scope: min-width 1024px only. 393 and every tablet width are untouched — the mobile
+   hero keeps the exact geometry the phone already renders.
+
+   Specificity note: film.js appends its rules at runtime, after this file loads, so
+   these selectors are deliberately more specific than `#drexc` / `.drexc-host .dre-h1`
+   and carry !important. Do not "simplify" them to bare ids. */
+
+@media (min-width:1024px){
+  :root{
+    --dre-rec-hero:clamp(620px, 82vh, 880px);
+    --dre-rec-pad:max(40px, calc((100vw - 1280px) / 2));
+  }
+
+  /* pre-mount shell: the poster behind the not-yet-hydrated panel had the same
+     width-derived portrait height, so the first paint was the same wall. */
+  html body .dre-route-recovery .dre-panel:not(:has(#drexc)){
+    min-height:var(--dre-rec-hero) !important;
+    background-size:cover !important;
+    background-position:50% 34% !important;
+  }
+
+  /* the panel is the copy column: its own inline padding is the desktop inset,
+     and #drexc is absolutely positioned so the padding never shrinks the film. */
+  html body .dre-root .dre-panel.drexc-host{
+    min-height:var(--dre-rec-hero) !important;
+    padding:clamp(40px,4.2vw,60px) var(--dre-rec-pad) 0 !important;
+  }
+
+  html body .dre-root .dre-panel.drexc-host > #drexc{
+    inset:0 !important;
+    width:100% !important;
+    height:100% !important;
+  }
+
+  html body .dre-root .dre-panel.drexc-host > #drexc > img,
+  html body .dre-root .dre-panel.drexc-host > #drexc > video{
+    object-fit:cover !important;
+    object-position:50% 66% !important;
+  }
+
+  /* The scrim has to hold cream under a 40-56px title and a 3-line paragraph
+     (it was drawn for a 30px/14px pair), and keep the dark foot band the caption
+     is set in white for — that band is what makes the caption readable. */
+  html body .dre-root .dre-panel.drexc-host > #drexc:after{
+    background:linear-gradient(180deg,
+      #ece1c9 0%,
+      rgba(236,225,201,.98) 18%,
+      rgba(236,225,201,.95) 38%,
+      rgba(236,225,201,.80) 50%,
+      rgba(236,225,201,.34) 60%,
+      transparent 70%,
+      rgba(17,15,12,.12) 77%,
+      rgba(17,15,12,.62) 90%,
+      rgba(17,15,12,.86) 100%) !important;
+  }
+
+  html body .dre-root .dre-panel.drexc-host > .dre-kicker{
+    font-size:12.5px !important;
+    letter-spacing:.14em !important;
+    color:#6b5424 !important;
+    margin-bottom:10px !important;
+  }
+
+  html body .dre-root .dre-panel.drexc-host > .dre-h1{
+    font-size:clamp(40px,3.6vw,56px) !important;
+    line-height:1.2 !important;
+    letter-spacing:-.03em !important;
+    max-width:700px !important;
+    margin-block:0 16px !important;
+    margin-inline-start:0 !important;
+    margin-inline-end:auto !important;
+  }
+
+  html body .dre-root .dre-panel.drexc-host > .dre-sub{
+    font-size:18px !important;
+    line-height:1.7 !important;
+    max-width:620px !important;
+    margin-inline-start:0 !important;
+    margin-inline-end:auto !important;
+  }
+
+  html body .dre-root .dre-panel.drexc-host > #drexc .drexc-cap{
+    inset-inline:0 !important;
+    bottom:0 !important;
+    padding:26px var(--dre-rec-pad) 26px !important;
+    font-size:13.5px !important;
+    line-height:1.7 !important;
+  }
+
+  html body .dre-root .dre-panel.drexc-host > #drexc .drexc-cap strong{
+    font-size:15.5px !important;
+    margin-bottom:4px !important;
+  }
+}
