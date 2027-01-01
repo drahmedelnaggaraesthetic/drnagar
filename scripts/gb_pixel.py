@@ -139,6 +139,16 @@ def measure(base, route, w, h, wait=4.0, save=None, port=None):
         # still invisible (mid reveal) must not read as an overlap, and a photo the card hangs
         # over must not read as text.
         m['collision'] = bool(m['edge_density'] > EDGE_DENSITY and m['mid_frac'] < MID_FRAC)
+        # the card is hidden in this screenshot, so any position can be tested: walk down in
+        # 20px steps and report the first one where the card would sit on nothing
+        drop = -1 if m['collision'] else 0
+        if m['collision']:
+            for dy in range(20, 421, 20):
+                sub = shot_metrics(png, [box[0], box[1] + dy, box[2], box[3] + dy])
+                if not (sub['edge_density'] > EDGE_DENSITY and sub['mid_frac'] < MID_FRAC):
+                    drop = dy
+                    break
+        m['drop'] = drop
         m['texts_on_screen'] = len(texts)
         ws.close()
         return m

@@ -340,6 +340,7 @@
     '/library/': {wide: 479},
     '/face/': {wide: 459},
     '/compass/': {narrow: 359},
+    '/consultation/': {narrow: 445},
     '/en/assessment/': {narrow: 646},
     '/en/body/': {narrow: 646},
     '/en/compass/': {narrow: 645},
