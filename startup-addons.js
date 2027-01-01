@@ -2038,7 +2038,7 @@ react-router/dist/development/index.mjs:
  const routes=new Set(['/','/facelift','/face','/body','/rhino','/library','/assessment','/consultation','/travel','/recovery']);
  const scan=()=>{
   document.querySelectorAll('.dre7-journey-links a,.dre-navigation nav a,.dre-desktop-nav a').forEach(a=>{
-   const u=new URL(a.href,location.href),route=u.hash.startsWith('#/')?u.hash.slice(1).split('?')[0]:u.pathname;
+   const u=new URL(a.href,location.href),route=(function(r){return (r.replace(/^\/en(?=\/|$)/,'').replace(/\/+$/,'')||'/')})(u.hash.startsWith('#/')?u.hash.slice(1).split('?')[0]:u.pathname);
    const yes=u.origin===location.origin&&routes.has(route)&&a.getAttribute('aria-disabled')!=='true';
    if(yes&&a.dataset.sectionAvailable!=='true'){a.dataset.sectionAvailable='true';}if(yes){const title=document.documentElement.lang.startsWith('ar')?'القسم متاح للتصفح':'Section available to explore';if(a.title!==title)a.title=title;}
   });
