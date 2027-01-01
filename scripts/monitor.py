@@ -251,6 +251,22 @@ def rollback(reason, live_token):
     return 0
 
 
+def media_checks():
+    """Run the media guard against the live site: media that does not paint is a break."""
+    guard = os.path.join(ROOT, 'scripts', 'media_guard.py')
+    if not os.path.isfile(guard):
+        return []
+    try:
+        res = subprocess.run([sys.executable, guard, '--base', LIVE, '--widths', '393,1440', '--analytics'],
+                             capture_output=True, text=True, timeout=900)
+    except Exception as e:                                      # noqa: BLE001
+        return [f'media guard did not run: {e}']
+    if res.returncode == 0:
+        return []
+    lines = [ln for ln in res.stdout.splitlines() if ln.startswith('FAIL')]
+    return lines[:12] or [f'media guard failed: {(res.stderr or res.stdout)[-200:]}']
+
+
 def run_checks():
     build, bstatus = live_build()
     missing = check_404()
@@ -263,6 +279,7 @@ def run_checks():
                    f'(our 404 page: {missing["our_page"]})')
     if build != base.get('build'):
         bad.append(f'build.json says {build}, the baseline was captured on {base.get("build")}')
+    bad.extend(media_checks())
     return {'build': build, 'baseline_build': base.get('build'), 'missing_url': missing,
             'failures': bad, 'measured_at': time.strftime('%Y-%m-%dT%H:%M:%S')}
 

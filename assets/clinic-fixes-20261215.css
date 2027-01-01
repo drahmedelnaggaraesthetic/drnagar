@@ -333,3 +333,80 @@ html body .dre7-cover h1.dre7-title br{display:block}
 html,body{background-color:#0a0805}
 
 /* 2026-12-20: the icon no longer fades out to dodge the CAIRO line; it steps sideways. */
+
+/* ---- Touch targets (Jan 2027 audit) -------------------------------------
+   The painted element keeps its exact size, colour and position. Each control
+   gets an invisible hit area of at least 44x44px around it, so a thumb lands on
+   the control it aims at. No visual property of the control itself changes. */
+@media (pointer: coarse), (max-width: 900px) {
+  .gd, .drexn-snd, .bk, .snd, .drex-voice-toggle, .dre-root .dre-chip,
+  a[href*="opengameart.org"], a[href*="freesound.org"], a[href*="creativecommons.org"] { position: relative; }
+  .drexn-snd::after, .bk::after, .snd::after, .drex-voice-toggle::after,
+  .dre-root .dre-chip::after,
+  a[href*="opengameart.org"]::after, a[href*="freesound.org"]::after, a[href*="creativecommons.org"]::after,
+  .ga::before, .fx-hotspot::before, .smr-hbtn::before, .bm-close::before {
+    content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: max(44px, 100%); height: max(44px, 100%); background: transparent;
+  }
+  /* The compass slide dots sit 13px apart. Their hit area takes the full slot
+     width and 44px of height: wider would take the neighbouring dot's tap. */
+  .gd::after {
+    content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 13px; height: 44px; background: transparent;
+  }
+}
+
+/* ── 2027-01-01 · desktop legibility + media fit (doctor: «ظبطهم») ────────────
+   01/02/03 numerals: the journey cards painted cream-on-cream (1.05:1, invisible)
+   and the portal numbers 10px gold on cream (2.4:1). Eyebrow lines sat at 12.5px
+   and 4.4:1 on cream / 4.1:1 on the dark guides band. Portrait stills and clips
+   were letterboxed into landscape boxes (object-fit:contain), so a 540x960 still
+   painted a 446px sliver in a 1440px band.
+   Desktop only: every rule below is inside min-width:1024px so the phone is untouched. */
+@media (min-width:1024px){
+  #journeys .dre-m3-card .prev-num{color:#6E5228 !important;font-size:19px !important}
+  .bm-portals .bm-portal .num{color:#6E5228 !important;font-size:12.5px !important}
+  .dre-kicker{font-size:13px !important;letter-spacing:.08em !important}
+  .dre-route > .dre-kicker,
+  .dre-panel > .dre-kicker{color:#6E5228 !important}
+  .dre-guides-head .dre-kicker{color:#d8b979 !important}
+  .dre5-secnum{font-size:11px !important;color:#e2c48c !important}
+  /* /consultation/ hero: a portrait card, the whole frame, no crop (doctor approved
+     the card shape). The still and the clip are 540x960 / 720x1280; the stage keeps
+     its 792px height and the media sits in a 445px column (792 x 9/16) on the cream
+     ground, centred, with a hairline so it reads as a plate and not a sliver. */
+  .dre-route-consultation .drexn-stage{
+    position:relative !important;
+    background:#f4eddd !important;
+  }
+  /* the full-bleed look fades the media's edges (a mask) and paints a dark band top
+     and bottom (::after). Inside a card both read as blur, so they go. */
+  .dre-route-consultation .drexn-stage::after,
+  .dre-route-consultation .drexn-stage::before{display:none !important}
+  .dre-route-consultation .drexn-stage > img,
+  .dre-route-consultation .drexn-stage > video{
+    inset:auto !important;
+    position:absolute !important;
+    top:50% !important;
+    left:50% !important;
+    right:auto !important;
+    bottom:auto !important;
+    transform:translate(-50%,-50%) !important;
+    width:auto !important;
+    height:100% !important;
+    aspect-ratio:9 / 16 !important;
+    max-width:none !important;
+    max-height:none !important;
+    object-fit:cover !important;
+    object-position:50% 50% !important;
+    border-radius:0 !important;
+    -webkit-mask-image:none !important;
+    mask-image:none !important;
+    filter:none !important;
+    box-shadow:0 14px 30px rgba(46,38,23,.14) !important;
+    outline:1px solid rgba(176,141,79,.55) !important;
+    outline-offset:-1px !important;
+  }
+  .dre-body-case-lead video,
+  .dre-body-case-second video{object-fit:cover !important;object-position:50% 40% !important}
+}

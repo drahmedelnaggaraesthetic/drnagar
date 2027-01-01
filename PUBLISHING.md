@@ -28,3 +28,17 @@ color ever changes, update BG_STYLE (one place) and rebuild.
 3. Verify no stacked injections (`grep -rc` key markers, expect 1 per page).
 4. Push only the approved commits; verify `git ls-remote origin main`; delete token files.
 5. Live-verify AR + EN, mobile + desktop, language toggle both ways, audio.
+
+## Media guard (no publish without it)
+
+`scripts/preflight.sh` ends with `scripts/media_guard.py --root .`, and the hourly
+`scripts/monitor.py` check runs the same script against the live site. It walks every
+route at 393 and 1440, scrolls each page so lazy media is requested, and fails on:
+media that should be visible but paints under 2x2 px, an img that never completes or
+has no intrinsic size, a video with no metadata, a full-bleed media box taller than
+1.6x the viewport, a missing/empty main, header or footer, or a page shorter than 400px.
+
+Why it exists: the /recovery/ hero was a 1440x2560 portrait frame (height derived from
+100vw) that every earlier check passed, because its width and height were not zero.
+Size sanity is part of the check now, not only presence. Do not weaken a rule to make
+a page pass - fix the page.
