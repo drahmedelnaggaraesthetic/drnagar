@@ -331,4 +331,71 @@
   }
   setInterval(keepAttached, 700);
   setTimeout(function () { wrap.classList.remove('gb-pre'); wrap.classList.add('gb-in'); }, 1200);
+
+  /* Keep the hanging card clear of edge text - one rule for every page and every width.
+     If any visible text box on screen sits inside the card's band at the viewport edge, move
+     the card inward by the smallest 4px step that clears it. If nothing collides, it stays
+     exactly on the edge. The result is published on the element as data-gb-inset. */
+  function gbTextRects() {
+    var els = document.querySelectorAll('h1,h2,h3,h4,p,li,blockquote,figcaption,a,span,label,small,strong,em,b,td,th,summary,button');
+    var out = [], i, el, cs, r, k, rng, lines;
+    for (i = 0; i < els.length; i++) {
+      el = els[i];
+      if (wrap.contains(el)) continue;
+      if (!el.textContent || !el.textContent.trim()) continue;
+      cs = getComputedStyle(el);
+      if (cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.opacity) === 0) continue;
+      r = el.getBoundingClientRect();
+      if (r.width < 8 || r.height < 6) continue;
+      if (r.bottom < 0 || r.top > window.innerHeight) continue;
+      /* measure the glyph boxes, not the container: a full-width paragraph must not read as
+         a collision when its words sit well inside the edge */
+      try {
+        rng = document.createRange();
+        rng.selectNodeContents(el);
+        lines = rng.getClientRects();
+      } catch (e) { lines = null; }
+      if (!lines || !lines.length) { out.push(r); continue; }
+      for (k = 0; k < lines.length; k++) {
+        var L = lines[k];
+        if (L.width < 6 || L.height < 4) continue;
+        if (L.bottom < 0 || L.top > window.innerHeight) continue;
+        out.push(L);
+      }
+    }
+    return out;
+  }
+  function gbNudge() {
+    if (!wrap.isConnected) return;
+    var hc = wrap.querySelector('.gb-hcard');
+    if (!hc) return;
+    var rtl = (document.documentElement.getAttribute('dir') || 'ltr') === 'rtl';
+    var W = document.documentElement.clientWidth;
+    var cr = hc.getBoundingClientRect();
+    if (cr.width < 10) return;
+    var rects = gbTextRects();
+    var cap = Math.min(160, Math.round(W * 0.25));
+    function hits(inset) {
+      var left = rtl ? inset : (W - inset - cr.width), right = left + cr.width, i, e;
+      for (i = 0; i < rects.length; i++) {
+        e = rects[i];
+        if (e.left < right && e.right > left && e.top < cr.bottom && e.bottom > cr.top) return true;
+      }
+      return false;
+    }
+    var chosen = null, d;
+    for (d = 6; d <= cap; d += 4) { if (!hits(d)) { chosen = d; break; } }
+    var inset = chosen === null ? 6 : chosen;
+    wrap.style.setProperty(rtl ? 'left' : 'right', inset + 'px', 'important');
+    wrap.setAttribute('data-gb-inset', String(inset));
+    wrap.setAttribute('data-gb-clear', chosen === null ? '0' : '1');
+  }
+  var gbTimer = null;
+  function gbQueue() { clearTimeout(gbTimer); gbTimer = setTimeout(gbNudge, 240); }
+  addEventListener('resize', gbQueue);
+  addEventListener('load', gbQueue);
+  addEventListener('hashchange', gbQueue);
+  setTimeout(gbQueue, 300);
+  setTimeout(gbQueue, 1200);
+  setTimeout(gbQueue, 2600);
 })();
