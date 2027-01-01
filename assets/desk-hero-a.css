@@ -1,0 +1,141 @@
+/* PREVIEW ONLY - not for publishing.
+   Desktop hero A, built on the doctor's own photograph.
+
+   The photo is the exact file the phone paints today: /assets/h7-photo.jpg, the same one
+   hero.css draws on .dre7-cover-frame::after at 393x341. Same file, same pixels, no copy,
+   no second export.
+
+   Everything here lives at >=1024px. Below that nothing is rendered and nothing is hidden,
+   so the phone keeps today's cover byte for byte. */
+
+.desk-hero { display: none; }
+
+@media (min-width: 1024px) {
+  /* The home paints its cover twice (an overlay copy in #h7-shell and the real one in
+     main.file-card .dre5). Both step aside while the layer is on. */
+  html body #h7-shell { display: none !important; }
+  html body .dre5 .dre7-cover { display: none !important; }
+  html[data-h7shell="on"] .dre5 > .dre7-cover { display: none !important; }
+
+  .desk-hero {
+    position: relative;
+    display: block;
+    height: calc(100vh - 128px);
+    min-height: 560px;
+    margin: 0;
+    overflow: hidden;
+    background: #0a0805;
+    font-family: var(--dre-font, "Cairo", sans-serif);
+    isolation: isolate;
+  }
+
+  /* The photograph is shown whole: full height, its own 1030x893 proportions, anchored to
+     the right edge and bleeding off it. No crop eats his shoulders, and at 1440x900 the
+     file is drawn at 829x719 - under its native size, so nothing is upscaled.
+     Its own left edge is dark wall (RGB 5,5,3 to 16,12,9), so the band's #0a0805 meets it
+     with no visible seam. */
+  .desk-hero-media { position: absolute; top: 0; right: 0; bottom: 0; }
+  .desk-hero-media img {
+    display: block;
+    height: 100%;
+    width: auto;
+    max-width: none;
+    object-fit: contain;
+    object-position: right center;
+    transform-origin: 100% 30%;
+  }
+  .desk-hero-media::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: clamp(60px, 9vw, 200px);
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(to right, #0a0805 0%, rgba(10,8,5,.72) 45%, rgba(10,8,5,0) 100%);
+  }
+
+  .desk-hero-copy {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    transform: translateY(-50%);
+    left: clamp(20px, 5vw, 132px);
+    width: min(40vw, 610px);
+    text-align: right;
+    color: #f1e9dd;
+  }
+
+  .dh-overline { display: flex; align-items: center; justify-content: flex-start; gap: 10px; }
+  .dh-disc {
+    width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto;
+    background: radial-gradient(circle at 35% 30%, rgb(236,212,158), rgb(168,135,78));
+    box-shadow: 0 0 14px rgba(211,175,109,.6);
+  }
+  .dh-ov { display: block; }
+  .dh-ov b { display: block; font-weight: 600; font-size: clamp(12px, .82vw, 15px); color: rgb(200,171,123); letter-spacing: .01em; }
+  .dh-ov i { display: block; font-style: normal; font-size: clamp(10.5px, .72vw, 13px); color: rgb(150,138,118); margin-top: 5px; }
+
+  .dh-title {
+    margin: clamp(14px, 1.6vw, 26px) 0 0;
+    font-weight: 500;
+    font-size: clamp(28px, 3.05vw, 60px);
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: rgb(241,233,221);
+  }
+  .dh-title em { font-style: normal; color: rgb(211,175,109); }
+
+  .dh-lead {
+    margin: clamp(14px, 1.5vw, 24px) 0 0;
+    color: rgb(179,168,146);
+    font-size: clamp(13.5px, .95vw, 17px);
+    line-height: 1.85;
+    max-width: 34em;
+    margin-inline-start: auto;
+  }
+
+  .dh-ctas { display: flex; flex-wrap: wrap; gap: clamp(8px, .9vw, 14px); margin-top: clamp(16px, 1.7vw, 30px); justify-content: flex-start; }
+  .dh-btn, .dh-btn2 {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: clamp(12px, 1vw, 17px) clamp(18px, 1.6vw, 30px);
+    border-radius: 999px; text-decoration: none;
+    font-size: clamp(12.5px, .88vw, 15px);
+    letter-spacing: .01em;
+    transition: transform .35s cubic-bezier(.22,1,.36,1), background .35s, color .35s;
+  }
+  .dh-btn { background: linear-gradient(180deg, #e3cd9d, #c9a86d); color: #1a130a; font-weight: 600; }
+  .dh-btn2 { border: 1px solid rgba(211,175,109,.45); color: rgb(226,214,193); }
+  .dh-btn:hover, .dh-btn2:hover { transform: translateY(-2px); }
+
+  .dh-note { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: clamp(10.5px, .72vw, 13px); color: rgb(150,138,118); }
+  .dh-note i { width: 15px; height: 15px; border-radius: 50%; border: 1px solid rgba(211,175,109,.45); display: inline-block; position: relative; }
+  .dh-note i::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: rgba(211,175,109,.55); }
+
+  /* Words: the same Arabic and the same English the phone shows today. */
+  html[lang^="en"] .desk-hero-copy { text-align: left; }
+  html[lang^="en"] .dh-lead { margin-inline-start: 0; }
+  .dh-ar, .dh-en { display: none; }
+  html[lang^="ar"] .dh-ar, html:not([lang]) .dh-ar { display: inline; }
+  html[lang^="en"] .dh-en { display: inline; }
+
+  /* The copy column narrows before the photograph can reach it. */
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .desk-hero-copy { width: min(40vw, 430px); left: clamp(18px, 4vw, 56px); }
+  }
+  @media (min-width: 1200px) and (max-width: 1439px) {
+    .desk-hero-copy { width: min(38vw, 500px); }
+  }
+  @media (min-width: 1920px) {
+    .desk-hero-media img { height: 104%; margin-top: -2%; }
+  }
+  @media (min-width: 2560px) {
+    .desk-hero-media img { height: 108%; margin-top: -4%; }
+    .desk-hero-copy { left: clamp(80px, 6vw, 190px); width: min(34vw, 700px); }
+  }
+
+  @keyframes dh-zoom { from { opacity: 0; transform: scale(1.02); } }
+  .desk-hero-media img { animation: dh-zoom 1.2s cubic-bezier(.22,1,.36,1) both; }
+  @media (prefers-reduced-motion: reduce) {
+    .desk-hero-media img { animation: none !important; }
+  }
+}

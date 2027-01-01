@@ -535,7 +535,15 @@ addEventListener("pageshow",function(e){
   if(e.persisted){once();return}
   try{sessionStorage.removeItem("dreBf")}catch(x){}
   if(navType()==="back_forward")once()})}catch(x){}})();</script><style id="h7-noold">.h7-home .dre5-hero,.h7-home #root .dre7-cover .dre-hero{display:none!important;visibility:hidden!important;height:0!important;overflow:hidden!important}</style>
-<style id="h7-offhome">html.h7-offhome #root .dre7-cover{display:none!important}</style><style id="h7-motion">@media (prefers-reduced-motion: reduce){body .dre-masthead.dre-masthead,body header.dre-masthead.dre-masthead{transition:none!important;-webkit-transition:none!important;animation:none!important}}</style></head><body><style id="h7-shell-css">
+<style id="h7-offhome">html.h7-offhome #root .dre7-cover{display:none!important}</style><style id="h7-motion">@media (prefers-reduced-motion: reduce){body .dre-masthead.dre-masthead,body header.dre-masthead.dre-masthead{transition:none!important;-webkit-transition:none!important;animation:none!important}}</style><link rel="stylesheet" href="/assets/desk-hero-a.css"></head><body><section class="desk-hero" aria-label="Hero">
+<div class="desk-hero-media"><img src="/assets/h7-photo.jpg" alt="Dr. Ahmed Elnagar"></div>
+<div class="desk-hero-copy">
+<span class="dh-overline"><b class="dh-disc" aria-hidden="true"></b><span class="dh-ov"><b><span class="dh-ar">عيادات القاهرة</span><span class="dh-en">Cairo Clinics</span></b><i><span class="dh-ar">جراحة التجميل والإصلاح وتنسيق القوام</span><span class="dh-en">Plastic, Reconstructive &amp; Aesthetic Surgery</span></i></span></span>
+<h1 class="dh-title"><span class="dh-ar">قرار تجميلي واعٍ،<br>يبدأ من فهم<br><em>الإجراء.</em></span><span class="dh-en">An informed decision<br>begins with understanding<br><em>the procedure.</em></span></h1>
+<p class="dh-lead"><span class="dh-ar">قارن التقنيات وافهم البدائل وحدودها، وحضّر أسئلتك قبل أن تقابل الطبيب.</span><span class="dh-en">Compare techniques, understand each option and its limits, and prepare your questions before you meet the surgeon.</span></p>
+<div class="dh-ctas"><a class="dh-btn" href="/consultation/" data-ar="/consultation/" data-en="/en/consultation/"><span class="dh-ar">رتّب استشارتك الأونلاين</span><span class="dh-en">Arrange your online consultation</span><b aria-hidden="true">↗</b></a><a class="dh-btn2" href="#journeys"><span class="dh-ar">ابدأ من حالتك</span><span class="dh-en">Start from your case</span></a></div>
+<p class="dh-note"><i aria-hidden="true"></i><span class="dh-ar">بدون مشاركة أي بيانات</span><span class="dh-en">No data shared</span></p>
+</div></section><style id="h7-shell-css">
 
 .h7-home .dre5-hero,.h7-home #root .dre7-cover .dre-hero{display:none!important}
 
@@ -1231,4 +1239,24 @@ openBranch(best);
 })();
 
 </script>
-<script src="/en-nav-links.js?v=20270101a" defer></script></body></html>
+<script src="/en-nav-links.js?v=20270101a" defer></script><script id="dh-mount">(function(){
+function isEn(){return (document.documentElement.lang||'').toLowerCase().indexOf('en')===0;}
+function prep(){
+  var dh=document.querySelector('.desk-hero'); if(!dh) return;
+  if(innerWidth<1024){ dh.style.setProperty('display','none','important'); return; }
+  dh.style.removeProperty('display');
+  var h=document.getElementById('h7-shell');
+  if(h){ var c=h.querySelector('.dre7-cover'); if(c) c.style.setProperty('display','none','important');
+    h.style.setProperty('background','transparent','important');
+    h.style.setProperty('height','0','important');
+    h.style.setProperty('padding-top','0','important');
+    h.style.setProperty('overflow','visible','important'); }
+  var m=document.querySelector('main.file-card');
+  if(m){ var hd=m.querySelector('header.dre-masthead');
+    if(dh.parentElement!==m || (hd && hd.nextElementSibling!==dh)){ m.insertBefore(dh, hd?hd.nextSibling:m.firstChild); } }
+  var a=dh.querySelector('.dh-btn'); if(a){ var want=isEn()?a.getAttribute('data-en'):a.getAttribute('data-ar'); if(want&&a.getAttribute('href')!==want) a.setAttribute('href',want); }
+}
+document.addEventListener('DOMContentLoaded',prep);
+addEventListener('resize',prep); addEventListener('hashchange',prep);
+setInterval(prep,300);
+})();</script></body></html>
