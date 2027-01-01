@@ -127,26 +127,32 @@ def measure(base, route, w, h, wait=4.0, save=None, port=None):
         texts = ev(TEXT_JS) or []
         if not box:
             return {'route': route, 'w': w, 'h': h, 'error': 'no card'}
-        ev("(function(){var g=document.querySelector('.gb-wrap');if(g)g.style.setProperty('visibility','hidden','important');return 1})()")
-        time.sleep(0.25)
-        png = base64.b64decode(send('Page.captureScreenshot', {'format': 'png'})['data'])
-        ev("(function(){var g=document.querySelector('.gb-wrap');if(g)g.style.removeProperty('visibility');return 1})()")
+        # Clip the capture to the card's column: a small rect around the card plus room for the
+        # drop scan below it. Decoding and scanning 200x600 pixels instead of the whole viewport
+        # is what makes a session cost seconds instead of half a minute.
+        M = 14
+        DD = 440
+        l, t, r, b = box
+        cx0 = max(0, l - M); cy0 = max(0, t - M)
+        cx1 = min(w, r + M); cy1 = min(h, b + DD + M)
+        clip = {'x': cx0, 'y': cy0, 'width': cx1 - cx0, 'height': cy1 - cy0, 'scale': 1}
+        vis = base64.b64decode(send('Page.captureScreenshot', {'format': 'png', 'clip': clip})['data'])
         if save:
-            open(save, 'wb').write(png)
-        m = shot_metrics(png, box)
+            open(save, 'wb').write(vis)
+        ev("(function(){var g=document.querySelector('.gb-wrap');if(g)g.style.setProperty('visibility','hidden','important');return 1})()")
+        time.sleep(0.2)
+        png = base64.b64decode(send('Page.captureScreenshot', {'format': 'png', 'clip': clip})['data'])
+        ev("(function(){var g=document.querySelector('.gb-wrap');if(g)g.style.removeProperty('visibility');return 1})()")
+        lb = [l - cx0, t - cy0, r - cx0, b - cy0]
+        m = shot_metrics(png, lb)
         m.update({'route': route, 'w': w, 'h': h, 'box': box})
-        # a text box only counts when the pixels inside it actually show edges: text that is
-        # still invisible (mid reveal) must not read as an overlap, and a photo the card hangs
-        # over must not read as text.
         photo = bool(m['mid_frac'] > MID_FRAC and m['contrast'] > PHOTO_CONTRAST)
         m['photo'] = photo
         m['collision'] = bool(m['edge_density'] > EDGE_DENSITY and not photo)
-        # the card is hidden in this screenshot, so any position can be tested: walk down in
-        # 20px steps and report the first one where the card would sit on nothing
         drop = -1 if m['collision'] else 0
         if m['collision']:
             for dy in range(20, 421, 20):
-                sub = shot_metrics(png, [box[0], box[1] + dy, box[2], box[3] + dy])
+                sub = shot_metrics(png, [lb[0], lb[1] + dy, lb[2], lb[3] + dy])
                 if not (sub['edge_density'] > EDGE_DENSITY and
                         not (sub['mid_frac'] > MID_FRAC and sub['contrast'] > PHOTO_CONTRAST)):
                     drop = dy

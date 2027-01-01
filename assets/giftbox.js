@@ -341,10 +341,11 @@
     '/face/': {wide: 459},
     '/compass/': {narrow: 359},
     '/consultation/': {narrow: 520},
+    '/library/topics/': {narrow: 446},
     '/en/assessment/': {narrow: 646},
     '/en/body/': {narrow: 646},
-    '/en/compass/': {narrow: 645},
-    '/en/consultation/': {narrow: 646},
+    '/en/compass/': {derive: true},
+    '/en/consultation/': {narrow: 666},
     '/en/face/': {narrow: 646},
     '/en/facelift/': {narrow: 645},
     '/en/recovery/': {narrow: 646}
@@ -358,7 +359,47 @@
     var rec = GB_THREAD[path];
     if (!rec) return;
     var bucket = document.documentElement.clientWidth < 800 ? 'narrow' : 'wide';
-    var px = rec[bucket];
+    /* derive:true means the card's place is read off the page, not off a table of pixels:
+       the thread ends 12px under the last piece of content (a line of type, a button, a link,
+       a chip) that shares the card's column inside the hero. Pictures are not content here -
+       the card is allowed to hang over a photo. */
+    function heroOf() {
+      var h = document.querySelector('h1') || document.querySelector('h2');
+      if (!h) return null;
+      var el = h, best = h, vh = window.innerHeight;
+      while (el && el !== document.body) {
+        var r = el.getBoundingClientRect();
+        if (r.height > vh * 0.95) break;
+        best = el;
+        el = el.parentElement;
+      }
+      return best;
+    }
+    function derive() {
+      var hero = heroOf();
+      if (!hero) return 0;
+      var W = document.documentElement.clientWidth;
+      var x0 = rtl ? 0 : W - 84, x1 = rtl ? 84 : W;
+      var max = 0, els = hero.querySelectorAll('*');
+      var ok = /^(A|BUTTON|INPUT|LABEL|P|SPAN|H1|H2|H3|H4|H5|H6|STRONG|EM|B|SMALL|LI|DIV)$/;
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (wrap.contains(el)) continue;
+        var tag = el.tagName.toUpperCase();
+        if (!ok.test(tag)) continue;
+        if (tag === 'DIV' && el.children.length > 0) {
+          var role = el.getAttribute('role');
+          if (role !== 'button' && !el.hasAttribute('data-chip')) continue;
+        }
+        if (!(el.textContent || '').trim() && tag !== 'INPUT') continue;
+        var r = el.getBoundingClientRect();
+        if (r.width < 4 || r.height < 4 || r.bottom < 0) continue;
+        if (r.right <= x0 || r.left >= x1) continue;
+        if (r.bottom > max) max = r.bottom;
+      }
+      return max ? Math.round(max + 12) : 0;
+    }
+    var px = rec.derive ? derive() : rec[bucket];
     if (!px) return;
     function apply() {
       var th = wrap.querySelector('.gb-thread'), pin = wrap.querySelector('.gb-pin'),
@@ -371,5 +412,10 @@
     }
     apply();
     addEventListener('load', apply);
+    if (rec.derive) {
+      setTimeout(apply, 900); setTimeout(apply, 2200);
+      addEventListener('resize', function () { px = derive(); if (px) apply(); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { px = derive(); if (px) apply(); });
+    }
   })();
 })();
