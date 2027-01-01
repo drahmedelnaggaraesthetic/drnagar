@@ -78,9 +78,10 @@ def shot_metrics(png, box):
             'chroma': round(chroma, 1), 'mid_frac': round(mid_frac, 3), 'px': int(patch.size)}
 
 
-def measure(base, route, w, h, wait=4.0, save=None):
+def measure(base, route, w, h, wait=4.0, save=None, port=None):
     import websocket
-    port = 9600 + (abs(hash((route, w, h))) % 90)
+    if port is None:
+        port = 9600 + (abs(hash((route, w, h))) % 90)
     prof = f'/tmp/gb-pixel-{port}'
     subprocess.run(['rm', '-rf', prof])
     proc = subprocess.Popen([CHROME, '--headless=new', '--no-sandbox', '--disable-gpu',
