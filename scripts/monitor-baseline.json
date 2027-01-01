@@ -1,12 +1,12 @@
 {
- "captured_at": "2027-01-01T22:44:32",
- "build": "20270101i",
+ "captured_at": "2027-01-01T23:07:51",
+ "build": "20270101j",
  "widths": {
   "393": {
    "/": {
     "url": "/",
     "settled": true,
-    "settle_s": 1.6,
+    "settle_s": 1.55,
     "h1": [
      [
       0,
@@ -52,7 +52,7 @@
    "/en/": {
     "url": "/en/",
     "settled": true,
-    "settle_s": 0.6,
+    "settle_s": 0.79,
     "h1": [
      [
       21,
@@ -134,7 +134,7 @@
    "/compass/": {
     "url": "/compass/",
     "settled": true,
-    "settle_s": 0.6,
+    "settle_s": 0.61,
     "h1": [
      [
       20,
@@ -176,7 +176,7 @@
    "/consultation/": {
     "url": "/consultation/",
     "settled": true,
-    "settle_s": 0.46,
+    "settle_s": 0.47,
     "h1": [
      [
       16,
@@ -218,7 +218,7 @@
    "/face/": {
     "url": "/face/",
     "settled": true,
-    "settle_s": 0.61,
+    "settle_s": 0.45,
     "h1": [
      [
       24,
@@ -241,7 +241,7 @@
    "/": {
     "url": "/",
     "settled": true,
-    "settle_s": 0.92,
+    "settle_s": 0.62,
     "h1": [
      [
       0,
@@ -287,7 +287,7 @@
    "/en/": {
     "url": "/en/",
     "settled": true,
-    "settle_s": 0.63,
+    "settle_s": 0.64,
     "h1": [
      [
       21,
@@ -327,7 +327,7 @@
    "/body/": {
     "url": "/body/",
     "settled": true,
-    "settle_s": 0.33,
+    "settle_s": 0.32,
     "h1": [
      [
       66,
@@ -348,7 +348,7 @@
    "/assessment/": {
     "url": "/assessment/",
     "settled": true,
-    "settle_s": 0.3,
+    "settle_s": 0.6,
     "h1": [
      [
       73,
@@ -369,7 +369,7 @@
    "/compass/": {
     "url": "/compass/",
     "settled": true,
-    "settle_s": 0.6,
+    "settle_s": 0.61,
     "h1": [
      [
       500,
@@ -411,7 +411,7 @@
    "/consultation/": {
     "url": "/consultation/",
     "settled": true,
-    "settle_s": 0.33,
+    "settle_s": 0.35,
     "h1": [
      [
       44,
@@ -432,7 +432,7 @@
    "/travel/": {
     "url": "/travel/",
     "settled": true,
-    "settle_s": 0.33,
+    "settle_s": 0.31,
     "h1": [
      [
       822,
