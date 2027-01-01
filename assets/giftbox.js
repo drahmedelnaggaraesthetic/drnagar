@@ -342,6 +342,7 @@
     '/compass/': {narrow: 359},
     '/consultation/': {narrow: 520},
     '/library/topics/': {narrow: 446},
+    '/decision-room/': {narrow: 311},
     '/en/assessment/': {narrow: 646},
     '/en/body/': {narrow: 646},
     /* false positive, checked by eye on the screenshot: /en/assessment/ 393 - the card hangs
