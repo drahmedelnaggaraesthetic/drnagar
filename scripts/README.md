@@ -1,12 +1,14 @@
 # Safety tooling for drelnajar.online
 
-Four things run around every publish. Nothing here changes the site's design, its photo,
-its page order or what any button does: these files are checks, not site code.
+Checks, not site code. Nothing here changes the design, the photo, the page order or
+what any button does. Nothing here pushes on its own: publishing is a decision taken
+by the doctor, and the only automated write is a rollback, which never force-pushes.
 
-## 1. Pre-flight (before publish)
-`scripts/preflight.sh` (or `python3 scripts/preflight.py --quick`)
+## 1. Pre-flight (before a publish)
 
-Runs against a local copy of the repo and refuses to pass when:
+`scripts/preflight.sh` (or `python3 scripts/preflight.py --quick`) runs against the local
+copy and refuses to pass when:
+
 - the home shell is missing from any of the 20 shell documents
 - the old hero wall (`.dre7-cover-wall`) is rendered
 - the hero title is not at [17, 429, 353, 171] on 390x844
@@ -15,36 +17,50 @@ Runs against a local copy of the repo and refuses to pass when:
 - the home shell leaks onto a route
 
 Full run: 16 routes + 2 homes, about 35 s. `--quick` covers 6 routes, about 15 s.
+It needs playwright; `scripts/monitor.py` below needs only Chrome.
 
-## 2. Watchdog (after publish)
-`scripts/watchdog.py` — checks the live site at 390x844 and 393x852, plus `/en/` and
-`/samar-desk/`, and rolls `main` back to the stable tag when a break is confirmed twice.
+## 2. Monitor (after a publish)
 
-**Cadence: every 30 minutes** (monitoring wake), so a broken edit from Muse is caught and
-reverted inside half an hour. Each fire runs `--auto`: the light check (2 loads: the Arabic
-home at 390x844 and `/face/`, about 10 s) every 30 minutes, and the full sweep (7 loads) in
-the first quarter of each hour. The full sweep can also be run by hand at any time.
+    python3 scripts/monitor.py baseline      # record the live site as the reference
+    python3 scripts/monitor.py check         # compare the live site to that reference
+    python3 scripts/monitor.py check --rollback   # ...and undo a break that repeats
+    python3 scripts/monitor.py tag           # tag the live build verified-<build token>
 
-## 3. Known-good point
-Git tag `stable-20261220k` = commit `4a3289d9`, the build the user reviewed and approved.
-`scripts/rollback.sh` returns `main` to it (`git reset --hard` + force push).
+`check` reads only. It looks at the home, `/en/`, `/body/`, `/assessment/`, `/compass/`,
+`/library/`, `/consultation/`, `/travel/` and `/face/` at **393 and 1600** wide, and fails on:
 
-## 4. One-command publish
-`scripts/publish.sh "message"` = pre-flight -> commit -> push -> wait -> watchdog (-> rollback).
+- `build.json` not matching the recorded build
+- a missing URL not returning HTTP 404 with our own Arabic 404 page
+- a page without exactly one `h1`, or with its `h1` / hero title / journey cards moved
+  more than 2 px from where the baseline recorded them
+- a console error or failed request the baseline did not already have
 
-## Who is protected by what
-- Our own publishes: `publish.sh` runs the pre-flight, so nothing of ours reaches main broken.
-- Anything pushed straight to main by someone else (Muse) never runs the pre-flight: the
-  watchdog is the net for those, every 30 minutes, and it also guards weight and speed:
-  JS over 1800 KB, CSS over 460 KB, more than 95 requests, FCP over 1000 ms or LCP over
-  1600 ms on the live home are all reported. Only a confirmed break rolls main back;
-  speed alone never does.
-- Verified 20 Dec: a simulated direct push (bundle +1.2 MB, shell id broken) was caught by
-  the watchdog with six failures, including `perf js_kb: 2081 over ceiling 1800`.
+A failure has to repeat on a second run a minute later before it counts as a break.
+It prints one JSON line per run; exit 0 = healthy, 1 = broken (no rollback), 2 = broken
+and nothing to roll back to.
+
+## 3. Verified builds
+
+After a publish is checked and confirmed healthy, tag it:
+
+    python3 scripts/monitor.py tag        # verified-20270101b, pushed to origin
+
+The tag is made **after** the check, never before. The token in the tag name is the
+`build` value in `build.json`, so a tag and a live page can be compared directly.
+
+## 4. Rolling back
+
+`check --rollback` moves `main` to the newest `verified-*` tag whose build token is newer
+than what is live. It does that by making a **new commit** whose tree is the tag's tree on
+top of the current `main`, then a plain push: `main` only ever moves forward, no history is
+rewritten and no force-push is used.
+
+- No newer verified tag? It reports and stops. Nothing goes back to an older version.
+- A rollback report names what failed, the build it left, the build it went to and the tag.
 
 ## Notes
-- The git `pre-push` hook in `scripts/hooks/pre-push` does the same gate for anyone whose
-  checkout has hooks enabled; in an environment with `core.hooksPath=/dev/null` it does not
-  run, so `publish.sh` is the reliable path.
-- Emergency bypass: `git push --no-verify`, or `git tag -f stable-<date>` to move the
-  known-good point forward after a change has been reviewed.
+
+- `scripts/audit.py`, `netcheck.py`, `perfcheck.py` are read-only probes kept from the
+  2027 review; they report, they never write to the repo or to the site.
+- There is no token in this repo. Pushes use whatever credential the checkout already has.
+- Force-push to `main` is not part of any flow here.
