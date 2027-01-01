@@ -177,7 +177,7 @@
       var old = nav.querySelector('[data-cfx="card"]');
       if (old) { if (old.textContent !== label) old.textContent = label; return; }
       var a = document.createElement('a');
-      a.href = '/card/';
+      a.href = (l === 'en' ? '/en/card/' : '/card/');
       a.setAttribute('data-cfx', 'card');
       a.className = 'cfx-nav-2027';
       a.textContent = label;
