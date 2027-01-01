@@ -365,8 +365,17 @@
     }
     return out;
   }
+  var gbPrevSig = null, gbSame = 0, gbTries = 0, gbDone = false;
+  function gbSig(rects) {
+    var out = [], i;
+    for (i = 0; i < rects.length; i++) {
+      out.push([Math.round(rects[i].left), Math.round(rects[i].top),
+                Math.round(rects[i].right), Math.round(rects[i].bottom)].join(','));
+    }
+    return out.join('|');
+  }
   function gbNudge() {
-    if (!wrap.isConnected) return;
+    if (gbDone || !wrap.isConnected) return;
     var hc = wrap.querySelector('.gb-hcard');
     if (!hc) return;
     var rtl = (document.documentElement.getAttribute('dir') || 'ltr') === 'rtl';
@@ -374,6 +383,16 @@
     var cr = hc.getBoundingClientRect();
     if (cr.width < 10) return;
     var rects = gbTextRects();
+    /* Only decide on a page that has stopped moving: the same text boxes in two consecutive
+       reads. Entry animations and late layout would otherwise read as collisions. */
+    var sig = gbSig(rects);
+    if (sig !== gbPrevSig) {
+      gbPrevSig = sig; gbSame = 0;
+      if (++gbTries < 60) gbQueue();
+      else { wrap.setAttribute('data-gb-settled', '0'); }
+      return;
+    }
+    if (++gbSame < 2) { gbQueue(); return; }
     var cap = Math.min(160, Math.round(W * 0.25));
     function hits(inset) {
       var left = rtl ? inset : (W - inset - cr.width), right = left + cr.width, i, e;
@@ -386,16 +405,41 @@
     var chosen = null, d;
     for (d = 6; d <= cap; d += 4) { if (!hits(d)) { chosen = d; break; } }
     var inset = chosen === null ? 6 : chosen;
-    wrap.style.setProperty(rtl ? 'left' : 'right', inset + 'px', 'important');
+    if (chosen !== null && inset !== 6) wrap.style.setProperty(rtl ? 'left' : 'right', inset + 'px', 'important');
     wrap.setAttribute('data-gb-inset', String(inset));
     wrap.setAttribute('data-gb-clear', chosen === null ? '0' : '1');
+    /* Nothing horizontal clears it (the text runs the full width at this edge): let the card
+       hang lower, 20px at a time, until it sits below the text band. Never move it sideways
+       in this case, and never touch a page that is already clear. */
+    var drop = 0;
+    if (chosen === null) {
+      var edgeL = rtl ? 6 : (W - 6 - cr.width), edgeR = edgeL + cr.width;
+      function hitsY(extra) {
+        var top = cr.top + extra, bottom = cr.bottom + extra, i, e;
+        for (i = 0; i < rects.length; i++) {
+          e = rects[i];
+          if (e.left < edgeR && e.right > edgeL && e.top < bottom && e.bottom > top) return true;
+        }
+        return false;
+      }
+      var capY = Math.min(120, Math.round((window.innerHeight || 800) * 0.45));
+      for (d = 0; d <= capY; d += 20) { if (!hitsY(d)) { drop = d; break; } }
+      if (drop) {
+        var th = wrap.querySelector('.gb-thread'), pin = wrap.querySelector('.gb-pin'),
+            sw = wrap.querySelector('.gb-swing');
+        if (th) th.style.setProperty('height', (th.getBoundingClientRect().height + drop) + 'px', 'important');
+        if (pin) pin.style.setProperty('top', (parseFloat(getComputedStyle(pin).top) + drop) + 'px', 'important');
+        if (sw) sw.style.setProperty('top', (parseFloat(getComputedStyle(sw).top) + drop) + 'px', 'important');
+      }
+    }
+    wrap.setAttribute('data-gb-drop', String(drop));
+    wrap.setAttribute('data-gb-settled', '1');
+    gbDone = true;
   }
   var gbTimer = null;
-  function gbQueue() { clearTimeout(gbTimer); gbTimer = setTimeout(gbNudge, 240); }
-  addEventListener('resize', gbQueue);
-  addEventListener('load', gbQueue);
-  addEventListener('hashchange', gbQueue);
-  setTimeout(gbQueue, 300);
-  setTimeout(gbQueue, 1200);
-  setTimeout(gbQueue, 2600);
+  function gbQueue() { clearTimeout(gbTimer); gbTimer = setTimeout(gbNudge, 300); }
+  addEventListener('resize', function () { gbDone = false; gbPrevSig = null; gbSame = 0; gbTries = 0; gbQueue(); });
+  addEventListener('hashchange', function () { gbDone = false; gbPrevSig = null; gbSame = 0; gbTries = 0; gbQueue(); });
+  gbQueue();
+
 })();
