@@ -12027,7 +12027,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
           {
             ...rest,
             ...prefetchHandlers,
-            href: isSpaLink && href.startsWith("/") && !href.startsWith("//") ? "/#" + href : ((isSpaLink ? maskedHref : void 0) || parsed.absoluteURL || href),
+            href: isSpaLink && href.startsWith("/") && !href.startsWith("//") ? (window.__dreInitialLang === "en" ? "/en" : "") + href : ((isSpaLink ? maskedHref : void 0) || parsed.absoluteURL || href),
             onClick: isSpaLink ? handleClick : onClick,
             ref: mergeRefs(forwardedRef, prefetchRef),
             target,
@@ -12519,7 +12519,8 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     (0, import_react29.useEffect)(() => {
       const path = location.pathname + location.search + location.hash;
       window.instinctFile.route(path);
-      if (window.location.hash !== "#" + path) window.history.pushState(null, "", "/#" + path);
+      const real = (window.__dreInitialLang === "en" ? "/en" : "") + path;
+      if (window.location.pathname + window.location.search + window.location.hash !== real) window.history.pushState(null, "", real);
     }, [location]);
     (0, import_react29.useEffect)(() => {
       const syncHash = () => { const path = window.location.hash.slice(1); if (path.startsWith("/")) navigate(path, { replace: true }); };
