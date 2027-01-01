@@ -1,12 +1,12 @@
 {
- "captured_at": "2027-01-01T21:37:00",
- "build": "20270101h",
+ "captured_at": "2027-01-01T22:44:32",
+ "build": "20270101i",
  "widths": {
   "393": {
    "/": {
     "url": "/",
     "settled": true,
-    "settle_s": 1.57,
+    "settle_s": 1.6,
     "h1": [
      [
       0,
@@ -52,7 +52,7 @@
    "/en/": {
     "url": "/en/",
     "settled": true,
-    "settle_s": 0.62,
+    "settle_s": 0.6,
     "h1": [
      [
       21,
@@ -92,7 +92,7 @@
    "/body/": {
     "url": "/body/",
     "settled": true,
-    "settle_s": 0.62,
+    "settle_s": 0.3,
     "h1": [
      [
       38,
@@ -113,7 +113,7 @@
    "/assessment/": {
     "url": "/assessment/",
     "settled": true,
-    "settle_s": 0.3,
+    "settle_s": 0.45,
     "h1": [
      [
       35,
@@ -218,7 +218,7 @@
    "/face/": {
     "url": "/face/",
     "settled": true,
-    "settle_s": 0.45,
+    "settle_s": 0.61,
     "h1": [
      [
       24,
@@ -241,7 +241,7 @@
    "/": {
     "url": "/",
     "settled": true,
-    "settle_s": 0.64,
+    "settle_s": 0.92,
     "h1": [
      [
       0,
@@ -287,7 +287,7 @@
    "/en/": {
     "url": "/en/",
     "settled": true,
-    "settle_s": 0.46,
+    "settle_s": 0.63,
     "h1": [
      [
       21,
@@ -327,7 +327,7 @@
    "/body/": {
     "url": "/body/",
     "settled": true,
-    "settle_s": 0.3,
+    "settle_s": 0.33,
     "h1": [
      [
       66,
@@ -348,7 +348,7 @@
    "/assessment/": {
     "url": "/assessment/",
     "settled": true,
-    "settle_s": 0.61,
+    "settle_s": 0.3,
     "h1": [
      [
       73,
@@ -369,7 +369,7 @@
    "/compass/": {
     "url": "/compass/",
     "settled": true,
-    "settle_s": 0.61,
+    "settle_s": 0.6,
     "h1": [
      [
       500,
@@ -411,7 +411,7 @@
    "/consultation/": {
     "url": "/consultation/",
     "settled": true,
-    "settle_s": 0.35,
+    "settle_s": 0.33,
     "h1": [
      [
       44,
@@ -432,7 +432,7 @@
    "/travel/": {
     "url": "/travel/",
     "settled": true,
-    "settle_s": 0.31,
+    "settle_s": 0.33,
     "h1": [
      [
       822,
@@ -453,7 +453,7 @@
    "/face/": {
     "url": "/face/",
     "settled": true,
-    "settle_s": 0.34,
+    "settle_s": 0.3,
     "h1": [
      [
       63,
