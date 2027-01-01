@@ -192,10 +192,11 @@
   }
 
   function unwrapAll() {
-    var meds = document.querySelectorAll('.cfx-med');
+    var meds = document.querySelectorAll('.cfx-med, .cfx-a');
     for (var i = 0; i < meds.length; i++) {
       var st = meds[i], w = st.parentNode;
       st.classList.remove('cfx-med');
+      st.classList.remove('cfx-a');
       if (w && w.classList && w.classList.contains('cfx-med-wrap')) {
         w.parentNode.insertBefore(st, w);
         w.parentNode.removeChild(w);
@@ -203,9 +204,15 @@
     }
   }
 
+  /* The shell is desktop-only. Below 1024px the DOM is left exactly as the page shipped it:
+     no wrapper div, no extra classes, so the phone layout cannot move by a single pixel. */
+  function desktop() {
+    return !window.matchMedia || window.matchMedia('(min-width:1024px)').matches;
+  }
+
   function tag() {
     var rtl = (document.documentElement.getAttribute('dir') === 'rtl');
-    var on = rtl && routeIsConsultation();
+    var on = rtl && routeIsConsultation() && desktop();
     document.documentElement.classList.toggle('cfx-cons-desk', !!on);
     if (!on) { unwrapAll(); return; }
     var cur = activeTab();
@@ -233,5 +240,6 @@
   else boot();
   addEventListener('load', boot);
   addEventListener('hashchange', boot);
+  addEventListener('resize', tag);
   setInterval(tag, 600);
 })();
