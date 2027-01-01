@@ -22,9 +22,9 @@ import argparse, base64, io, json, os, subprocess, sys, time, urllib.request
 CHROME = os.environ.get('CHROME_BIN', 'google-chrome')
 EDGE_THRESHOLD = 55      # grey levels between the max and min of a 3x3 neighbourhood
 EDGE_DENSITY = 0.06      # share of such pixels inside the card box that means "something here"
-MID_FRAC = 0.10          # ...and text only when few pixels sit between the two tones: a photo
-                         # fills the middle of the range, type does not (measured: type 0.05,
-                         # the doctor's portrait 0.19)
+MID_FRAC = 0.10          # a photograph fills the middle of the tone range, type and UI do not
+PHOTO_CONTRAST = 120     # ...and a photograph carries real contrast; a faint button outline on a
+                         # flat wall has edges but almost no range, so it still counts as content
 
 CARD_JS = """(()=>{const c=document.querySelector('.gb-hcard');if(!c)return null;
 const r=c.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.right),Math.round(r.bottom)];})()"""
@@ -138,14 +138,17 @@ def measure(base, route, w, h, wait=4.0, save=None, port=None):
         # a text box only counts when the pixels inside it actually show edges: text that is
         # still invisible (mid reveal) must not read as an overlap, and a photo the card hangs
         # over must not read as text.
-        m['collision'] = bool(m['edge_density'] > EDGE_DENSITY and m['mid_frac'] < MID_FRAC)
+        photo = bool(m['mid_frac'] > MID_FRAC and m['contrast'] > PHOTO_CONTRAST)
+        m['photo'] = photo
+        m['collision'] = bool(m['edge_density'] > EDGE_DENSITY and not photo)
         # the card is hidden in this screenshot, so any position can be tested: walk down in
         # 20px steps and report the first one where the card would sit on nothing
         drop = -1 if m['collision'] else 0
         if m['collision']:
             for dy in range(20, 421, 20):
                 sub = shot_metrics(png, [box[0], box[1] + dy, box[2], box[3] + dy])
-                if not (sub['edge_density'] > EDGE_DENSITY and sub['mid_frac'] < MID_FRAC):
+                if not (sub['edge_density'] > EDGE_DENSITY and
+                        not (sub['mid_frac'] > MID_FRAC and sub['contrast'] > PHOTO_CONTRAST)):
                     drop = dy
                     break
         m['drop'] = drop
