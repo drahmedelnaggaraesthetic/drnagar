@@ -30,7 +30,7 @@ import threading
 import time
 import urllib.error
 import urllib.request
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
 
 LIVE = os.environ.get('MONITOR_BASE', 'https://drelnajar.online')
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -41,7 +41,8 @@ TOL = 2
 PAGES = ['/', '/en/', '/body/', '/assessment/', '/compass/', '/library/',
          '/consultation/', '/travel/', '/face/']
 WIDTHS = [393, 1600]
-SETTLE_MS = 1500
+SETTLE_CAP_S = 6.0
+SETTLE_GAP_S = 0.3
 
 # Injected into every page the probe loads, so a console error or a failed request is
 # recorded before the probe reads it.
@@ -50,79 +51,6 @@ window.addEventListener('error',function(x){e.push('error: '+(x.message||'').sli
 window.addEventListener('unhandledrejection',function(x){e.push('reject: '+String(x.reason).slice(0,120));});
 var ce=console.error;console.error=function(){e.push('console: '+Array.prototype.join.call(arguments,' ').slice(0,120));return ce.apply(console,arguments);};
 })();</script>"""
-
-PROBE = """<!doctype html><meta charset="utf-8"><title>probe</title>
-<style>html,body{margin:0}iframe{border:0}</style><pre id="out">pending</pre>
-<script>
-const URLS = JSON.parse(decodeURIComponent(location.hash.slice(1)));
-const W = parseInt(new URLSearchParams(location.search).get('w') || '393');
-const f = document.createElement('iframe');
-f.style.cssText = 'width:' + W + 'px;height:900px';
-document.body.appendChild(f);
-sessionStorage.setItem('dre-lang', 'ar');
-const rect = el => { const r = el.getBoundingClientRect();
-  return [Math.round(r.left), Math.round(r.top + window.scrollY),
-          Math.round(r.width), Math.round(r.height)]; };
-const wait = ms => new Promise(r => setTimeout(r, ms));
-(async () => {
-  const out = [];
-  for (const u of URLS) {
-    await new Promise(r => { f.onload = r; f.src = u; });
-    await wait(SETTLE_MS);
-    const d = f.contentDocument, w = f.contentWindow;
-    const rec = {url: u, h1: [], dre7: null, cards: [],
-                 errors: (w && w.__monitor_errors || []).slice(0, 10)};
-    d.querySelectorAll('h1').forEach(el => rec.h1.push(rect(el)));
-    const t = d.querySelector('.dre7-title'); if (t) rec.dre7 = rect(t);
-    d.querySelectorAll('.dre-m3-card').forEach(el => rec.cards.push(rect(el)));
-    out.push(rec);
-  }
-  document.getElementById('out').textContent = JSON.stringify(out);
-})();
-</script>"""
-
-
-class Proxy(BaseHTTPRequestHandler):
-    """Serves the probe page, and everything else straight from the live site."""
-
-    def log_message(self, *a):
-        pass
-
-    def do_GET(self):
-        if self.path.startswith('/__probe__'):
-            page = PROBE.replace('SETTLE_MS', str(SETTLE_MS))
-            return self._send(200, 'text/html; charset=utf-8', page.encode())
-        try:
-            req = urllib.request.Request(LIVE + self.path,
-                                         headers={'User-Agent': 'drnagar-monitor'})
-            with urllib.request.urlopen(req, timeout=30) as r:
-                body, ctype = r.read(), r.headers.get('Content-Type', 'text/html')
-                status = r.status
-        except urllib.error.HTTPError as e:
-            body, ctype, status = e.read(), e.headers.get('Content-Type', 'text/html'), e.code
-        except Exception as e:                                  # noqa: BLE001
-            return self._send(502, 'text/plain', str(e).encode())
-        if 'text/html' in ctype:
-            text = body.decode('utf-8', 'replace')
-            for anchor in ('<head>', '<head ', '<html'):
-                i = text.find(anchor)
-                if i >= 0:
-                    j = text.find('>', i) + 1
-                    text = text[:j] + INJECT + text[j:]
-                    break
-            body = text.encode()
-        return self._send(status, ctype, body)
-
-    def _send(self, status, ctype, body):
-        try:
-            self.send_response(status)
-            self.send_header('Content-Type', ctype)
-            self.send_header('Content-Length', str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
-        except (BrokenPipeError, ConnectionResetError):
-            pass                    # the browser moved on; nothing to report
-
 
 def free_port():
     s = socket.socket()
@@ -141,28 +69,124 @@ def http_get(url, timeout=30):
         return e.code, e.read().decode('utf-8', 'replace')
 
 
-def measure():
-    """One full pass over the live site: returns {width: {url: record}}."""
+def _cdp(port, path='/json'):
+    for _ in range(80):
+        try:
+            with urllib.request.urlopen(f'http://127.0.0.1:{port}{path}', timeout=5) as r:
+                return json.loads(r.read().decode())
+        except Exception:
+            time.sleep(0.25)
+    return None
+
+
+class CDP:
+    """Minimal Chrome DevTools Protocol client: real time, no --virtual-time-budget."""
+
+    def __init__(self, port):
+        import websocket                      # websocket-client, same as the probe scripts
+        tabs = [t for t in (_cdp(port) or []) if t.get('type') == 'page']
+        if not tabs:
+            raise RuntimeError('no page target')
+        self.ws = websocket.create_connection(tabs[0]['webSocketDebuggerUrl'],
+                                              max_size=64 * 1024 * 1024, timeout=30)
+        self.mid = 0
+        self.send('Page.enable')
+        self.send('Runtime.enable')
+
+    def send(self, method, params=None):
+        self.mid += 1
+        self.ws.send(json.dumps({'id': self.mid, 'method': method, 'params': params or {}}))
+        while True:
+            msg = json.loads(self.ws.recv())
+            if msg.get('id') == self.mid:
+                if 'error' in msg:
+                    raise RuntimeError(f'{method}: {msg["error"]}')
+                return msg.get('result', {})
+
+    def ev(self, expr):
+        r = self.send('Runtime.evaluate', {'expression': expr, 'returnByValue': True,
+                                           'awaitPromise': True})
+        return r.get('result', {}).get('value')
+
+    def close(self):
+        try:
+            self.ws.close()
+        except Exception:
+            pass
+
+
+HEAD_JS = """(()=>{const h=document.querySelector('header');if(!h)return null;
+const r=h.getBoundingClientRect();return [Math.round(r.top),Math.round(r.height)];})()"""
+SNAP_JS = """(()=>{const R=e=>{const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top+window.scrollY),Math.round(r.width),Math.round(r.height)];};
+const t=document.querySelector('.dre7-title');
+return {h1:Array.from(document.querySelectorAll('h1')).map(R),
+        dre7:t?R(t):null,
+        cards:Array.from(document.querySelectorAll('.dre-m3-card')).map(R),
+        head:(()=>{const h=document.querySelector('header');if(!h)return null;
+                   const r=h.getBoundingClientRect();return [Math.round(r.top),Math.round(r.height)];})(),
+        h:document.documentElement.scrollHeight,
+        errors:(window.__monitor_errors||[]).slice(0,10)};})()"""
+
+
+def settle(cdp, cap=SETTLE_CAP_S):
+    """The shell is mounted and the page has stopped moving when the header is laid out
+    (height > 0) and two full snapshots 300ms of real time apart are identical. Never guess:
+    an unsettled page is reported as a failure instead of producing rect differences."""
+    t0 = time.time()
+    while time.time() - t0 < cap:
+        head = cdp.ev(HEAD_JS)
+        if not head or head[1] <= 0:
+            time.sleep(0.15)
+            continue
+        a = cdp.ev(SNAP_JS)
+        time.sleep(SETTLE_GAP_S)
+        b = cdp.ev(SNAP_JS)
+        if a and b and a == b:
+            return True, round(time.time() - t0, 2)
+    return False, round(time.time() - t0, 2)
+
+
+def measure(pages=None, widths=None):
+    """One pass over the live site with a real-time browser: {width: {url: record}}."""
+    pages = pages or PAGES
+    widths = widths or WIDTHS
     port = free_port()
-    srv = ThreadingHTTPServer(('127.0.0.1', port), Proxy)
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    profile = os.path.join('/tmp', 'monitor-cdp-%d' % port)
+    proc = subprocess.Popen([CHROME, '--headless=new', '--no-sandbox', '--disable-gpu',
+                             '--hide-scrollbars', f'--remote-debugging-port={port}',
+                             f'--user-data-dir={profile}', 'about:blank'],
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     out = {}
     try:
-        for w in WIDTHS:
-            frag = urllib.parse.quote(json.dumps(PAGES))
-            cmd = [CHROME, '--headless=new', '--no-sandbox', '--disable-gpu',
-                   '--hide-scrollbars', f'--window-size={w},900',
-                   '--virtual-time-budget=90000', '--dump-dom',
-                   f'http://127.0.0.1:{port}/__probe__?w={w}#{frag}']
-            res = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
-            dom = res.stdout
-            i, j = dom.find('<pre id="out">'), dom.find('</pre>', dom.find('<pre id="out">'))
-            if i < 0 or j < 0:
-                raise RuntimeError(f'probe produced no output at {w}px')
-            data = json.loads(dom[i + len('<pre id="out">'):j])
-            out[w] = {rec['url']: rec for rec in data}
+        cdp = CDP(port)
+        cdp.send('Page.addScriptToEvaluateOnNewDocument',
+                 {'source': INJECT.replace('<script>', '').replace('</script>', '')})
+        for w in widths:
+            cdp.send('Emulation.setDeviceMetricsOverride',
+                     {'width': w, 'height': 900, 'deviceScaleFactor': 1, 'mobile': w < 800})
+            rows = {}
+            for u in pages:
+                cdp.send('Page.navigate', {'url': LIVE + u})
+                for _ in range(120):
+                    if cdp.ev('document.readyState') == 'complete':
+                        break
+                    time.sleep(0.1)
+                ok, took = settle(cdp)
+                rec = {'url': u, 'settled': ok, 'settle_s': took,
+                       'h1': [], 'dre7': None, 'cards': [], 'errors': []}
+                if ok:
+                    snap = cdp.ev(SNAP_JS) or {}
+                    rec.update({k: snap.get(k, rec[k]) for k in ('h1', 'dre7', 'cards', 'errors')})
+                rows[u] = rec
+            out[w] = rows
+        cdp.close()
     finally:
-        srv.shutdown()
+        proc.terminate()
+        try:
+            proc.wait(timeout=10)
+        except Exception:
+            proc.kill()
+        subprocess.run(['rm', '-rf', profile], capture_output=True)
     return out
 
 
@@ -189,6 +213,10 @@ def compare(base, now):
             b, n = base['widths'][str(w)].get(url), now.get(w, {}).get(url)
             if not n:
                 bad.append(f'{w}px {url}: the page did not load')
+                continue
+            if not n.get('settled', True):
+                bad.append(f'{w}px {url}: did not settle - .dre7-title never read a stable '
+                           f'y > 0 within {SETTLE_CAP_S:g}s (no rect comparison made)')
                 continue
             if len(n['h1']) != len(b['h1']):
                 bad.append(f'{w}px {url}: {len(n["h1"])} h1 elements, baseline has {len(b["h1"])}')
@@ -280,8 +308,12 @@ def run_checks():
     if build != base.get('build'):
         bad.append(f'build.json says {build}, the baseline was captured on {base.get("build")}')
     bad.extend(media_checks())
+    card_y = {f'{w}px {u}': (rec.get('dre7') or [None, None])[1]
+              for w, rows in now.items() for u, rec in rows.items()}
     return {'build': build, 'baseline_build': base.get('build'), 'missing_url': missing,
-            'failures': bad, 'measured_at': time.strftime('%Y-%m-%dT%H:%M:%S')}
+            'failures': bad, 'card_y': card_y,
+            'pages': len(PAGES), 'widths': WIDTHS,
+            'measured_at': time.strftime('%Y-%m-%dT%H:%M:%S')}
 
 
 def main():
