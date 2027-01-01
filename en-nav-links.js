@@ -42,6 +42,18 @@
       var to = MAP[path] || MAP[path.replace(/\/$/, '')];
       if (to && h !== to) a.setAttribute('href', to);
     }
+    /* links the app draws inside the page body (the endolift card, the section
+       text links) kept their Arabic /#/<route> hrefs, so an English visitor
+       landed on the Arabic site. Prefix the hash route with /en; the query
+       string is kept, so deep links such as /#/face?proc=endolift still work. */
+    var body = document.querySelectorAll('main a[href^="/#/"], #root a[href^="/#/"], .dre-root a[href^="/#/"]');
+    for (var j = 0; j < body.length; j++) {
+      var b = body[j];
+      if (b.closest('header.dre-masthead, footer')) continue;
+      var bh = b.getAttribute('href');
+      if (bh.indexOf('/en/') === 0) continue;
+      b.setAttribute('href', '/en' + bh);
+    }
   }
 
   var t = null;
