@@ -184,6 +184,35 @@ function isHidden(w, el) {
       rec.fails.push('H1_ZERO ' + det.join(' | '));
     }
     if (pageH < 400) rec.fails.push('SHORT_PAGE @' + pageH + 'px');
+
+    // a control with no destination is a dead button: href="#" or no href at all
+    var anchors = d.querySelectorAll('a');
+    for (var ai = 0; ai < anchors.length; ai++) {
+      var a = anchors[ai];
+      if (isHidden(w, a)) continue;
+      var ar2 = a.getBoundingClientRect();
+      if (ar2.width < 8 || ar2.height < 8) continue;
+      var hv = a.getAttribute('href');
+      if (hv === null || hv.trim() === '' || hv.trim() === '#') {
+        rec.fails.push('DEAD_CONTROL ' + desc(a) + ' "' + (a.textContent || '').trim().slice(0, 24) + '"');
+      }
+    }
+
+    // the language switch must change the language, not send you to another page
+    var chips = d.querySelectorAll('.dre-chip');
+    var enChip = null;
+    for (var ci2 = 0; ci2 < chips.length; ci2++) {
+      if ((chips[ci2].textContent || '').trim() === 'EN') { enChip = chips[ci2]; break; }
+    }
+    if (enChip && !isHidden(w, enChip)) {
+      var pathBefore = location.pathname + location.search;
+      try { enChip.click(); } catch (e) {}
+      await sleep(900);
+      var pathAfter = location.pathname + location.search;
+      var langNow = (d.documentElement.lang || '').toLowerCase();
+      if (pathAfter !== pathBefore) rec.fails.push('LANG_CHANGED_PATH ' + pathBefore + ' -> ' + pathAfter);
+      else if (langNow.indexOf('en') !== 0) rec.fails.push('LANG_NOT_APPLIED html lang=' + langNow);
+    }
     out.push(rec);
   }
   document.getElementById('out').textContent = JSON.stringify(out);
@@ -288,6 +317,36 @@ def run(base, root, routes, widths):
     return out
 
 
+def analytics_check():
+    """POST one event to the tracker's endpoint the way the page does, from the real
+    origin. The worker allowlists origins, so this only means anything against the
+    live site; a local server origin is always refused and would prove nothing."""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    try:
+        html = open(os.path.join(root, 'index.html'), encoding='utf-8', errors='replace').read()
+    except OSError:
+        return []
+    m = re.search(r'data-endpoint="([^"]+)"', html)
+    if not m:
+        return ['analytics: no data-endpoint in index.html']
+    endpoint = m.group(1)
+    origin = 'https://drelnajar.online'
+    body = json.dumps({'event': 'page_open', 'source': 'direct_unknown', 'device': 'desktop'}).encode()
+    req = urllib.request.Request(endpoint, data=body, method='POST',
+                                 headers={'Content-Type': 'application/json', 'Origin': origin,
+                                          'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 '
+                                                        '(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            if 200 <= r.status < 300:
+                return []
+            return [f'analytics: {endpoint} answered {r.status}']
+    except urllib.error.HTTPError as e:
+        return [f'analytics: {endpoint} answered {e.code} from origin {origin}']
+    except Exception as e:                                      # noqa: BLE001
+        return [f'analytics: could not reach {endpoint} ({e})']
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', help='serve this directory as the site')
@@ -296,6 +355,8 @@ def main():
     ap.add_argument('--widths', default='393,1440')
     ap.add_argument('--json', action='store_true')
     ap.add_argument('--quiet', action='store_true')
+    ap.add_argument('--analytics', action='store_true',
+                    help='also POST one event to the live tracker endpoint from the real origin')
     a = ap.parse_args()
     if not a.root and not a.base:
         ap.error('pass --root DIR or --base URL')
@@ -303,6 +364,10 @@ def main():
     widths = [int(x) for x in a.widths.split(',')]
     data = run(a.base, a.root, routes, widths)
     fails = warns = 0
+    extra_fails = analytics_check() if a.analytics else []
+    for f in extra_fails:
+        print('FAIL ' + f)
+    fails += len(extra_fails)
     for w in widths:
         for rec in data[w]:
             fails += len(rec['fails'])
