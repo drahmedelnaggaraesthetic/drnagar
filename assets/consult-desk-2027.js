@@ -34,6 +34,12 @@
   + 'html.cfx-cons-desk .cfx-rail-rule{height:1px;background:rgba(201,162,39,.2);margin:16px 0 14px}'
   + 'html.cfx-cons-desk .cfx-rail-quote{font-size:13px;line-height:1.75;opacity:.8}'
   + 'html.cfx-cons-desk .cfx-rail-note{font-size:11.5px;line-height:1.7;opacity:.6;margin-top:12px}'
+  + 'html.cfx-cons-desk .cfx-rail-sum{margin-top:2px}'
+  + 'html.cfx-cons-desk .cfx-rail-sum-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px;'
+  + 'padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}'
+  + 'html.cfx-cons-desk .cfx-rail-sum-row:last-child{border-bottom:0}'
+  + 'html.cfx-cons-desk .cfx-rail-sum-k{font-size:11.5px;opacity:.6;white-space:nowrap}'
+  + 'html.cfx-cons-desk .cfx-rail-sum-v{font-size:13px;font-weight:600;text-align:left}'
   + 'html.cfx-cons-desk .cfx-rail-badge{display:inline-flex;align-items:center;gap:8px;margin-top:16px;'
   + 'border:1px solid rgba(201,162,39,.35);border-radius:999px;padding:7px 14px;font-size:12px;color:#c9a227}'
   /* one measured column instead of a 1406px stretch: intake forms read at 60-75 characters */
@@ -97,7 +103,9 @@
     2: { quote: ['أستوديو حجب العينين', 'أستوديو حجب العينين للخصوصية الكاملة'],
          notes: [['أداة اختيارية', 'أداة اختيارية لتجهيز صورتك بشريط خصوصية قبل إرسالها عبر واتساب'],
                  ['المسافة القياسية', 'المسافة القياسية: قف عُد متر وثبّت هاتفك لعرض الوجه بالكامل']],
-         badge: ['إضاءة أمامية ناعمة', 'إضاءة أمامية ناعمة: وجهك مضاء بدون ظلال قاسية من الأعلى'] }
+         badge: ['إضاءة أمامية ناعمة', 'إضاءة أمامية ناعمة: وجهك مضاء بدون ظلال قاسية من الأعلى'] },
+    3: { eyebrow: ['بطاقة استشارة فيديو خاصة', 'بطاقة استشارة فيديو خاصة'],
+         summary: [['التاريخ', 'date'], ['التوقيت', 'time'], ['نوع الاستشارة', 'type']] }
   };
 
   function pageLine(marker, fallback) {
@@ -109,6 +117,32 @@
       if (t && t.indexOf(marker) >= 0) return t;
     }
     return fallback;
+  }
+
+  function txt(e) { return (e && e.textContent ? e.textContent : '').replace(/\s+/g, ' ').trim(); }
+
+  /* The booking summary is read off the page's own booking card, so it follows the date and
+     procedure the visitor actually picked instead of a copy that can go stale. */
+  function passData() {
+    var p = document.querySelector('.dre-pass');
+    if (!p) return null;
+    var out = {};
+    var head = p.querySelector('.dre-pass-head');
+    if (head) {
+      var divs = head.querySelectorAll('div');
+      if (divs.length > 1) out.date = txt(divs[1]);
+      var span = head.querySelector('span');
+      if (span) {
+        var parts = txt(span).split('·').map(function (v) { return v.trim(); }).filter(Boolean);
+        out.time = parts.filter(function (v, i) { return parts.indexOf(v) === i; }).join(' · ');
+      }
+    }
+    var items = p.querySelectorAll('.dre-kv-item');
+    for (var i = 0; i < items.length; i++) {
+      var k = items[i].querySelector('.dre-kv-k'), v = items[i].querySelector('.dre-kv-v');
+      if (k && v && txt(k).indexOf('نوع الاستشارة') >= 0) out.type = txt(v);
+    }
+    return out;
   }
 
   /* The rail is built only from lines that already live on this page: the step names come from
@@ -125,7 +159,9 @@
     aside.className = 'cfx-med-rail';
     var eyebrow = document.createElement('div');
     eyebrow.className = 'cfx-rail-eyebrow';
-    eyebrow.textContent = pageLine('جاهزية ملف الاستشارة', 'ملف الاستشارة');
+    eyebrow.textContent = cfg.eyebrow
+      ? pageLine(cfg.eyebrow[0], cfg.eyebrow[1])
+      : pageLine('جاهزية ملف الاستشارة', 'ملف الاستشارة');
     var card = document.createElement('div');
     card.className = 'cfx-rail-card';
     card.appendChild(eyebrow);
@@ -147,17 +183,35 @@
       })(i);
     }
     var rule = document.createElement('div'); rule.className = 'cfx-rail-rule'; card.appendChild(rule);
-    var q = document.createElement('p'); q.className = 'cfx-rail-quote';
-    q.textContent = pageLine(cfg.quote[0], cfg.quote[1]);
-    card.appendChild(q);
-    for (var n = 0; n < cfg.notes.length; n++) {
+    if (cfg.summary) {
+      var data = passData() || {};
+      var sum = document.createElement('div'); sum.className = 'cfx-rail-sum';
+      for (var r = 0; r < cfg.summary.length; r++) {
+        var val = data[cfg.summary[r][1]];
+        if (!val) continue;
+        var row = document.createElement('div'); row.className = 'cfx-rail-sum-row';
+        var kk = document.createElement('span'); kk.className = 'cfx-rail-sum-k'; kk.textContent = cfg.summary[r][0];
+        var vv = document.createElement('span'); vv.className = 'cfx-rail-sum-v'; vv.textContent = val;
+        row.appendChild(kk); row.appendChild(vv);
+        sum.appendChild(row);
+      }
+      card.appendChild(sum);
+    }
+    if (cfg.quote) {
+      var q = document.createElement('p'); q.className = 'cfx-rail-quote';
+      q.textContent = pageLine(cfg.quote[0], cfg.quote[1]);
+      card.appendChild(q);
+    }
+    if (cfg.notes) for (var n = 0; n < cfg.notes.length; n++) {
       var pn = document.createElement('p'); pn.className = 'cfx-rail-note';
       pn.textContent = pageLine(cfg.notes[n][0], cfg.notes[n][1]);
       card.appendChild(pn);
     }
-    var badge = document.createElement('div'); badge.className = 'cfx-rail-badge';
-    badge.textContent = pageLine(cfg.badge[0], cfg.badge[1]);
-    card.appendChild(badge);
+    if (cfg.badge) {
+      var badge = document.createElement('div'); badge.className = 'cfx-rail-badge';
+      badge.textContent = pageLine(cfg.badge[0], cfg.badge[1]);
+      card.appendChild(badge);
+    }
     aside.appendChild(card);
     var w = document.createElement('div');
     w.className = 'cfx-med-wrap';
