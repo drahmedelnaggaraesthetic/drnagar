@@ -112,7 +112,8 @@
   .dh-note i::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: rgba(211,175,109,.55); }
 
   /* Words: the same Arabic and the same English the phone shows today. */
-  html[lang^="en"] .desk-hero-copy { text-align: left; }
+  html[lang^="en"] .desk-hero-copy { text-align: left; width: min(46vw, 720px); }
+  html[lang^="en"] .dh-title { font-size: clamp(28px, 2.85vw, 56px); }
   html[lang^="en"] .dh-lead { margin-inline-start: 0; }
   .dh-ar, .dh-en { display: none; }
   html[lang^="ar"] .dh-ar, html:not([lang]) .dh-ar { display: inline; }
@@ -125,12 +126,22 @@
   @media (min-width: 1200px) and (max-width: 1439px) {
     .desk-hero-copy { width: min(38vw, 500px); }
   }
+  /* Big screens: the type grows with the frame instead of staying phone-sized in a corner. */
   @media (min-width: 1920px) {
     .desk-hero-media img { height: 104%; margin-top: -2%; }
+    .desk-hero-copy { width: min(36vw, 720px); }
+    .dh-title { font-size: clamp(52px, 2.6vw, 74px); }
+    .dh-lead { font-size: clamp(16px, .9vw, 20px); }
+    .dh-btn, .dh-btn2 { font-size: clamp(14px, .75vw, 17px); padding: clamp(16px, 1vw, 20px) clamp(26px, 1.4vw, 34px); }
+    .dh-ov b { font-size: clamp(14px, .72vw, 17px); }
+    .dh-ov i { font-size: clamp(12px, .6vw, 14px); }
+    .dh-note { font-size: clamp(12px, .6vw, 14px); }
   }
   @media (min-width: 2560px) {
     .desk-hero-media img { height: 108%; margin-top: -4%; }
-    .desk-hero-copy { left: clamp(80px, 6vw, 190px); width: min(34vw, 700px); }
+    .desk-hero-copy { left: clamp(80px, 6vw, 190px); width: min(34vw, 820px); }
+    .dh-title { font-size: clamp(64px, 2.9vw, 96px); }
+    .dh-lead { font-size: clamp(18px, .8vw, 24px); }
   }
 
   @keyframes dh-zoom { from { opacity: 0; transform: scale(1.02); } }
