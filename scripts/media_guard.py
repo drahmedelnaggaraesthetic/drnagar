@@ -126,13 +126,20 @@ function isHidden(w, el) {
       }
       if (best >= 0 && best < 40) rec.fails.push('CORE_ZERO_HEIGHT ' + core[c][0] + ' @' + Math.round(best) + 'px');
     }
+    // a heading that is mid-reveal or behind a gate reads as 0px on the first look,
+    // so give it three more chances before calling it missing
     var h1s = d.querySelectorAll('h1'), h1vis = 0, h1sr = 0;
-    for (var j = 0; j < h1s.length; j++) {
-      if (isHidden(w, h1s[j])) continue;
-      var hr = h1s[j].getBoundingClientRect(), hs = w.getComputedStyle(h1s[j]);
-      if (hr.height >= 8) h1vis++;
-      else if (hr.width <= 2 && hr.height <= 2 && hs.position === 'absolute' &&
-               (hs.clip !== 'auto' || (hs.clipPath && hs.clipPath !== 'none'))) h1sr++;
+    for (var attempt = 0; attempt < 4; attempt++) {
+      h1vis = 0; h1sr = 0;
+      for (var j = 0; j < h1s.length; j++) {
+        if (isHidden(w, h1s[j])) continue;
+        var hr = h1s[j].getBoundingClientRect(), hs = w.getComputedStyle(h1s[j]);
+        if (hr.height >= 8) h1vis++;
+        else if (hr.width <= 2 && hr.height <= 2 && hs.position === 'absolute' &&
+                 (hs.clip !== 'auto' || (hs.clipPath && hs.clipPath !== 'none'))) h1sr++;
+      }
+      if (h1vis || h1sr) break;
+      await sleep(900);
     }
     if (!h1s.length) rec.fails.push('NO_H1');
     else if (!h1vis && !h1sr) rec.fails.push('H1_ZERO');

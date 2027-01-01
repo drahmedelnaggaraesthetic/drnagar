@@ -371,6 +371,34 @@ html,body{background-color:#0a0805}
   .dre-panel > .dre-kicker{color:#6E5228 !important}
   .dre-guides-head .dre-kicker{color:#d8b979 !important}
   .dre5-secnum{font-size:11px !important;color:#e2c48c !important}
+  /* /consultation/ hero: a portrait card, the whole frame, no crop (doctor approved
+     the card shape). The still and the clip are 540x960 / 720x1280; the stage keeps
+     its 792px height and the media sits in a 445px column (792 x 9/16) on the cream
+     ground, centred, with a hairline so it reads as a plate and not a sliver. */
+  .dre-route-consultation .drexn-stage{
+    position:relative !important;
+    background:#f4eddd !important;
+  }
+  .dre-route-consultation .drexn-stage > img,
+  .dre-route-consultation .drexn-stage > video{
+    inset:auto !important;
+    position:absolute !important;
+    top:50% !important;
+    left:50% !important;
+    right:auto !important;
+    bottom:auto !important;
+    transform:translate(-50%,-50%) !important;
+    width:445px !important;
+    height:792px !important;
+    max-width:none !important;
+    max-height:none !important;
+    object-fit:cover !important;
+    object-position:50% 50% !important;
+    border-radius:3px !important;
+    box-shadow:0 16px 38px rgba(46,38,23,.12) !important;
+    outline:1px solid rgba(110,82,40,.16) !important;
+    outline-offset:-1px !important;
+  }
   .dre-body-case-lead video,
   .dre-body-case-second video{object-fit:cover !important;object-position:50% 40% !important}
 }
