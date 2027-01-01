@@ -6,6 +6,7 @@
   if (window.__clinicFixes) return;
   window.__clinicFixes = 1;
 
+
   // Deployment settings. Change them here only; nothing is hardcoded in the app.
   window.DRE_INTAKE_URL = window.DRE_INTAKE_URL || 'https://clinic-intake.drahmedelnaggar90.workers.dev/intake';
   window.DRE_CLINIC_EMAIL = window.DRE_CLINIC_EMAIL || 'nagaraesthetic@gmail.com'; // confirmed by the doctor 15 Dec 2026
@@ -315,13 +316,14 @@
     if (!isStandalone() || document.querySelector('[data-cfx="foot"]')) { if (existing) existing.remove(); return; }
     var l = lang();
     var label = l === 'ar' ? 'احجز استشارة' : 'Book a consultation';
-    if (existing) { if (existing.textContent.indexOf(label) < 0) existing.innerHTML = ICON.cal + '<span>' + label + '</span>'; return; }
+    if (existing) { if (existing.textContent.indexOf(label) < 0) existing.innerHTML = ICON.cal + '<span>' + label + '</span>'; if (typeof cfxEnglishLinks === 'function') cfxEnglishLinks(); return; }
     var a = document.createElement('a');
     a.className = 'cfx-fab-book';
     a.setAttribute('data-cfx', 'fab-book');
     a.href = BOOK_HREF();
     a.innerHTML = ICON.cal + '<span>' + label + '</span>';
     document.body.appendChild(a);
+    if (typeof cfxEnglishLinks === 'function') cfxEnglishLinks();
   }
 
   // Item 8: the Arabic build prints some section eyebrows and pass labels in English.
