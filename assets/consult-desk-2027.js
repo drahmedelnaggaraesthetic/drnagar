@@ -57,9 +57,9 @@
   + 'box-shadow:0 0 0 3px rgba(201,162,39,.16)!important;outline:none!important}'
   + 'html.cfx-cons-desk .cfx-med .dre-grid.dre-grid-2{gap:20px 22px!important;margin-top:20px!important}'
   /* النوع: a segmented pair with equal targets instead of two ragged pills */
-  + 'html.cfx-cons-desk .cfx-med .dre-chips{display:grid!important;grid-template-columns:1fr 1fr;'
+  + 'html.cfx-cons-desk .cfx-med>section.cfx-a .dre-chips{display:grid!important;grid-template-columns:1fr 1fr;'
   + 'gap:12px;max-width:360px}'
-  + 'html.cfx-cons-desk .cfx-med .dre-chip{justify-content:center!important;min-height:48px!important;'
+  + 'html.cfx-cons-desk .cfx-med>section.cfx-a .dre-chip{justify-content:center!important;min-height:48px!important;'
   + 'border-radius:10px!important;padding:0 18px!important}'
   /* phone: the country code belongs to the field, not beside it */
   + 'html.cfx-cons-desk .cfx-med .cfx-phone{margin-top:20px}'
@@ -87,6 +87,19 @@
   }
 
 
+  /* Rail copy per wizard step. Every string is taken from that step's own text; the marker
+     is what we look for on the page, the fallback is the same sentence as it is written today. */
+  var RAIL = {
+    1: { quote: ['وتخطيط تشريحي دقيق', 'تقييم طبي مباشر عبر الفيديو، وتخطيط تشريحي دقيق لحالتك بسرّية تامة قبل اتخاذ القرار أو السفر إلى القاهرة.'],
+         notes: [['رقمك يوصل لفريق التنسيق', 'رقمك يوصل لفريق التنسيق فقط، ويُستخدم لتأكيد الموعد.'],
+                 ['يتواصل معك فريق التنسيق', 'يتواصل معك فريق التنسيق لتأكيد أسرع موعد فوري متاح']],
+         badge: ['تجربة مجانية', 'تجربة مجانية ١٥ دقيقة'] },
+    2: { quote: ['أستوديو حجب العينين', 'أستوديو حجب العينين للخصوصية الكاملة'],
+         notes: [['أداة اختيارية', 'أداة اختيارية لتجهيز صورتك بشريط خصوصية قبل إرسالها عبر واتساب'],
+                 ['المسافة القياسية', 'المسافة القياسية: قف عُد متر وثبّت هاتفك لعرض الوجه بالكامل']],
+         badge: ['إضاءة أمامية ناعمة', 'إضاءة أمامية ناعمة: وجهك مضاء بدون ظلال قاسية من الأعلى'] }
+  };
+
   function pageLine(marker, fallback) {
     var nodes = document.querySelectorAll('.dre-consultation *');
     for (var i = 0; i < nodes.length; i++) {
@@ -101,7 +114,7 @@
   /* The rail is built only from lines that already live on this page: the step names come from
      the wizard's own tabs, the quote and the two notes are the page's own privacy and contact
      copy. Nothing is invented, and a click on a step presses the page's own tab. */
-  function wrap(st) {
+  function wrap(st, cfg) {
     if (st.parentNode && st.parentNode.classList && st.parentNode.classList.contains('cfx-med-wrap')) {
       markStep();
       return;
@@ -135,16 +148,15 @@
     }
     var rule = document.createElement('div'); rule.className = 'cfx-rail-rule'; card.appendChild(rule);
     var q = document.createElement('p'); q.className = 'cfx-rail-quote';
-    q.textContent = pageLine('وتخطيط تشريحي دقيق', 'تقييم طبي مباشر عبر الفيديو، وتخطيط تشريحي دقيق لحالتك بسرّية تامة.');
+    q.textContent = pageLine(cfg.quote[0], cfg.quote[1]);
     card.appendChild(q);
-    var n1 = document.createElement('p'); n1.className = 'cfx-rail-note';
-    n1.textContent = pageLine('رقمك يوصل لفريق التنسيق', 'رقمك يوصل لفريق التنسيق فقط، ويُستخدم لتأكيد الموعد.');
-    card.appendChild(n1);
-    var n2 = document.createElement('p'); n2.className = 'cfx-rail-note';
-    n2.textContent = pageLine('يتواصل معك فريق التنسيق', 'يتواصل معك فريق التنسيق لتأكيد أسرع موعد فوري متاح');
-    card.appendChild(n2);
+    for (var n = 0; n < cfg.notes.length; n++) {
+      var pn = document.createElement('p'); pn.className = 'cfx-rail-note';
+      pn.textContent = pageLine(cfg.notes[n][0], cfg.notes[n][1]);
+      card.appendChild(pn);
+    }
     var badge = document.createElement('div'); badge.className = 'cfx-rail-badge';
-    badge.textContent = pageLine('تجربة مجانية', 'تجربة مجانية ١٥ دقيقة');
+    badge.textContent = pageLine(cfg.badge[0], cfg.badge[1]);
     card.appendChild(badge);
     aside.appendChild(card);
     var w = document.createElement('div');
@@ -169,24 +181,51 @@
     }
   }
 
+  function activeTab() {
+    var tabs = [].slice.call(document.querySelectorAll('.dre-tab'));
+    for (var i = 0; i < tabs.length; i++) {
+      var t = tabs[i];
+      if (t.getAttribute('aria-selected') === 'true' ||
+          /(^|\s)(on|active|is-active)(\s|$)/.test(t.className)) return i;
+    }
+    return -1;
+  }
+
+  function unwrapAll() {
+    var meds = document.querySelectorAll('.cfx-med');
+    for (var i = 0; i < meds.length; i++) {
+      var st = meds[i], w = st.parentNode;
+      st.classList.remove('cfx-med');
+      if (w && w.classList && w.classList.contains('cfx-med-wrap')) {
+        w.parentNode.insertBefore(st, w);
+        w.parentNode.removeChild(w);
+      }
+    }
+  }
+
   function tag() {
     var rtl = (document.documentElement.getAttribute('dir') === 'rtl');
     var on = rtl && routeIsConsultation();
     document.documentElement.classList.toggle('cfx-cons-desk', !!on);
-    if (!on) return;
+    if (!on) { unwrapAll(); return; }
+    var cur = activeTab();
+    var cfg = RAIL[cur];
+    if (!cfg) { unwrapAll(); return; }
+    if (document.querySelector('.cfx-med')) { markStep(); return; }
     var stacks = document.querySelectorAll('.dre-stack.dre-instrument');
     for (var i = 0; i < stacks.length; i++) {
       var st = stacks[i];
-      if (st.classList.contains('cfx-med')) continue;
+      if (st.getBoundingClientRect().height < 80) continue;
       var secs = st.querySelectorAll('section');
-      if (secs.length < 3) continue;
+      if (!secs.length) continue;
       var head = secs[0].querySelector('.dre-h3');
-      if (!head || head.textContent.indexOf('البيانات الشخصية') < 0) continue;
+      if (!head) continue;
       st.classList.add('cfx-med');
       secs[0].classList.add('cfx-a');
-      wrap(st);
+      wrap(st, cfg);
+      break;
     }
-    if (document.querySelector('.cfx-med')) markStep();
+    markStep();
   }
 
   function boot() { inject(); tag(); }
