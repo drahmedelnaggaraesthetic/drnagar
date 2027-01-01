@@ -1,0 +1,40 @@
+/* desk-home-2 — desktop fitting, second batch: the results cards, the FAQ column,
+   the footer grid, and the page's 1280 container with a 112px section rhythm.
+   Layout only, inside min-width:1024px: 393 and every width under 1024 keep their
+   exact layout. No colours, images, copy or typefaces are changed. */
+
+@media (min-width:1024px){
+
+  /* ---- the page container: 1280 wide with the section rhythm at 112px ---- */
+  .dre-root .dre7-sheet > *,
+  .dre-root .dre5-contact > *,
+  .dre-root .dre6-foot > *{max-width:1280px;margin-inline:auto}
+  .dre-root .dre7-sheet > section,
+  .dre-root .dre7-sheet > .dre5-reveal,
+  .dre-root .dre7-sheet > .bm-wrap{margin-top:112px}
+  .dre-root .dre7-sheet > :first-child{margin-top:0}
+  .dre-root .dre7-endolift{margin-top:0}
+
+  /* ---- results: two plates, sized to be read, centred as a pair ---- */
+  .dre-root .dre7-cases-grid{grid-template-columns:repeat(2,minmax(0,560px));justify-content:center;gap:34px}
+  .dre-root .dre7-cases-sec .dre7-sechead{max-width:720px}
+  .dre-root .dre7-cases-sec .dre7-sechead h2{font-size:46px;line-height:1.35}
+  .dre-root .dre7-cases-sec .dre7-sechead p{font-size:15.5px;max-width:620px}
+  .dre-root .dre7-caption{font-size:11.5px}
+
+  /* ---- FAQ: a reading column, not a full-width accordion ---- */
+  .dre-root .dre7-faqs{max-width:900px;margin-inline:auto;gap:14px}
+  .dre-root .dre7-faqs .dre-faq summary{font-size:16px;padding:20px 22px}
+  .dre-root .dre7-faqs .dre-faq{font-size:15px}
+  .dre-root .dre7-faq-sec .dre7-sechead{max-width:720px}
+  .dre-root .dre7-faq-sec .dre7-sechead h2{font-size:44px;line-height:1.35}
+
+  /* ---- footer: the booking column beside three link columns ---- */
+  .dre-root .dre6-foot .cfx-foot > div{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);column-gap:56px;row-gap:0;align-items:start}
+  .dre-root .dre6-foot .cfx-foot-title{grid-column:1;grid-row:1;margin:0 0 12px}
+  .dre-root .dre6-foot .cfx-book{grid-column:1;grid-row:2}
+  .dre-root .dre6-foot .cfx-foot-hours{grid-column:1;grid-row:3;margin-top:16px}
+  .dre-root .dre6-foot .cfx-foot-quick{grid-column:2;grid-row:1/span 3;grid-template-columns:repeat(3,minmax(0,1fr));align-self:center;margin:0}
+  .dre-root .dre6-foot .cfx-foot-quick > a:last-child{grid-column:auto}
+  .dre-root .dre6-foot .cfx-foot-quick > a{height:100%}
+}
