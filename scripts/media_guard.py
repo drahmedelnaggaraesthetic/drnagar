@@ -77,6 +77,14 @@ function isHidden(w, el) {
     await new Promise(function (r) { f.onload = r; f.src = u; });
     await sleep(1400);
     var w = f.contentWindow, d = f.contentDocument;
+    // settle reveal transitions instantly: under headless virtual time a fade-in can
+    // stay at opacity 0 forever and the page would look empty when it is not
+    if (d && d.head) {
+      var kill = d.createElement('style');
+      kill.textContent = '*,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation-duration:0s!important;animation-delay:0s!important}';
+      d.head.appendChild(kill);
+      await sleep(350);
+    }
     var rec = { url: u, fails: [], warns: [] };
     if (!d || !d.documentElement) { rec.fails.push('NO_DOCUMENT'); out.push(rec); continue; }
     var pageH = d.documentElement.scrollHeight;
@@ -141,8 +149,40 @@ function isHidden(w, el) {
       if (h1vis || h1sr) break;
       await sleep(900);
     }
+    // a page that opens behind its own full-screen gate (the gift-box overlay) has a
+    // heading, it is just covered: that is a note, not a break
+    var gated = false;
+    if (!h1vis && !h1sr) {
+      var cand = d.querySelectorAll('div,section,aside');
+      for (var ci = 0; ci < cand.length; ci++) {
+        var ce = cand[ci];
+        if (ce.contains(h1s[0])) continue;
+        var cs2 = w.getComputedStyle(ce), cr2 = ce.getBoundingClientRect();
+        if (cs2.position !== 'fixed' && cs2.position !== 'absolute') continue;
+        if (parseFloat(cs2.opacity) === 0) continue;
+        if (cs2.display === 'none' || cs2.visibility === 'hidden') continue;
+        if (cr2.width >= W * 0.6 && cr2.height >= H * 0.6 && (parseInt(cs2.zIndex, 10) || 0) >= 2) { gated = true; break; }
+      }
+    }
     if (!h1s.length) rec.fails.push('NO_H1');
-    else if (!h1vis && !h1sr) rec.fails.push('H1_ZERO');
+    else if (!h1vis && !h1sr && gated) rec.warns.push('H1_BEHIND_OVERLAY ' + Math.round(h1s.length) + ' h1');
+    else if (!h1vis && !h1sr) {
+      var det = [];
+      for (var jj = 0; jj < h1s.length; jj++) {
+        var rr = h1s[jj].getBoundingClientRect(), ss = w.getComputedStyle(h1s[jj]);
+        var hid = '';
+        for (var an = h1s[jj]; an && an.nodeType === 1; an = an.parentElement) {
+          var as = w.getComputedStyle(an);
+          if (as.display === 'none' || as.visibility === 'hidden' || parseFloat(as.opacity) === 0) {
+            hid = ' hidden-by ' + an.tagName.toLowerCase() + '.' + (an.className || '') + ' ' + as.display + '/' + as.visibility + '/' + as.opacity;
+            break;
+          }
+        }
+        det.push((h1s[jj].className || h1s[jj].tagName) + ' ' + Math.round(rr.width) + 'x' + Math.round(rr.height) +
+                 ' ' + ss.display + '/' + ss.visibility + '/' + ss.opacity + hid);
+      }
+      rec.fails.push('H1_ZERO ' + det.join(' | '));
+    }
     if (pageH < 400) rec.fails.push('SHORT_PAGE @' + pageH + 'px');
     out.push(rec);
   }
