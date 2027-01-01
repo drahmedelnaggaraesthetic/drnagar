@@ -1226,4 +1226,42 @@
   }, { passive: false });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
+
+  /* The English app renders its own document, so a script tag in the static HTML is
+     dropped on route pages. This sweep lives here because this file survives: on an
+     English page every link that has an English route points at it. */
+  function cfxEnglishLinks() {
+    if (lang() !== 'en') return;
+    var ROUTES = ['compass','body','library','face','facelift','rhino','assessment',
+                  'consultation','travel','recovery','card','christmas','symbols','samar'];
+    var links = document.querySelectorAll('a[href^="/"]');
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i], h = a.getAttribute('href');
+      if (!h || h.indexOf('/en') === 0) continue;
+      if (a.getAttribute('hreflang') === 'ar') continue;
+      if (a.classList && (a.classList.contains('dre-chip') || a.classList.contains('switch') || a.classList.contains('lg'))) continue;
+      if ((a.textContent || '').trim() === 'العربية') continue;
+      var route = null, q = '';
+      var m = h.match(/^\/#\/([a-z-]+)(.*)$/) || h.match(/^\/([a-z-]+)(\/|\?.*)?$/);
+      if (m) { route = m[1]; q = (m[2] || ''); }
+      if (!route || ROUTES.indexOf(route) < 0) continue;
+      if (q.charAt(0) !== '?') q = '';
+      a.setAttribute('href', '/en/' + route + '/' + q);
+    }
+  }
+  cfxEnglishLinks();
+  setTimeout(cfxEnglishLinks, 600);
+  setTimeout(cfxEnglishLinks, 2000);
+  try {
+    var cfxQueued = false;
+    new MutationObserver(function () {
+      if (cfxQueued) return;
+      cfxQueued = true;
+      (window.requestAnimationFrame || function (f) { setTimeout(f, 16); })(function () {
+        cfxQueued = false; cfxEnglishLinks();
+      });
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) {}
+  setInterval(cfxEnglishLinks, 2000);
+
 })();
