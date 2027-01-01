@@ -42,10 +42,10 @@ const KB=[{
 },
 {
  id:'vaser',
- chip:{ar:'نحت القوام بالفيزر',en:'⁨4D VASER⁩ Contouring'},
+ chip:{ar:'نحت القوام بالفيزر',en:'4D VASER Contouring'},
  kws:['فيزر','نحت','شفط','تنسيق القوام','نحت القوام','دهون','بطن واجناب','vaser','lipo','liposuction','contouring','fat'],
- ar:'نحت القوام عندنا بيتم بالفيزر رباعي الأبعاد (⁨4D VASER⁩): تقنية بتستهدف الدهون بدقة وبيتحافظ على الأنسجة، عشان النتيجة تبان طبيعية ومفصّلة.\n• **التحاليل المطلوبة:** صورة دم كاملة، سيولة (PT, PTT, INR)، وظائف كبد وكلى، سكر صائم وتراكمي، وتحليل فيروسات أساسي.\n• **للجايين من بره:** مشد طبي بسحاب أمامي لسهولة المطار، ٢.٥-٣ لتر مية يوميًا، ومشي كل ساعة في الطيارة.\nالتفاصيل الكاملة خطوة بخطوة في [دليل نحت القوام بالفيزر](https://drelnajar.online/library/topics/t-vaser/) على موقعنا.',
- en:'Body contouring here uses ⁨4D VASER⁩: selective fat targeting that preserves tissue for natural, defined results.\n• **Required labs:** CBC, coagulation (PT, PTT, INR), liver/kidney function, fasting + HbA1c glucose, basic viral screen.\n• **For travelers:** front-zip medical garment for the airport, 2.5-3L water daily, and an aisle walk every hour.\nFull step-by-step detail in our [⁨4D VASER⁩ guide](https://drelnajar.online/library/topics/t-vaser/).'
+ ar:'نحت القوام عندنا بيتم بالفيزر رباعي الأبعاد (4D VASER): تقنية بتستهدف الدهون بدقة وبيتحافظ على الأنسجة، عشان النتيجة تبان طبيعية ومفصّلة.\n• **التحاليل المطلوبة:** صورة دم كاملة، سيولة (PT, PTT, INR)، وظائف كبد وكلى، سكر صائم وتراكمي، وتحليل فيروسات أساسي.\n• **للجايين من بره:** مشد طبي بسحاب أمامي لسهولة المطار، ٢.٥-٣ لتر مية يوميًا، ومشي كل ساعة في الطيارة.\nالتفاصيل الكاملة خطوة بخطوة في [دليل نحت القوام بالفيزر](https://drelnajar.online/library/topics/t-vaser/) على موقعنا.',
+ en:'Body contouring here uses 4D VASER: selective fat targeting that preserves tissue for natural, defined results.\n• **Required labs:** CBC, coagulation (PT, PTT, INR), liver/kidney function, fasting + HbA1c glucose, basic viral screen.\n• **For travelers:** front-zip medical garment for the airport, 2.5-3L water daily, and an aisle walk every hour.\nFull step-by-step detail in our [4D VASER guide](https://drelnajar.online/library/topics/t-vaser/).'
 },
 {
  id:'tummy',

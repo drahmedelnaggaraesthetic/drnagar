@@ -66,7 +66,7 @@
   // so the patient never lands on an unselected card. Keys are the SPA routes.
   var PROC = {
     '/face': { id: 'facelift', ar: 'شد الوجه والرقبة', en: 'Face and neck lift' },
-    '/body': { id: 'vaser', ar: 'نحت القوام بالفيزر', en: '⁨4D VASER⁩ body contouring' },
+    '/body': { id: 'vaser', ar: 'نحت القوام بالفيزر', en: '4D VASER body contouring' },
     '/rhino': { id: 'rhino', ar: 'تجميل الأنف', en: 'Rhinoplasty' },
     '/facelift': { id: 'facelift', ar: 'شد الوجه والرقبة', en: 'Face and neck lift' }
   };
@@ -556,7 +556,7 @@
     ['a-rhinoplasty', 'تجميل الأنف', 'Rhinoplasty'],
     ['a-blepharoplasty', 'شد الجفون', 'Eyelid surgery'],
     ['a-smas', 'شد الوجه والرقبة', 'Face and neck lift'],
-    ['a-vaser4d', 'نحت القوام بالفيزر', '⁨4D VASER⁩ contouring'],
+    ['a-vaser4d', 'نحت القوام بالفيزر', '4D VASER contouring'],
     ['b-full_abdominoplasty', 'شد البطن الكلي', 'Full abdominoplasty'],
     ['b-mommy_makeover', 'باقة ما بعد الولادة', 'Mommy makeover'],
     ['a-botox', 'البوتوكس', 'Botox'],

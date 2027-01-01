@@ -7,7 +7,7 @@
 
   // The site's own procedure list (assessment page) and its three branches.
   var PROCEDURES = [
-    ['vaser4d', 'نحت القوام الديناميكي بالفيزر رباعي الأبعاد', 'Dynamic ⁨4D VASER⁩ Body Contouring'],
+    ['vaser4d', 'نحت القوام الديناميكي بالفيزر رباعي الأبعاد', 'Dynamic 4D VASER Body Contouring'],
     ['lipoabdominoplasty', 'شد البطن الكلي مع إصلاح العضلات ونحت الخصر', 'Full Abdominoplasty with Muscle Repair and Waist Sculpting'],
     ['mini_tummy', 'شد البطن المصغّر مع نحت الخصر بالفيزر', 'Mini abdominoplasty with VASER waist sculpting'],
     ['fat_grafting', 'نحت القوام مع حقن الدهون الذاتية الآمن المغلق', 'Body Contouring with Closed-Loop Autologous Fat Transfer'],
