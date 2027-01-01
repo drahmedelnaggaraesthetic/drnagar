@@ -1,0 +1,10 @@
+{
+  "fcp_ms": 900,
+  "lcp_ms": 1100,
+  "jank_ms": 2200,
+  "jank_n": 22,
+  "js_kb": 1800,
+  "css_kb": 460,
+  "req_n": 120,
+  "transfer_kb": 6000
+}

@@ -59,6 +59,9 @@ body{background:#04060a;font-family:KufiLight,sans-serif;color:var(--ivory);over
 .times span.closed{color:#5d5138;text-decoration:line-through;text-decoration-thickness:1px;cursor:default;pointer-events:none;font-size:16px;padding-top:7px}
 .summary{position:absolute;left:14px;right:14px;bottom:118px;text-align:center;font-size:15.5px;color:#e9dcbc;line-height:1.8}
 .summary em{font-style:normal;color:var(--gold)}
+.summary .br{display:block;margin-top:5px;color:#d8c49a;letter-spacing:.2px}
+/* the separator stays visible so the wording reads exactly as before */
+.summary .sep{color:#8d7d5e}
 .confirm{position:absolute;left:0;right:0;bottom:70px;text-align:center}
 .confirm a{color:var(--ivory);text-decoration:none;font-size:17px;border-bottom:1px solid var(--gold);padding-bottom:5px}
 .back{position:absolute;right:26px;bottom:20px;font-size:12.5px;color:#b7a37c;border-bottom:1px solid rgba(216,189,138,.4);padding-bottom:3px;cursor:pointer;z-index:40}
@@ -83,3 +86,24 @@ html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;touch-
 .back,#backBtn,.foot .go{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:#f7f0e1!important;display:inline-flex!important;align-items:center;gap:10px;font-size:16.5px;line-height:1;padding:14px 4px;min-height:50px;cursor:pointer;white-space:nowrap;text-shadow:0 1px 10px rgba(0,0,0,.9)}
 .back:before,#backBtn:before{content:none!important}
 .bk-arrow{flex:none;color:#dcbf8d;filter:drop-shadow(0 1px 6px rgba(0,0,0,.8))}
+
+/* The time strip used to wrap onto two and three rows and landed on top of the date
+   line, the branch line and the WhatsApp button. It is one row now, scrolled sideways. */
+.times{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:2px;
+  gap:0 10px!important;left:12px!important;right:12px!important}
+.times::-webkit-scrollbar{display:none}
+.times span{flex:0 0 auto;padding:10px 8px 14px!important}
+.times.compact{gap:0 6px!important}
+/* the strip reads as a rail, not a cut-off row: soft edges + snapping */
+.times{scroll-snap-type:x proximity;padding-inline:40px!important;gap:0 12px!important;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 44px,#000 calc(100% - 44px),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 44px,#000 calc(100% - 44px),transparent 100%)}
+.times span{scroll-snap-align:center;min-width:52px;text-align:center}
+/* the selected hour reads as a gold rule, not a floating dot */
+.times span.sel:after{content:"";position:absolute;left:50%;bottom:3px;width:26px;height:2px;margin-left:-13px;
+  border-radius:2px;background:var(--gold);box-shadow:0 0 10px rgba(212,175,109,.55)}
+/* short screens: give the date line below the strip its own space */
+@media (max-height:680px){.times{top:446px!important}.times span{padding:8px 8px 12px!important}}
+/* the date line is two rows now (date + branch), so the strip sits higher on short screens */
+@media (max-height:680px){.times{top:424px!important}.times span{padding:6px 6px 10px!important;font-size:17px!important}}
