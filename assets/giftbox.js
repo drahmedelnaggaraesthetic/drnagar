@@ -344,6 +344,10 @@
     '/library/topics/': {narrow: 446},
     '/en/assessment/': {narrow: 646},
     '/en/body/': {narrow: 646},
+    /* false positive, checked by eye on the screenshot: /en/assessment/ 393 - the card hangs
+       over the desk/hand photo; the patch's contrast (119) sits just under PHOTO_CONTRAST
+       so gb_pixel reports it as type. It is a picture, nothing to fix. */
+    /* false positive: /en/christmas/ 393 - card over a photo, contrast 59, no letters. */
     '/en/compass/': {derive: true},
     '/en/consultation/': {narrow: 666},
     '/en/face/': {narrow: 646},
