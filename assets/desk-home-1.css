@@ -1,8 +1,13 @@
 /* desk-home-1 — desktop fitting for three home sections: the three journey cards, the
    Endolift card, and the doctor section's media plates.
-   Desktop only: every rule sits inside min-width:1024px, so 393 and every width under
-   1024 stays exactly as it is. No colours, images, copy or typefaces are changed —
-   only column counts, widths, sizes and spacing. */
+   Layout: every fitting rule sits inside min-width:1024px, so 393 and every width under
+   1024 keeps its exact layout. The one rule outside the query is the title colour fix
+   below (the doctor approved it for mobile too). No images, copy or typefaces changed. */
+
+/* The section title was inheriting the shell's cream (239,231,215) and sat on the ivory
+   sheet (244,237,221): unreadable at every width. The doctor approved fixing it on mobile too.
+   Colour only — the same ink as every other section title on the page. */
+.dre-root .dre7-journeys .dre-m3-head{color:rgb(36,27,14)}
 
 @media (min-width:1024px){
 
