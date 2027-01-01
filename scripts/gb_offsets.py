@@ -84,41 +84,53 @@ def main():
     ap.add_argument('--routes', default='')
     ap.add_argument('--out', default='/tmp/gb-offsets.json')
     ap.add_argument('--wait', type=float, default=4.0)
+    ap.add_argument('--fresh', action='store_true',
+                    help='one browser session per page (required for trustworthy numbers)')
+    ap.add_argument('--heights', default='900')
     a = ap.parse_args()
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import media_guard
     routes = [r for r in (a.routes.split(',') if a.routes else media_guard.discover_routes('.')) if r]
     out = {}
+    heights = [int(h) for h in a.heights.split(',')]
     for w in [int(x) for x in a.widths.split(',')]:
-        port = 9500 + (w % 100)
-        prof = f'/tmp/gb-offsets-{w}'
-        subprocess.run(['rm', '-rf', prof])
-        proc = subprocess.Popen([CHROME, '--headless=new', '--no-sandbox', '--disable-gpu',
-                                 '--hide-scrollbars', f'--remote-debugging-port={port}',
-                                 f'--user-data-dir={prof}', 'about:blank'],
-                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        try:
-            ws, send, ev = cdp_measure(port)
-            send('Emulation.setDeviceMetricsOverride',
-                 {'width': w, 'height': 900, 'deviceScaleFactor': 1, 'mobile': w < 800})
+        for h in heights:
+            key = str(w) if len(heights) == 1 else f'{w}x{h}'
+            port = 9500 + (w % 100)
+            if not a.fresh:
+                port = 9500 + (w % 100)
             for r in routes:
-                send('Page.navigate', {'url': a.base + r})
-                for _ in range(120):
-                    if ev('document.readyState') == 'complete':
-                        break
-                    time.sleep(0.1)
-                time.sleep(a.wait)
-                res = ev(JS) or {}
-                out.setdefault(r, {})[str(w)] = res
-                print(r, w, json.dumps(res, ensure_ascii=False), flush=True)
-            ws.close()
-        finally:
-            proc.terminate()
-            try:
-                proc.wait(timeout=10)
-            except Exception:
-                proc.kill()
-            subprocess.run(['rm', '-rf', prof], capture_output=True)
+                if a.fresh:
+                    port += 1
+                    if port > 9700:
+                        port = 9500
+                prof = f'/tmp/gb-offsets-{port}'
+                subprocess.run(['rm', '-rf', prof])
+                proc = subprocess.Popen([CHROME, '--headless=new', '--no-sandbox', '--disable-gpu',
+                                         '--hide-scrollbars', f'--remote-debugging-port={port}',
+                                         f'--user-data-dir={prof}', 'about:blank'],
+                                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                try:
+                    ws, send, ev = cdp_measure(port)
+                    send('Emulation.setDeviceMetricsOverride',
+                         {'width': w, 'height': h, 'deviceScaleFactor': 1, 'mobile': w < 800})
+                    send('Page.navigate', {'url': a.base + r})
+                    for _ in range(120):
+                        if ev('document.readyState') == 'complete':
+                            break
+                        time.sleep(0.1)
+                    time.sleep(a.wait)
+                    res = ev(JS) or {}
+                    out.setdefault(r, {})[key] = res
+                    print(r, key, json.dumps(res, ensure_ascii=False), flush=True)
+                    ws.close()
+                finally:
+                    proc.terminate()
+                    try:
+                        proc.wait(timeout=10)
+                    except Exception:
+                        proc.kill()
+                    subprocess.run(['rm', '-rf', prof], capture_output=True)
     json.dump(out, open(a.out, 'w'), ensure_ascii=False, indent=1)
     print('written', a.out)
 

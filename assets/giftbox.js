@@ -331,4 +331,44 @@
   }
   setInterval(keepAttached, 700);
   setTimeout(function () { wrap.classList.remove('gb-pre'); wrap.classList.add('gb-in'); }, 1200);
+
+  /* Measured once with scripts/gb_offsets.py (one fresh browser session per page, 4s after
+     load): on these pages the card hangs over text at the viewport edge, so its thread starts
+     below that text block instead of at a share of the viewport height. Fixed pixels, so the
+     answer does not depend on the screen height. Pages not listed are untouched. */
+  var GB_THREAD = {
+    '/library/': {wide: 479},
+    '/face/': {wide: 459},
+    '/compass/': {narrow: 359},
+    '/en/assessment/': {narrow: 646},
+    '/en/body/': {narrow: 646},
+    '/en/compass/': {narrow: 645},
+    '/en/consultation/': {narrow: 646},
+    '/en/face/': {narrow: 646},
+    '/en/facelift/': {narrow: 645},
+    '/en/recovery/': {narrow: 646}
+  };
+  (function () {
+    /* the SPA router rewrites location.pathname, so identify the page by its canonical URL */
+    var path = location.pathname;
+    var can = document.querySelector('link[rel="canonical"]');
+    if (can && can.href) { try { path = new URL(can.href).pathname; } catch (e) {} }
+    if (path.charAt(path.length - 1) !== '/') path += '/';
+    var rec = GB_THREAD[path];
+    if (!rec) return;
+    var bucket = document.documentElement.clientWidth < 800 ? 'narrow' : 'wide';
+    var px = rec[bucket];
+    if (!px) return;
+    function apply() {
+      var th = wrap.querySelector('.gb-thread'), pin = wrap.querySelector('.gb-pin'),
+          sw = wrap.querySelector('.gb-swing');
+      if (!th || !pin || !sw) return;
+      th.style.setProperty('height', px + 'px', 'important');
+      pin.style.setProperty('top', px + 'px', 'important');
+      sw.style.setProperty('top', px + 'px', 'important');
+      wrap.setAttribute('data-gb-thread', String(px));
+    }
+    apply();
+    addEventListener('load', apply);
+  })();
 })();
