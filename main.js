@@ -19708,6 +19708,11 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     const localStr = conv ? `${formatHour12(conv.hour, lang)} ${ar2 ? tz.shortAr : tz.shortEn}` : "";
     const cairoStr = cairoHour != null ? `${formatHour12(cairoHour, lang)} ${ar2 ? "\u0628\u062A\u0648\u0642\u064A\u062A \u0627\u0644\u0642\u0627\u0647\u0631\u0629" : "Cairo Time"}` : "";
     const dateStr = formatDateLong(dateObj, lang);
+    /* The slot line shows the visitor's zone and Cairo. When both resolve to the same
+       hour and label (a visitor in Cairo), print it once instead of twice. */
+    const slotSame = !!localStr && localStr === cairoStr;
+    const slotLine = slotSame ? cairoStr : `${localStr} \xB7 ${cairoStr}`;
+    const slotLineLong = slotSame ? cairoStr : `${localStr} (${cairoStr})`;
     const ptDisplay = fullName.trim() || (ar2 ? "\u0636\u064A\u0641 \u0627\u0644\u0627\u0633\u062A\u0634\u0627\u0631\u0629 \u0627\u0644\u062E\u0627\u0635\u0629" : "Private Consultation Guest");
     const cityDisplay = city.trim() || (ar2 ? tz.ar : tz.en);
     const procNames = procs.map((id2) => {
@@ -19729,7 +19734,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       `\u0631\u0642\u0645 \u0627\u0644\u062D\u062C\u0632 \u0627\u0644\u0645\u0631\u062C\u0639\u064A: ${ref}`,
       `\u2022 \u0646\u0648\u0639 \u0627\u0644\u0627\u0633\u062A\u0634\u0627\u0631\u0629: ${track.arT} (${track.durAr})`,
       `\u2022 \u0645\u0646\u0635\u0629 \u0627\u0644\u0641\u064A\u062F\u064A\u0648: ${plat.nameAr}`,
-      `\u2022 \u0627\u0644\u0645\u0648\u0639\u062F \u0627\u0644\u0645\u0642\u062A\u0631\u062D: ${flexible ? "\u0623\u0642\u0631\u0628 \u0645\u0648\u0639\u062F \u0645\u0631\u0646 \u0645\u062A\u0627\u062D" : `${dateStr} | ${localStr} (${cairoStr})`}`,
+      `\u2022 \u0627\u0644\u0645\u0648\u0639\u062F \u0627\u0644\u0645\u0642\u062A\u0631\u062D: ${flexible ? "\u0623\u0642\u0631\u0628 \u0645\u0648\u0639\u062F \u0645\u0631\u0646 \u0645\u062A\u0627\u062D" : `${dateStr} | ${slotLineLong}`}`,
       `\u2022 \u0627\u0644\u0627\u0633\u0645 \u0648\u0627\u0644\u0625\u0642\u0627\u0645\u0629: ${ptDisplay}\u060C ${cityDisplay}`,
       gender || ageNum || bmi ? `\u2022 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u062D\u064A\u0648\u064A\u0629: ${[gender ? gender === "female" ? "\u0623\u0646\u062B\u0649" : "\u0630\u0643\u0631" : null, ageNum ? `${toAr(ageNum)} \u0633\u0646\u0629` : null, h2 ? `\u0627\u0644\u0637\u0648\u0644 ${toAr(h2)} \u0633\u0645` : null, w2 ? `\u0627\u0644\u0648\u0632\u0646 ${toAr(w2)} \u0643\u062C\u0645` : null, bmi ? `BMI ${toAr(bmi.val)}` : null].filter(Boolean).join(" | ")}` : null,
       procNames.length ? `\u2022 \u0627\u0644\u0625\u062C\u0631\u0627\u0621\u0627\u062A \u0627\u0644\u0645\u0633\u062A\u0647\u062F\u0641\u0629: ${procNames.join("\u060C ")}` : null,
@@ -19744,7 +19749,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
       `Booking Reference: ${ref}`,
       `\u2022 Track: ${track.enT} (${track.durEn})`,
       `\u2022 Platform: ${plat.nameEn}`,
-      `\u2022 Preferred Slot: ${flexible ? "Flexible / Earliest Priority Slot" : `${dateStr} | ${localStr} (${cairoStr})`}`,
+      `\u2022 Preferred Slot: ${flexible ? "Flexible / Earliest Priority Slot" : `${dateStr} | ${slotLineLong}`}`,
       `\u2022 Guest & Residence: ${ptDisplay}\u060C ${cityDisplay}`,
       gender || ageNum || bmi ? `\u2022 Profile: ${[gender, ageNum ? `${ageNum} yrs` : null, h2 ? `${h2} cm` : null, w2 ? `${w2} kg` : null, bmi ? `BMI ${bmi.val}` : null].filter(Boolean).join(" | ")}` : null,
       procNames.length ? `\u2022 Target Focus: ${procNames.join(", ")}` : null,
@@ -20078,11 +20083,7 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
               ref
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { style: { fontSize: 20, fontWeight: 700, marginTop: 6 }, children: flexible ? ar2 ? "\u0645\u0648\u0639\u062F \u0645\u0631\u0646\u060C \u0623\u0642\u0631\u0628 \u0641\u0631\u0635\u0629 \u0645\u062A\u0627\u062D\u0629" : "Flexible\u060C Earliest Priority Slot" : dateStr }),
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { style: { color: "#c8cdd6", fontSize: 13, marginTop: 4 }, children: flexible ? ar2 ? `\u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u0632\u0645\u0646\u064A\u0629: ${tz.ar}` : `Timezone: ${tz.en}` : /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { children: [
-              localStr,
-              " \xB7 ",
-              cairoStr
-            ] }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("div", { style: { color: "#c8cdd6", fontSize: 13, marginTop: 4 }, children: flexible ? ar2 ? `\u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u0632\u0645\u0646\u064A\u0629: ${tz.ar}` : `Timezone: ${tz.en}` : /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { children: slotLine }) }),
             /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { style: { marginTop: 8, display: "flex", gap: 8, flexWrap: "wrap" }, children: [
               /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "dre-badge dre-badge-dark", children: ar2 ? plat.nameAr : plat.nameEn }),
               /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { className: "dre-badge dre-badge-dark", children: ar2 ? track.durAr : track.durEn })
