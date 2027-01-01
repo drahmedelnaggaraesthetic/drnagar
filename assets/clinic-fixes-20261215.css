@@ -355,3 +355,22 @@ html,body{background-color:#0a0805}
     width: 13px; height: 44px; background: transparent;
   }
 }
+
+/* ── 2027-01-01 · desktop legibility + media fit (doctor: «ظبطهم») ────────────
+   01/02/03 numerals: the journey cards painted cream-on-cream (1.05:1, invisible)
+   and the portal numbers 10px gold on cream (2.4:1). Eyebrow lines sat at 12.5px
+   and 4.4:1 on cream / 4.1:1 on the dark guides band. Portrait stills and clips
+   were letterboxed into landscape boxes (object-fit:contain), so a 540x960 still
+   painted a 446px sliver in a 1440px band.
+   Desktop only: every rule below is inside min-width:1024px so the phone is untouched. */
+@media (min-width:1024px){
+  #journeys .dre-m3-card .prev-num{color:#6E5228 !important;font-size:19px !important}
+  .bm-portals .bm-portal .num{color:#6E5228 !important;font-size:12.5px !important}
+  .dre-kicker{font-size:13px !important;letter-spacing:.08em !important}
+  .dre-route > .dre-kicker,
+  .dre-panel > .dre-kicker{color:#6E5228 !important}
+  .dre-guides-head .dre-kicker{color:#d8b979 !important}
+  .dre5-secnum{font-size:11px !important;color:#e2c48c !important}
+  .dre-body-case-lead video,
+  .dre-body-case-second video{object-fit:cover !important;object-position:50% 40% !important}
+}
