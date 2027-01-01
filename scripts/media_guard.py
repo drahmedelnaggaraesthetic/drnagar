@@ -360,7 +360,11 @@ def main():
     a = ap.parse_args()
     if not a.root and not a.base:
         ap.error('pass --root DIR or --base URL')
-    routes = [r if r.startswith('/') else '/' + r for r in a.routes.split(',')] if a.routes else discover_routes(a.root)
+    if a.routes:
+        routes = [r if r.startswith('/') else '/' + r for r in a.routes.split(',')]
+    else:
+        repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        routes = discover_routes(a.root or repo)
     widths = [int(x) for x in a.widths.split(',')]
     data = run(a.base, a.root, routes, widths)
     fails = warns = 0
