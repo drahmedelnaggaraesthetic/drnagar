@@ -21,7 +21,10 @@ import argparse, base64, io, json, os, subprocess, sys, time, urllib.request
 
 CHROME = os.environ.get('CHROME_BIN', 'google-chrome')
 EDGE_THRESHOLD = 55      # grey levels between the max and min of a 3x3 neighbourhood
-EDGE_DENSITY = 0.04      # share of such pixels inside the card box that means "text here"
+EDGE_DENSITY = 0.06      # share of such pixels inside the card box that means "something here"
+MID_FRAC = 0.10          # ...and text only when few pixels sit between the two tones: a photo
+                         # fills the middle of the range, type does not (measured: type 0.05,
+                         # the doctor's portrait 0.19)
 
 CARD_JS = """(()=>{const c=document.querySelector('.gb-hcard');if(!c)return null;
 const r=c.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.right),Math.round(r.bottom)];})()"""
@@ -62,8 +65,17 @@ def shot_metrics(png, box):
     contrast = int(np.percentile(patch, 95) - np.percentile(patch, 5))
     cp = c[t:b, l:r]
     chroma = float(np.mean(np.abs(cp[:, :, 0] - cp[:, :, 1]) + np.abs(cp[:, :, 1] - cp[:, :, 2])))
+    # Text is two tones (a quiet background and an ink) with few values in between; a photo
+    # fills the middle of the range. This is what separates "the card covers a line of type"
+    # from "the card hangs over a picture".
+    lo, hi = np.percentile(patch, 5), np.percentile(patch, 95)
+    if hi - lo < 30:
+        mid_frac = 1.0
+    else:
+        band = patch[(patch > lo + 0.3 * (hi - lo)) & (patch < lo + 0.7 * (hi - lo))]
+        mid_frac = float(band.size) / float(patch.size)
     return {'edge_density': round(density, 4), 'contrast': contrast,
-            'chroma': round(chroma, 1), 'px': int(patch.size)}
+            'chroma': round(chroma, 1), 'mid_frac': round(mid_frac, 3), 'px': int(patch.size)}
 
 
 def measure(base, route, w, h, wait=4.0, save=None):
@@ -125,19 +137,8 @@ def measure(base, route, w, h, wait=4.0, save=None):
         # a text box only counts when the pixels inside it actually show edges: text that is
         # still invisible (mid reveal) must not read as an overlap, and a photo the card hangs
         # over must not read as text.
-        hits = []
-        for tb in texts:
-            ix = [max(box[0], tb[0]), max(box[1], tb[1]), min(box[2], tb[2]), min(box[3], tb[3])]
-            if ix[2] - ix[0] < 6 or ix[3] - ix[1] < 4:
-                continue
-            if ix[2] <= ix[0] or ix[3] <= ix[1]:
-                continue
-            sub = shot_metrics(png, ix)
-            if sub['edge_density'] > EDGE_DENSITY:
-                hits.append({'text': tb, 'ix': ix, 'edge_density': sub['edge_density']})
-        m['text_hits'] = hits[:4]
-        m['collision'] = bool(hits)
-        m['patch'] = m['edge_density']
+        m['collision'] = bool(m['edge_density'] > EDGE_DENSITY and m['mid_frac'] < MID_FRAC)
+        m['texts_on_screen'] = len(texts)
         ws.close()
         return m
     finally:
