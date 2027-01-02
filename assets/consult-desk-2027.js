@@ -12,11 +12,17 @@
   var CSS = ''
   + 'html.cfx-cons-desk .cfx-med-rail{display:none}'
   + 'html.cfx-cons-desk .cfx-med-wrap{display:block}'
+  /* The dark instrument panel inherits the ivory theme's ink (#2e2617), so the booking number in the
+     branches panel printed at 1.07:1 on #202226 — invisible in both languages and at both widths.
+     Inside the dark instrument the soft panel takes the site's own gold ink instead (10.4:1). */
+  + '.dre-instrument .dre-panel-soft{--ds-ink:#e3cf9f}'
   + '@media (min-width:1024px){'
-  /* two columns: the form keeps its measure, the rail carries the page's own words */
+  /* Two columns: the reading column keeps its measure, the rail carries the page's own words.
+     The direction is NOT forced: it follows the page (rtl on /consultation/, ltr on /en/). Forcing
+     rtl here mirrored the whole English desk — reading column on the right, rail on the left —
+     and made every card inside it lay out right-to-left on an LTR page. */
   + 'html.cfx-cons-desk .cfx-med-wrap{display:grid;grid-template-columns:minmax(0,860px) 380px;'
-  + 'gap:46px;align-items:start;max-width:1330px;margin-left:auto!important;margin-right:auto!important;'
-  + 'direction:rtl}'
+  + 'gap:46px;align-items:start;max-width:1330px;margin-left:auto!important;margin-right:auto!important}'
   /* The rail column is a full-height panel: the surface runs the whole section, and the card
      sticks inside it. No short card with dead space under it. */
   + 'html.cfx-cons-desk .cfx-med-rail{display:block;position:relative;align-self:stretch}'
@@ -101,6 +107,37 @@
   + 'html.cfx-cons-desk .cfx-faq .dre-faq summary:after{width:32px!important;height:32px!important;font-size:17px!important}'
   + 'html.cfx-cons-desk .cfx-faq .dre-faq-body,html.cfx-cons-desk .cfx-faq .dre-faq>div:not(.dre-faq-body)'
   + '{font-size:15px!important;line-height:1.95;margin:0 20px!important;padding:17px 0 19px!important}'
+  /* section 12 — «فروع العيادة في القاهرة». The card was a bare bordered box: a name, an address and
+     up to 70px of nothing underneath, with no cue that tapping it opens a map. It now uses the site's
+     OWN branch-card anatomy — the same three parts the «ثلاث عيادات، ومعيار واحد» section on the home
+     page already uses (seal beside the name, address, then a directions line with the ↗ at the card's
+     foot, `.dre-branch-mark` / `.dre7-branch-addr` / `.dre7-textlink`), sized for the 860 column so
+     the card's own content fills its height instead of ending in a void.
+     Reference for the shape: the site's own home branch cards, and Aesop / Apple store cards
+     (name, address, directions cue pinned to the card foot). */
+  + 'html.cfx-cons-desk .cfx-branches .dre-branch{display:grid!important;grid-template-columns:30px minmax(0,1fr);'
+  + 'grid-template-rows:auto 1fr auto auto;column-gap:11px;row-gap:0;align-items:start;'
+  + 'padding:18px 20px 12px!important;border-radius:18px!important;'
+  + 'border:1px solid rgba(201,162,39,.26)!important;'
+  + 'background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.014))!important;'
+  + 'transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease}'
+  + 'html.cfx-cons-desk .cfx-branches .dre-branch:hover{border-color:rgba(201,162,39,.62)!important;'
+  + 'box-shadow:0 20px 38px -24px #000c;transform:translateY(-2px)}'
+  + 'html.cfx-cons-desk .cfx-branches .dre-branch:before{content:"";grid-area:1/1;align-self:center;'
+  + 'width:30px;height:30px;border-radius:50%;'
+  + 'background:radial-gradient(circle at 50% 50%,#1d1a15 0 7px,rgba(29,26,21,0) 7.6px),'
+  + 'radial-gradient(circle at 34% 30%,#ecd6a2,#b3904f 78%);'
+  + 'box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 6px 14px -8px #000}'
+  + 'html.cfx-cons-desk .cfx-branches .dre-branch-name{grid-area:1/2;font-size:18.5px!important;'
+  + 'line-height:1.45!important;font-weight:600!important;text-wrap:balance;color:#efe7d7!important}'
+  + 'html.cfx-cons-desk .cfx-branches .dre-branch .dre-small{grid-area:3/1/4/3;margin:0!important;'
+  + 'font-size:14px!important;line-height:1.75!important;color:#b3a892!important;opacity:1!important}'
+  /* the directions line: the site's own wording for this action (home branch cards) and its own ↗ */
+  + 'html.cfx-cons-desk .cfx-branches .dre-branch:after{content:"\u0627\u0644\u0627\u062a\u062c\u0627\u0647\u0627\u062a \u0639\u0644\u0649 \u0627\u0644\u062e\u0631\u064a\u0637\u0629 \u2197";'
+  + 'grid-area:4/1/5/3;margin-top:12px;padding-top:11px;'
+  + 'border-top:1px solid rgba(201,162,39,.18);font-size:13px;font-weight:600;'
+  + 'color:#c9a227;letter-spacing:.2px}'
+  + 'html.cfx-cons-desk[dir="ltr"] .cfx-branches .dre-branch:after{content:"Directions \u2197"}'
   + '}';
 
   function inject() {
