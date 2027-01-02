@@ -430,3 +430,9 @@ html,body{background-color:#0a0805}
   #drexn-copy .drexn-p{margin:0 0 24px;font-size:clamp(17px,1.35vw,20px);line-height:1.85;color:var(--ds-ink-2,#6f6249);max-width:44ch}
   #drexn-copy .drexn-note{margin:0;font-size:15px;line-height:1.8;color:var(--dre-gold,#8a6a3d)}
 }
+
+/* English pages: the price note sits inside an RTL wrapper on the consultation page, so its rules and
+   text stayed on the right in LTR. Follow the page's own direction instead. */
+[dir="ltr"] .cfx-price-note { direction: ltr; text-align: start; }
+[dir="ltr"] .cfx-price-note h2,
+[dir="ltr"] .cfx-price-note p { text-align: start; }
