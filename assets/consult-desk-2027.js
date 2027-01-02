@@ -17,7 +17,16 @@
   + 'html.cfx-cons-desk .cfx-med-wrap{display:grid;grid-template-columns:minmax(0,860px) 380px;'
   + 'gap:46px;align-items:start;max-width:1330px;margin-left:auto!important;margin-right:auto!important;'
   + 'direction:rtl}'
-  + 'html.cfx-cons-desk .cfx-med-rail{display:block;position:sticky;top:92px;align-self:start}'
+  /* The rail column is a full-height panel: the surface runs the whole section, and the card
+     sticks inside it. No short card with dead space under it. */
+  + 'html.cfx-cons-desk .cfx-med-rail{display:block;position:relative;align-self:stretch}'
+  + 'html.cfx-cons-desk .cfx-med-rail:before{content:"";position:absolute;inset:0;border-radius:16px;'
+  + 'background:rgba(255,255,255,.035);border:1px solid rgba(201,162,39,.22);pointer-events:none}'
+  + 'html.cfx-cons-desk .cfx-rail-card{position:static;display:flex!important;flex-direction:column;'
+  + 'justify-content:center;gap:16px;min-height:100%;box-sizing:border-box;padding:22px 18px!important;'
+  + 'background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}'
+  + 'html.cfx-cons-desk .cfx-rail-card>*{margin-top:0!important}'
+  + 'html.cfx-cons-desk .cfx-rail-badge{margin-top:0!important}'
   + 'html.cfx-cons-desk .cfx-rail-card{background:rgba(255,255,255,.035);'
   + 'border:1px solid rgba(201,162,39,.22);border-radius:16px;padding:22px 24px 24px}'
   + 'html.cfx-cons-desk .cfx-rail-eyebrow{font-size:11.5px;letter-spacing:.6px;opacity:.6;margin-bottom:14px}'
