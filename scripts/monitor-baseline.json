@@ -1,12 +1,12 @@
 {
- "captured_at": "2027-01-01T23:07:51",
- "build": "20270101j",
+ "captured_at": "2027-01-02T10:04:37",
+ "build": "20270101l",
  "widths": {
   "393": {
    "/": {
     "url": "/",
     "settled": true,
-    "settle_s": 1.55,
+    "settle_s": 1.27,
     "h1": [
      [
       0,
@@ -52,7 +52,7 @@
    "/en/": {
     "url": "/en/",
     "settled": true,
-    "settle_s": 0.79,
+    "settle_s": 0.76,
     "h1": [
      [
       21,
@@ -92,7 +92,7 @@
    "/body/": {
     "url": "/body/",
     "settled": true,
-    "settle_s": 0.3,
+    "settle_s": 0.63,
     "h1": [
      [
       38,
@@ -116,10 +116,10 @@
     "settle_s": 0.45,
     "h1": [
      [
-      35,
-      281,
-      323,
-      104
+      38,
+      406,
+      317,
+      180
      ]
     ],
     "dre7": [
@@ -134,7 +134,7 @@
    "/compass/": {
     "url": "/compass/",
     "settled": true,
-    "settle_s": 0.61,
+    "settle_s": 0.6,
     "h1": [
      [
       20,
@@ -176,7 +176,7 @@
    "/consultation/": {
     "url": "/consultation/",
     "settled": true,
-    "settle_s": 0.47,
+    "settle_s": 0.46,
     "h1": [
      [
       16,
@@ -201,7 +201,7 @@
     "h1": [
      [
       22,
-      1411,
+      874,
       349,
       135
      ]
@@ -218,7 +218,7 @@
    "/face/": {
     "url": "/face/",
     "settled": true,
-    "settle_s": 0.45,
+    "settle_s": 0.46,
     "h1": [
      [
       24,
@@ -241,7 +241,7 @@
    "/": {
     "url": "/",
     "settled": true,
-    "settle_s": 0.62,
+    "settle_s": 0.91,
     "h1": [
      [
       0,
@@ -287,7 +287,7 @@
    "/en/": {
     "url": "/en/",
     "settled": true,
-    "settle_s": 0.64,
+    "settle_s": 0.61,
     "h1": [
      [
       21,
@@ -327,7 +327,7 @@
    "/body/": {
     "url": "/body/",
     "settled": true,
-    "settle_s": 0.32,
+    "settle_s": 0.62,
     "h1": [
      [
       66,
@@ -348,13 +348,13 @@
    "/assessment/": {
     "url": "/assessment/",
     "settled": true,
-    "settle_s": 0.6,
+    "settle_s": 0.9,
     "h1": [
      [
-      73,
-      404,
-      669,
-      154
+      74,
+      319,
+      1452,
+      132
      ]
     ],
     "dre7": [
@@ -411,7 +411,7 @@
    "/consultation/": {
     "url": "/consultation/",
     "settled": true,
-    "settle_s": 0.35,
+    "settle_s": 0.3,
     "h1": [
      [
       44,
@@ -432,11 +432,11 @@
    "/travel/": {
     "url": "/travel/",
     "settled": true,
-    "settle_s": 0.31,
+    "settle_s": 0.3,
     "h1": [
      [
       822,
-      1233,
+      696,
       711,
       132
      ]
