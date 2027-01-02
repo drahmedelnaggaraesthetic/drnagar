@@ -223,14 +223,13 @@ dialog#cjrDlg::backdrop{background:rgba(0,0,0,.55); backdrop-filter:blur(3px)}
 <script>/* The chat window is sized to its content instead of a fixed empty height, the visitor's bubble
    sits on the start side in RTL, and the thread runs in a centred 860px column from 1024 up. The
    window never grows past the visible viewport: past that the message list scrolls and the composer
-   stays put. Site chrome that floats over the window on other pages is hidden on this page. */
+   stays put. */
 (function(){
   var st=document.createElement('style');
   st.textContent=[
     'html,body{height:auto!important;min-height:100vh;margin:0!important;background:#06070a!important}',
-    '.cjr{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:auto!important;height:auto!important;max-height:100vh!important;max-height:100dvh!important;min-height:0!important}',
+    '.cjr{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:auto!important;height:auto!important;max-height:calc(100vh - 88px)!important;max-height:calc(100dvh - 88px)!important;min-height:0!important}',
     '#chat{flex:1 1 auto!important;min-height:0!important;height:auto!important;overflow-y:auto!important}',
-    '.gb-wrap,.gb-veil,.gb-card,.cfx-fab-book{display:none!important}',
     '.cjr[dir="rtl"] .user{align-self:flex-start!important;border-top-left-radius:20px!important;border-top-right-radius:7px!important}',
     '.cjr[dir="rtl"] .ai{align-self:flex-end!important;border-top-right-radius:20px!important;border-top-left-radius:7px!important}',
     '.cjr[dir="rtl"] .msg.voice{direction:ltr}',
