@@ -220,15 +220,31 @@ dialog#cjrDlg::backdrop{background:rgba(0,0,0,.55); backdrop-filter:blur(3px)}
 <script src="app.js"></script>
 <script src="/assets/giftbox.js?v=20261231e"></script>
 <script defer src="/assets/clinic-fixes-20261215.js?v=20261231e"></script><script defer src="/build-guard.js?v=20261231e"></script><script defer src="/lang-sync.js?v=20261231e"></script>
-<script>/* PREVIEW ONLY (?preview=full): fills the chat window with a short sample exchange in Samar's
-   voice so the doctor can compare a full window against today's single-message version. */
+<script>/* PREVIEW ONLY (?preview=full): a full sample exchange in Samar's voice, the window sized to its
+   content instead of a fixed empty height, the visitor's bubble on the start side in RTL, and the
+   floating site chrome hidden so the shot shows the window alone. The default page is untouched. */
 (function(){ if(!/[?&]preview=full/.test(location.search)) return;
+  var st=document.createElement('style');
+  st.textContent=[
+    'html,body{height:auto!important;min-height:100vh;margin:0!important;background:#06070a!important}',
+    '#chat{flex:0 0 auto!important;height:auto!important;overflow:visible!important}',
+    '.cjr{position:static!important;height:auto!important;max-height:none!important;min-height:0!important;width:100%}',
+    '.gb-wrap,.gb-veil,.gb-card,.cfx-fab-book{display:none!important}',
+    '.cjr[dir="rtl"] .user{align-self:flex-start!important;border-top-left-radius:20px!important;border-top-right-radius:7px!important}',
+    '.cjr[dir="rtl"] .ai{align-self:flex-end!important;border-top-right-radius:20px!important;border-top-left-radius:7px!important}',
+    '.cjr[dir="rtl"] .msg.voice{direction:ltr}',
+    '.cjr[dir="rtl"] .msg.voice>*{direction:rtl}',
+    '.cjr[dir="rtl"] .voice .audiopill{border-top-right-radius:20px!important;border-top-left-radius:6px!important}'
+  ].join('');
+  document.head.appendChild(st);
   var chat=document.getElementById('chat'); if(!chat) return;
   var rows=[
     ['user','عندي إجراء في مارس وجاي من الرياض، أعمل إيه قبلها؟'],
-    ['ai','قبل الإجراء بأسبوعين بنوقف التدخين وأي مكمّلات زي فيتامين E وأوميجا ٣، وبنثبّت مواعيد التحاليل. فريق التنسيق بيبعتلك الجدول كامل على واتساب.'],
-    ['user','وطيران قبل الإجراء بكام يوم؟'],
-    ['ai','الوصول قبلها بيومين على الأقل، والإقامة المقترحة ٥ ليالٍ حسب الإجراء، والمراجعة الأولى بعد ٤٨ ساعة في العيادة.']
+    ['ai','في تحاليل طبية وأشعات مبدئية قبل ما نأكد ميعاد العملية، والتدخين وقف تام من أسبوعين لأربع أسابيع.'],
+    ['user','وأحجز الطيران امتى؟'],
+    ['ai','أول خطوة قبل حجز أي طيران هي استشارة أونلاين، وإقامتك في القاهرة غالبًا من ٧ لـ ١٤ يوم حسب العملية.'],
+    ['user','وأول أسبوع بعد العملية، أتوقع إيه؟'],
+    ['ai','تورم وكدمات خفيفة طبيعيين ومتوقعين، والمشي الخفيف بدري مفيد.']
   ];
   rows.forEach(function(r){ var d=document.createElement('div'); d.className='msg '+r[0]; d.textContent=r[1]; chat.appendChild(d); });
 })();</script>
