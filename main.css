@@ -260,3 +260,11 @@ html[dir="rtl"] .dre5-hero-ctas .dre5-btn-gold span{ font-family:"Readex Pro",Ca
 /* a11y: enlarge touch targets to >=44px without changing visual size (2026-12-31) */
 .dsr-ico.smr-hbtn,.bm-close,.ga,.gb-x,.gb-go{position:relative}
 .dsr-ico.smr-hbtn::after,.bm-close::after,.ga::after,.gb-x::after,.gb-go::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;min-width:100%;min-height:100%}
+
+/* Footer quick-link labels: the English label is longer than the 125px box it sits in, and it was
+   being cut with an ellipsis. Let it wrap instead of clipping. */
+.cfx-foot-quick a small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35}
+
+/* /assessment/ step panels carried a fixed tall height (set for the wizard), which left 2.3k px of
+   dead space under the short steps on desktop. Let the panel follow its content there. */
+@media (min-width:1024px){.dre-route-assessment .dre-panel{min-height:0!important;height:auto!important}}
