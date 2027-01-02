@@ -234,7 +234,8 @@ dialog#cjrDlg::backdrop{background:rgba(0,0,0,.55); backdrop-filter:blur(3px)}
     '.cjr[dir="rtl"] .ai{align-self:flex-end!important;border-top-right-radius:20px!important;border-top-left-radius:7px!important}',
     '.cjr[dir="rtl"] .msg.voice{direction:ltr}',
     '.cjr[dir="rtl"] .msg.voice>*{direction:rtl}',
-    '.cjr[dir="rtl"] .voice .audiopill{border-top-right-radius:20px!important;border-top-left-radius:6px!important}'
+    '.cjr[dir="rtl"] .voice .audiopill{border-top-right-radius:20px!important;border-top-left-radius:6px!important}',
+    '@media(min-width:1024px){#chat,#chips{padding-left:calc((100% - 860px)/2)!important;padding-right:calc((100% - 860px)/2)!important}}'
   ].join('');
   document.head.appendChild(st);
   var chat=document.getElementById('chat'); if(!chat) return;
