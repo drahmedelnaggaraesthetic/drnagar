@@ -91,6 +91,16 @@
   /* the procedure rows keep their shape, they just stop being 1400px wide */
   + 'html.cfx-cons-desk .cfx-med .dre-opt{width:100%!important}'
   + 'html.cfx-cons-desk .cfx-med .dre-grid-2{grid-template-columns:1fr 1fr!important}'
+  /* section 11 — the FAQ. The rows keep the site's own cream card and round + / – control (those
+     colours belong to the site's ivory rules, not to this script); what changes is the reading scale:
+     a 16.5px question on a 66px target and a 15px answer with the gold hairline above it, so the
+     section reads at the same size as the steps above it instead of a footnote. */
+  + 'html.cfx-cons-desk .cfx-faq .dre-stack{gap:12px!important;margin-top:10px!important}'
+  + 'html.cfx-cons-desk .cfx-faq .dre-faq summary{font-size:16.5px!important;font-weight:600;line-height:1.65;'
+  + 'padding:19px 20px!important;min-height:66px!important;gap:16px;letter-spacing:.1px}'
+  + 'html.cfx-cons-desk .cfx-faq .dre-faq summary:after{width:32px!important;height:32px!important;font-size:17px!important}'
+  + 'html.cfx-cons-desk .cfx-faq .dre-faq-body,html.cfx-cons-desk .cfx-faq .dre-faq>div:not(.dre-faq-body)'
+  + '{font-size:15px!important;line-height:1.95;margin:0 20px!important;padding:17px 0 19px!important}'
   + '}';
 
   function inject() {
