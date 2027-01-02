@@ -436,3 +436,14 @@ html,body{background-color:#0a0805}
 [dir="ltr"] .cfx-price-note { direction: ltr; text-align: start; }
 [dir="ltr"] .cfx-price-note h2,
 [dir="ltr"] .cfx-price-note p { text-align: start; }
+
+/* /travel/ instrument blocks — desktop only (the instrument is full-bleed by design: margin 0 -45px +
+   16px padding, so the 1406px panels are intentional and are NOT touched here).
+   A) «المخطط الطبي للرحلة»: four metrics were laid out 2x2 across 1372px — each cell carried ~500px of
+      empty dark beside a two-line label+value. They now sit as one row of four, so the strip reads as a
+      summary bar instead of two half-empty rows.
+   */
+@media (min-width:1024px){
+  .dre-root .dre-route-travel .dre-instrument>.dre-stack>div.dre-panel-dark .dre-grid.dre-grid-2{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
