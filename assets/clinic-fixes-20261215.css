@@ -497,3 +497,20 @@ html,body{background-color:#0a0805}
   .dre-root .dre-route-travel .dre-instrument div.dre-panel-soft:has(>.dre-chips)>div:not(.dre-chips){
     grid-column:1!important}
 }
+
+/* ===== /travel/ instrument, pass 3 (2027-01-02): flight-safety advisory reads as a note =====
+   The advisory sat inside a full-measure near-black rounded bar, so a single short sentence
+   looked like an empty input field with its label pushed to one side. Dropped the fill and the
+   box, kept a quiet gold rule on the reading edge and capped the measure at 78 characters, so it
+   reads as an editorial advisory under its heading. Same type, same gold as the rest of the page.
+   Reference: editorial advisory notes (NYT/Stripe docs callouts) use a start rule, not a filled box. */
+@media (min-width:1024px){
+  .dre-root .dre-route-travel .dre-instrument .dre-alert.dre-alert-note{
+    background:transparent!important;
+    border:0!important;
+    border-inline-start:2px solid #d3af6d!important;
+    border-radius:0!important;
+    padding:2px 0 2px 0!important;
+    padding-inline-start:16px!important;
+    max-width:104ch!important}
+}
