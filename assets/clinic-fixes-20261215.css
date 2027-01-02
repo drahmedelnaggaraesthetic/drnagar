@@ -436,17 +436,3 @@ html,body{background-color:#0a0805}
 [dir="ltr"] .cfx-price-note { direction: ltr; text-align: start; }
 [dir="ltr"] .cfx-price-note h2,
 [dir="ltr"] .cfx-price-note p { text-align: start; }
-
-/* /travel/ hero — desktop only. The text column was bottom-anchored inside a 904px grid: the
-   306px block sat at the bottom of a 675px column with ~298px of nothing above it. It now reads
-   as an editorial cover — the kicker holds the top of the column, the headline block closes it —
-   and the headline steps up from 44px to 50px so it carries the column. Reference: the cover
-   layout of magazine-style destination pages (eyebrow at the head, title at the foot, one image
-   column), measured against the page's own 675px column. */
-@media (min-width:1024px){
-  .dre-root .dre-route-travel .dre-hero{align-items:stretch!important}
-  .dre-root .dre-route-travel .dre-hero>div:last-child{display:flex!important;flex-direction:column;
-    justify-content:center;padding:36px 34px 40px!important}
-  .dre-root .dre-route-travel .dre-hero>div:last-child>.dre-kicker{margin-bottom:14px!important}
-  .dre-root .dre-route-travel .dre-hero .dre-h1{font-size:46px!important;line-height:1.34!important}
-}
