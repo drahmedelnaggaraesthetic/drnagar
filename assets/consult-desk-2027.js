@@ -63,6 +63,12 @@
   + 'box-shadow:0 0 0 3px rgba(201,162,39,.16)!important;outline:none!important}'
   + 'html.cfx-cons-desk .cfx-med .dre-grid.dre-grid-2{gap:20px 22px!important;margin-top:20px!important}'
   /* النوع: a segmented pair with equal targets instead of two ragged pills */
+  + 'html.cfx-cons-desk .cfx-steps .dre-grid.dre-grid-3{display:block!important;margin-top:6px!important}'
+  + 'html.cfx-cons-desk .cfx-steps .dre-panel{display:grid!important;grid-template-columns:66px minmax(0,1fr);'
+  + 'column-gap:18px;row-gap:3px;align-items:start;padding:18px 20px!important;margin-top:10px!important}'
+  + 'html.cfx-cons-desk .cfx-steps .dre-toolnum{grid-row:1 / span 2;font-size:24px!important;line-height:1.1;opacity:.9}'
+  + 'html.cfx-cons-desk .cfx-steps .dre-panel>div:nth-child(2){font-size:15px!important;line-height:1.45}'
+  + 'html.cfx-cons-desk .cfx-steps .dre-panel>div:nth-child(3){margin-top:0!important;max-width:60ch}'
   + 'html.cfx-cons-desk .cfx-med>section.cfx-a .dre-chips{display:grid!important;grid-template-columns:1fr 1fr;'
   + 'gap:12px;max-width:360px}'
   + 'html.cfx-cons-desk .cfx-med>section.cfx-a .dre-chip{justify-content:center!important;min-height:48px!important;'
@@ -219,6 +225,21 @@
     w.appendChild(st);
     w.appendChild(aside);
     markStep();
+    markSections(w);
+  }
+
+  /* Sections under the booking card get a class of their own so the desktop rules can reach
+     them without guessing by position. */
+  function markSections(root) {
+    var secs = root.querySelectorAll('section');
+    for (var i = 0; i < secs.length; i++) {
+      var head = secs[i].querySelector('.dre-h3');
+      if (!head) continue;
+      var t = (head.textContent || '').replace(/\s+/g, ' ');
+      if (t.indexOf('كيف تسير استشارتك') >= 0) secs[i].classList.add('cfx-steps');
+      if (t.indexOf('أسئلة شائعة') >= 0) secs[i].classList.add('cfx-faq');
+      if (t.indexOf('فروع العيادة') >= 0) secs[i].classList.add('cfx-branches');
+    }
   }
 
   function markStep() {
