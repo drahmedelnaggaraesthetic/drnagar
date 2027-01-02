@@ -447,3 +447,53 @@ html,body{background-color:#0a0805}
   .dre-root .dre-route-travel .dre-instrument>.dre-stack>div.dre-panel-dark .dre-grid.dre-grid-2{
     grid-template-columns:repeat(4,minmax(0,1fr))!important}
 }
+
+/* /travel/ instrument — the three blocks below the plan strip (configuration form, daily programme,
+   flight-safety notes). Every row was 1372px wide with short right-aligned text, so each row carried
+   a large empty stretch on its start side and nothing lined up from one row to the next.
+   The panels keep their full-bleed surface; their content now sits on one reading column of 1048px,
+   so every row shares the same start edge and the same measure. The plan strip (`.dre-panel-dark`) is
+   left out on purpose: it is a four-up summary bar, not prose, and it already reads as one row.
+   Reference: the settings/editorial pattern where a full-bleed surface holds a single measured
+   column (Stripe settings, Linear docs). */
+@media (min-width:1024px){
+  .dre-root .dre-route-travel .dre-instrument>.dre-stack>div.dre-panel,
+  .dre-root .dre-route-travel .dre-instrument>.dre-stack>div.dre-panel-soft{
+    padding-inline:max(20px,calc((100% - 1048px)/2))!important}
+}
+
+/* ===== /travel/ instrument, pass 2 (2027-01-02): option cards and day rows fill the measure =====
+   After pass 1 every row sat on one 1048px column, but the rows themselves still held a single
+   short right-aligned label stretched across the whole measure, so the option cards and the
+   clinical-day rows kept an empty band on their start side. Fixed by giving the option groups
+   two columns and by turning each day row into a date rail plus a text column, so both edges
+   line up from row to row. Same surfaces, same type, no new component.
+   Reference: Stripe/Ramp onboarding option grids; editorial day-by-day itineraries (Mr & Mrs Smith
+   day plans) where the date sits in a fixed rail and the copy runs in one column. */
+@media (min-width:1024px){
+  /* option groups: two columns instead of one 1046px line per choice */
+  .dre-root .dre-route-travel .dre-instrument .dre-field>.dre-stack:has(>.dre-opt){
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px 12px!important}
+
+  /* clinical day rows: date rail on the start side, copy in one column */
+  .dre-root .dre-route-travel .dre-instrument div.dre-panel-soft:has(>.dre-chips){
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) 352px!important;
+    column-gap:26px!important;
+    row-gap:6px!important;
+    align-items:start!important}
+  .dre-root .dre-route-travel .dre-instrument div.dre-panel-soft:has(>.dre-chips)>.dre-chips{
+    grid-column:2!important;
+    grid-row:1/span 2!important;
+    justify-content:flex-start!important;
+    align-items:flex-start!important;
+    flex-wrap:wrap!important;
+    gap:6px!important}
+  .dre-root .dre-route-travel .dre-instrument div.dre-panel-soft:has(>.dre-chips)>.dre-chips>.dre-badge{
+    white-space:nowrap!important;
+    max-width:100%!important}
+  .dre-root .dre-route-travel .dre-instrument div.dre-panel-soft:has(>.dre-chips)>div:not(.dre-chips){
+    grid-column:1!important}
+}
