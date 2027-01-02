@@ -114,7 +114,7 @@
     var can = document.querySelector('link[rel="canonical"]');
     var p = location.pathname;
     if (can && can.href) { try { p = new URL(can.href).pathname; } catch (e) {} }
-    return p.indexOf('/consultation') === 0 || location.hash.indexOf('consultation') > -1;
+    return /(^|\/)consultation(\/|$)/.test(p) || location.hash.indexOf('consultation') > -1;
   }
 
 
@@ -131,6 +131,21 @@
          badge: ['إضاءة أمامية ناعمة', 'إضاءة أمامية ناعمة: وجهك مضاء بدون ظلال قاسية من الأعلى'] },
     3: { eyebrow: ['بطاقة استشارة فيديو خاصة', 'بطاقة استشارة فيديو خاصة'],
          summary: [['التاريخ', 'date'], ['التوقيت', 'time'], ['نوع الاستشارة', 'type']] }
+  };
+
+  /* The English page gets the same shell; the rail is page copy, so it is written in the page's
+     own language instead of dropping the Arabic lines onto an English page. */
+  var RAIL_EN = {
+    1: { quote: ['A direct assessment and precise anatomical planning', 'A direct medical assessment over video and precise anatomical planning of your case, in full privacy, before you decide or travel to Cairo.'],
+         notes: [['Your number reaches the coordination team', 'Your number reaches the coordination team only, and is used to confirm the appointment.'],
+                 ['The coordination team contacts you', 'The coordination team contacts you to confirm the earliest available appointment.']],
+         badge: ['Free trial', 'Free 15-minute trial'] },
+    2: { quote: ['Eye-masking studio', 'Eye-masking studio for full privacy'],
+         notes: [['Optional tool', 'An optional tool to prepare your photo with a privacy bar before you send it over WhatsApp'],
+                 ['Standard distance', 'Standard distance: stand 1.5 m away and hold the phone so the whole face is in frame']],
+         badge: ['Soft front light', 'Soft front light: your face evenly lit, with no harsh shadows from above'] },
+    3: { eyebrow: ['Private video consultation pass', 'Private video consultation pass'],
+         summary: [['Date', 'date'], ['Time', 'time'], ['Consultation type', 'type']] }
   };
 
   function pageLine(marker, fallback) {
@@ -159,13 +174,21 @@
       var span = head.querySelector('span');
       if (span) {
         var parts = txt(span).split('·').map(function (v) { return v.trim(); }).filter(Boolean);
-        out.time = parts.filter(function (v, i) { return parts.indexOf(v) === i; }).join(' · ');
+        /* the same instant can print twice with a different qualifier ("08:00 PM Cairo" / "08:00 PM
+           Cairo Time"); compare without the qualifier so the rail shows the time once */
+        var seen = {}, keep = [];
+        for (var pi = 0; pi < parts.length; pi++) {
+          var key = parts[pi].replace(/\s*(time|بتوقيت\s+\S+)\s*$/i, '').trim();
+          if (seen[key]) continue;
+          seen[key] = 1; keep.push(parts[pi]);
+        }
+        out.time = keep.join(' · ');
       }
     }
     var items = p.querySelectorAll('.dre-kv-item');
     for (var i = 0; i < items.length; i++) {
       var k = items[i].querySelector('.dre-kv-k'), v = items[i].querySelector('.dre-kv-v');
-      if (k && v && txt(k).indexOf('نوع الاستشارة') >= 0) out.type = txt(v);
+      if (k && v && /نوع الاستشارة|consultation type/i.test(txt(k))) out.type = txt(v);
     }
     return out;
   }
@@ -198,7 +221,7 @@
         b.type = 'button';
         var n = document.createElement('span');
         n.className = 'cfx-rail-n';
-        n.textContent = ['','١','٢','٣','٤','٥'][idx] || String(idx);
+        n.textContent = ((document.documentElement.getAttribute('dir') === 'rtl') ? ['','١','٢','٣','٤','٥'] : ['','1','2','3','4','5'])[idx] || String(idx);
         var l = document.createElement('span');
         l.className = 'cfx-rail-lbl';
         l.textContent = (tabs[idx].innerText || '').replace(/\s+/g, ' ').trim();
@@ -255,9 +278,9 @@
       var head = secs[i].querySelector('.dre-h3');
       if (!head) continue;
       var t = (head.textContent || '').replace(/\s+/g, ' ');
-      if (t.indexOf('كيف تسير استشارتك') >= 0) secs[i].classList.add('cfx-steps');
-      if (t.indexOf('أسئلة شائعة') >= 0) secs[i].classList.add('cfx-faq');
-      if (t.indexOf('فروع العيادة') >= 0) secs[i].classList.add('cfx-branches');
+      if (/كيف تسير استشارتك|how your virtual consultation works/i.test(t)) secs[i].classList.add('cfx-steps');
+      if (/أسئلة شائعة|frequently asked questions/i.test(t)) secs[i].classList.add('cfx-faq');
+      if (/فروع العيادة|cairo clinic branches/i.test(t)) secs[i].classList.add('cfx-branches');
     }
   }
 
@@ -306,11 +329,12 @@
 
   function tag() {
     var rtl = (document.documentElement.getAttribute('dir') === 'rtl');
-    var on = rtl && routeIsConsultation() && desktop();
+    var en = !rtl && (document.documentElement.getAttribute('lang') || '').toLowerCase().indexOf('en') === 0;
+    var on = (rtl || en) && routeIsConsultation() && desktop();
     document.documentElement.classList.toggle('cfx-cons-desk', !!on);
     if (!on) { unwrapAll(); return; }
     var cur = activeTab();
-    var cfg = RAIL[cur];
+    var cfg = (en ? RAIL_EN : RAIL)[cur];
     if (!cfg) { unwrapAll(); return; }
     if (document.querySelector('.cfx-med')) { markStep(); return; }
     var stacks = document.querySelectorAll('.dre-stack.dre-instrument');
