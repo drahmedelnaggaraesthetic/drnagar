@@ -138,6 +138,20 @@
   + 'border-top:1px solid rgba(201,162,39,.18);font-size:13px;font-weight:600;'
   + 'color:#c9a227;letter-spacing:.2px}'
   + 'html.cfx-cons-desk[dir="ltr"] .cfx-branches .dre-branch:after{content:"Directions \u2197"}'
+  /* section 13 — the page's closing notes. Both printed CENTRED (ragged on both sides), and the
+     page-wide note ran one 1354px line at 12.5px: the smallest type on the page carrying the legal
+     weight. They now read from the start edge at a readable size, on the same 860 measure as the
+     reading column above them, and the medical notice keeps a gold accent rule.
+     Reference: the closing "important information" blocks at the foot of Cleveland Clinic and Mayo
+     Clinic pages — quiet, hairline-separated, start-aligned, never wider than the reading column. */
+  + 'html.cfx-cons-desk .cfx-med .dre-alert-note{display:block;text-align:start!important;position:relative;'
+  + 'padding:20px 24px!important;font-size:14.5px!important;line-height:1.9!important;border-radius:14px!important}'
+  + 'html.cfx-cons-desk .cfx-med .dre-alert-note:before{content:"";position:absolute;inset-inline-start:0;'
+  + 'top:16px;bottom:16px;width:2px;background:#c9a227;border-radius:2px}'
+  + 'html.cfx-cons-desk aside.dre-clinical-note{display:block;text-align:start!important;max-width:860px;'
+  + 'margin-inline-start:calc((100% - 1330px)/2)!important;margin-inline-end:auto!important;'
+  + 'padding:26px 0 0!important;margin-top:52px!important;font-size:13.5px!important;'
+  + 'line-height:1.9!important;color:#9aa3b0!important}'
   + '}';
 
   function inject() {
