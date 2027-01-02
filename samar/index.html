@@ -219,5 +219,18 @@ dialog#cjrDlg::backdrop{background:rgba(0,0,0,.55); backdrop-filter:blur(3px)}
 </div>
 <script src="app.js"></script>
 <script src="/assets/giftbox.js?v=20261231e"></script>
-<script defer src="/assets/clinic-fixes-20261215.js?v=20261231e"></script><script defer src="/build-guard.js?v=20261231e"></script><script defer src="/lang-sync.js?v=20261231e"></script></body>
+<script defer src="/assets/clinic-fixes-20261215.js?v=20261231e"></script><script defer src="/build-guard.js?v=20261231e"></script><script defer src="/lang-sync.js?v=20261231e"></script>
+<script>/* PREVIEW ONLY (?preview=full): fills the chat window with a short sample exchange in Samar's
+   voice so the doctor can compare a full window against today's single-message version. */
+(function(){ if(!/[?&]preview=full/.test(location.search)) return;
+  var chat=document.getElementById('chat'); if(!chat) return;
+  var rows=[
+    ['user','عندي إجراء في مارس وجاي من الرياض، أعمل إيه قبلها؟'],
+    ['ai','قبل الإجراء بأسبوعين بنوقف التدخين وأي مكمّلات زي فيتامين E وأوميجا ٣، وبنثبّت مواعيد التحاليل. فريق التنسيق بيبعتلك الجدول كامل على واتساب.'],
+    ['user','وطيران قبل الإجراء بكام يوم؟'],
+    ['ai','الوصول قبلها بيومين على الأقل، والإقامة المقترحة ٥ ليالٍ حسب الإجراء، والمراجعة الأولى بعد ٤٨ ساعة في العيادة.']
+  ];
+  rows.forEach(function(r){ var d=document.createElement('div'); d.className='msg '+r[0]; d.textContent=r[1]; chat.appendChild(d); });
+})();</script>
+</body>
 </html>
